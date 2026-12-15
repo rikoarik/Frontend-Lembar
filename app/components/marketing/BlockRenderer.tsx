@@ -47,7 +47,7 @@ function CtaLink({ cta }: { cta: MarketingCta }) {
   );
 }
 
-function CtaList({ ctas }: { ctas?: MarketingCta[] }) {
+export function CtaList({ ctas }: { ctas?: MarketingCta[] }) {
   if (!ctas?.length) return null;
   return (
     <div className="flex flex-wrap gap-3 mt-6">

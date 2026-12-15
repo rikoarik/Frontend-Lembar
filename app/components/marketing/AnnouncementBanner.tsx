@@ -1,5 +1,7 @@
 'use client';
 
+import { CloseCircle, Notification } from 'iconsax-react';
+
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
@@ -92,13 +94,16 @@ export default function AnnouncementBanner() {
 
   return (
     <aside
-      className="relative flex items-center justify-center bg-burgundy px-4 py-2.5 text-white"
+      className="relative flex items-center justify-center bg-brand-accent px-4 py-2 text-white"
       aria-label={t('ariaLabel')}
     >
-      <div className="flex items-center gap-2 pr-10 text-center text-sm leading-5">
-        <span className="material-symbols-outlined hidden text-[17px] sm:inline" aria-hidden="true">
-          campaign
-        </span>
+      <div className="flex items-center gap-2 pr-7 sm:pr-0 text-center text-xs sm:text-[13px] leading-5">
+        <Notification
+          color="currentColor"
+          size={16}
+          className="hidden sm:inline shrink-0"
+          aria-hidden
+        />
         <span>
           <strong>{announcement.label}:</strong> {announcement.message}{' '}
           {announcement.ctaLabel && announcement.ctaHref ? (
@@ -117,9 +122,7 @@ export default function AnnouncementBanner() {
         className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-md p-1 hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         aria-label={t('close')}
       >
-        <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-          close
-        </span>
+        <CloseCircle color="currentColor" aria-hidden size={19} />
       </button>
     </aside>
   );
