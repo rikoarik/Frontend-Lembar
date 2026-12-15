@@ -9,6 +9,10 @@ import {
   ACTIVE_ROLE_COOKIE,
   ACTIVE_WORKSPACE_COOKIE,
   appOrigin,
+  backendFetch,
+  isMockApiMode,
+  mePayloadFromBackendUser,
+  type BackendUser,
   JWT_COOKIE,
   SESSION_COOKIE,
 } from '@/src/lib/api/session';
@@ -21,6 +25,18 @@ async function fetchMeData() {
 
     const activeRole = jar.get(ACTIVE_ROLE_COOKIE)?.value;
     const activeWorkspace = jar.get(ACTIVE_WORKSPACE_COOKIE)?.value;
+    // Server layouts must not self-fetch through a deployment URL: preview
+    // protection, DNS and reverse proxy failures can send valid users back to
+    // login. The backend still verifies the JWT and current database session.
+    if (!isMockApiMode()) {
+      const upstream = await backendFetch('/v1/auth/me', { method: 'GET', token });
+      if (!upstream.ok) return null;
+      const payload = await upstream.json();
+      const user = (payload?.user ?? payload?.data ?? payload) as BackendUser | null;
+      if (!user?.id) return null;
+      return mePayloadFromBackendUser(user, activeRole, activeWorkspace);
+    }
+
     const cookieHeader = [
       `${JWT_COOKIE}=${token}`,
       `${SESSION_COOKIE}=${token}`,
@@ -49,7 +65,7 @@ async function fetchMeData() {
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const me = await fetchMeData();
 
-  if (!me) redirect('/masuk');
+  if (!me) redirect('/masuk?session=expired');
 
   // No active workspace → send to onboarding
   if (!me.activeWorkspace && (!Array.isArray(me.workspaces) || me.workspaces.length === 0)) {

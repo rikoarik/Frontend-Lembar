@@ -10,6 +10,11 @@ permissions:
 
 jobs:
   e2e:
+    name: Connected E2E (${{ matrix.scenario }})
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [auth, upload, assessment]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     services:
@@ -115,12 +120,12 @@ jobs:
           done
           kill -0 "$worker_pid"
           cd frontend
-          npm exec --yes --package=pnpm@9.15.0 -- pnpm exec playwright test --config=playwright.connected.config.ts
+          npm exec --yes --package=pnpm@9.15.0 -- pnpm exec playwright test --config=playwright.connected.config.ts --grep '@${{ matrix.scenario }}'
       - name: Upload failure screenshots
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: connected-e2e-failures
+          name: connected-e2e-failures-${{ matrix.scenario }}
           path: frontend/test-results/**/*.png
           retention-days: 3
           if-no-files-found: ignore

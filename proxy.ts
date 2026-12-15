@@ -186,7 +186,7 @@ export function proxy(request: NextRequest): NextResponse {
   const isOps = pathname.startsWith('/ops');
   const isAuthPage = pathname === '/masuk' || pathname === '/daftar';
 
-  if (isAuthPage && session && isValidSession(session)) {
+  if (isAuthPage && request.nextUrl.searchParams.get('session') !== 'expired' && session && isValidSession(session)) {
     const roles = getRolesFromCookies(request, session);
     const target = roles.includes('superadmin')
       ? '/ops'

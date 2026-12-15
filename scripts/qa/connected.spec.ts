@@ -37,7 +37,7 @@ async function login(context: BrowserContext, account: ReturnType<typeof newAcco
   expect((await context.cookies()).some((cookie) => cookie.name === 'lembar_token' && cookie.httpOnly)).toBe(true);
 }
 
-test('registration, invalid credentials, UI login, duplicate account and logout', async ({ browser }) => {
+test('@auth registration, invalid credentials, UI login, duplicate account and logout', async ({ browser }) => {
   const context = await browser.newContext({ baseURL: origin });
   try {
     const account = await register(context);
@@ -53,8 +53,12 @@ test('registration, invalid credentials, UI login, duplicate account and logout'
       await page.goto('/masuk');
       await page.locator('form input[type="text"]').first().fill(account.email);
       await page.locator('form input[type="password"]').fill(password);
+      const loginResponse = page.waitForResponse((r) => r.url().endsWith('/v1/auth/login') && r.request().method() === 'POST');
       await page.locator('form button[type="submit"]').click();
+      expect((await loginResponse).status(), 'Browser login API response').toBe(200);
+      await json(await context.request.get('/v1/me'), 200, 'current user after browser login');
       await expect(page).toHaveURL(/\/app(?:\/|\?|$)/, { timeout: 30_000 });
+      await expect(page.locator('body')).not.toContainText('Gagal memuat ringkasan. Coba lagi.');
       expect((await context.cookies()).some((cookie) => cookie.name === 'lembar_token' && cookie.httpOnly)).toBe(true);
     });
     await test.step('logout closes protected API access', async () => {
@@ -66,7 +70,7 @@ test('registration, invalid credentials, UI login, duplicate account and logout'
   }
 });
 
-test('PDF upload through Next BFF: valid PDF, content rejection and tenant isolation', async ({ browser }) => {
+test('@upload PDF upload through Next BFF: valid PDF, content rejection and tenant isolation', async ({ browser }) => {
   const teacher = await browser.newContext({ baseURL: origin });
   const outsider = await browser.newContext({ baseURL: origin });
   try {
@@ -91,7 +95,7 @@ test('PDF upload through Next BFF: valid PDF, content rejection and tenant isola
   }
 });
 
-test('teacher generate → actual worker → review → PDF → guest exam → results → revoke', async ({ browser }) => {
+test('@assessment teacher generate → actual worker → review → PDF → guest exam → results → revoke', async ({ browser }) => {
   const teacher = await browser.newContext({ baseURL: origin });
   const outsider = await browser.newContext({ baseURL: origin });
   const student = await browser.newContext({ baseURL: origin });
