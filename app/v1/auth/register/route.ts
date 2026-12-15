@@ -70,8 +70,14 @@ export async function POST(request: Request) {
       name,
       phone,
     }),
-  });
+  }).catch(() => null);
 
+  if (!upstream || upstream.status >= 500) {
+    return mockFail('REGISTRATION_UNAVAILABLE', 'Layanan pendaftaran tidak tersedia.', 502);
+  }
+  if (upstream.status === 429) {
+    return mockFail('RATE_LIMITED', 'Terlalu banyak permintaan. Coba lagi nanti.', 429);
+  }
   if (!upstream.ok) {
     const payload = await upstream.json().catch(() => null);
     const message = payload?.error?.message || 'Gagal membuat akun.';
@@ -104,9 +110,9 @@ export async function POST(request: Request) {
     return mockFail(code, message, status, fieldErrors);
   }
 
-  const auth = (await upstream.json()) as BackendAuthResponse;
+  const auth = (await upstream.json().catch(() => null)) as BackendAuthResponse;
   if (!auth?.token || !auth?.user) {
-    return mockFail('UNKNOWN', 'Respons registrasi tidak valid.', 502);
+    return mockFail('REGISTRATION_UNAVAILABLE', 'Respons registrasi tidak valid.', 502);
   }
 
   const response = NextResponse.json({ data: authSuccessFromBackend(auth) }, { status: 201 });

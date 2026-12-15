@@ -30,7 +30,7 @@
     "popular": "Popular",
     "landing": {
       "emptyTitle": "For teachers and schools.",
-      "emptyBody": "Explore plans and question limits for you or your school.",
+      "emptyBody": "Prices and quotas are unavailable. Please check back later.",
       "viewPlans": "View plans",
       "title": "Find your classroom plan.",
       "body": "The prices and question-creation quota below come directly from the active plan catalog.",
@@ -45,7 +45,7 @@
       "yearly": "/ year"
     },
     "catalogUpdate": {
-      "eyebrow": "Catalog update",
+      "eyebrow": "Awaiting catalog",
       "name": "Plus",
       "subtitle": "For larger assessment creation needs.",
       "price": "Being prepared",
@@ -67,7 +67,7 @@
       "quotaAnswer": "Quota is used each time you create a question draft. Each plan limit follows the active catalog shown on this page.",
       "billingQuestion": "Are there hidden fees?",
       "billingAnswer": "Pricing and payment methods follow the information shown at checkout. Review the summary before continuing payment.",
-      "upgradeQuestion": "How do I upgrade to Pro?",
+      "upgradeQuestion": "How do I upgrade to Plus?",
       "upgradeAnswer": "Sign in, open Settings → Plan & Quota, then choose a plan to continue to payment."
     },
     "cta": {

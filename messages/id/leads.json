@@ -1,7 +1,7 @@
 {
   "leads": {
     "title": "Minta konsultasi sekolah",
-    "description": "Isi data singkat. Tim lembar akan meninjau kebutuhan sekolah sebelum menghubungi Anda.",
+    "description": "Isi data singkat. Tim Forma Class akan meninjau kebutuhan sekolah sebelum menghubungi Anda.",
     "labels": {
       "name": "Nama",
       "contactLegend": "Kontak kerja",
@@ -45,9 +45,17 @@
       "phone": "Nomor telepon kerja tidak valid.",
       "school": "Sekolah wajib diisi (2–120 karakter).",
       "role": "Pilih peran Anda di sekolah.",
-      "teacherCount": "Perkiraan jumlah guru tidak valid.",
+      "teacherCount": "Perkiraan jumlah guru tidak valid. Masukkan bilangan bulat dari 1 sampai 5000.",
       "goal": "Tujuan maksimal 280 karakter.",
       "consent": "Persetujuan wajib dicentang."
+    },
+    "errors": {
+      "VALIDATION_FAILED": "Periksa kembali isian formulir.",
+      "RATE_LIMITED": "Terlalu banyak permintaan. Coba lagi beberapa saat lagi.",
+      "MAINTENANCE_MODE": "Layanan sedang dalam pemeliharaan singkat.",
+      "NETWORK": "Tidak dapat terhubung. Periksa koneksi Anda.",
+      "TIMEOUT": "Permintaan memakan waktu terlalu lama. Coba lagi.",
+      "UNKNOWN": "Permintaan belum terkirim. Silakan coba lagi nanti."
     }
   }
 }

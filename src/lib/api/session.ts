@@ -17,7 +17,7 @@ export function backendBaseUrl(): string {
     process.env.BACKEND_API_BASE_URL ||
     process.env.NEXT_PUBLIC_BACKEND_API_BASE_URL ||
     'https://api.lembar.web.id';
-  return raw.replace(/\/$/, '');
+  return raw.trim().replace(/\/+$/, '').replace(/\/v1$/, '');
 }
 
 export function appOrigin(): string {

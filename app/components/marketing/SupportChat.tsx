@@ -1,5 +1,6 @@
 'use client';
 
+import { createPortal } from 'react-dom';
 import { CloseCircle, Headphone, MessageText, Send2 } from 'iconsax-react';
 
 import { FormEvent, useCallback, useEffect, useId, useRef, useState } from 'react';
@@ -26,7 +27,7 @@ export default function SupportChat() {
 
   const closeChat = useCallback(() => {
     setOpen(false);
-    launcherRef.current?.focus();
+    window.requestAnimationFrame(() => launcherRef.current?.focus());
   }, []);
 
   // Detect mobile
@@ -133,7 +134,15 @@ export default function SupportChat() {
           ? 'fixed inset-0 z-[80] flex flex-col bg-white overscroll-contain'
           : 'flex flex-col overflow-hidden rounded-2xl border border-[#e6dfd4] bg-white shadow-2xl'
       }
-      style={isMobile ? {} : { width: 360, height: 520 }}
+      style={
+        isMobile
+          ? {
+              zIndex: 1000,
+              paddingTop: 'env(safe-area-inset-top)',
+              paddingBottom: 'env(safe-area-inset-bottom)',
+            }
+          : { width: 360, height: 520 }
+      }
     >
       {/* Header */}
       <div className="flex items-center gap-3 border-b border-[#e6dfd4] bg-[#0F3D32] px-4 py-3">
@@ -278,7 +287,7 @@ export default function SupportChat() {
   return (
     <>
       {/* Mobile: fullscreen overlay */}
-      {isMobile && open && <div className="fixed inset-0 z-[80]">{chatWindow}</div>}
+      {isMobile && open && createPortal(chatWindow, document.body)}
 
       {/* Desktop: floating window */}
       {!isMobile && open && (
@@ -288,7 +297,10 @@ export default function SupportChat() {
       )}
 
       {/* Launcher button */}
-      <div className="fixed bottom-4 right-4 z-[60] sm:bottom-6 sm:right-6">
+      <div
+        hidden={isMobile && open}
+        className="fixed bottom-4 right-4 z-[60] sm:bottom-6 sm:right-6"
+      >
         <button
           ref={launcherRef}
           type="button"

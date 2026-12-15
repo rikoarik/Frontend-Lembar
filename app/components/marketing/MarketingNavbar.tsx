@@ -159,6 +159,11 @@ export default function MarketingNavbar({
         <div
           id={menuId}
           ref={panelRef}
+          style={{
+            maxHeight: 'calc(100dvh - 5rem)',
+            overflowY: 'auto',
+            overscrollBehavior: 'contain',
+          }}
           className="border-t border-brand-line bg-brand-paper lg:hidden"
         >
           <nav

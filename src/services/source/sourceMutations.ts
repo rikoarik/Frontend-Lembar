@@ -133,6 +133,7 @@ export const sourceMutations = {
         sizeBytes,
       },
       { workspaceId, idempotencyKey },
+      'application/json',
     );
   },
 

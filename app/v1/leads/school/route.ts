@@ -70,7 +70,7 @@ export async function POST(request: Request) {
     });
   }
 
-  if (!Number.isFinite(teacherCount) || teacherCount <= 0) {
+  if (!Number.isInteger(teacherCount) || teacherCount <= 0 || teacherCount > 5000) {
     return fail('VALIDATION_FAILED', 'Perkiraan jumlah guru tidak valid.', 400, {
       teacherCount: ['Perkiraan jumlah guru tidak valid.'],
     });

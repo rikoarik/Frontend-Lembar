@@ -4,12 +4,12 @@ import { backendFetch } from '@/src/lib/api/session';
 import { normalizeGoogleAuthorizationPayload, oauthStateCookie } from '@/src/lib/api/oauthState';
 
 export async function GET() {
-  if (isMockApiMode()) {
+  if (process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === 'false' || isMockApiMode()) {
     return NextResponse.json(
       {
         error: {
           code: 'PROVIDER_NOT_READY',
-          message: 'Google OAuth tidak tersedia di mode mock.',
+          message: 'Google OAuth belum tersedia.',
           retryable: false,
         },
       },
@@ -17,7 +17,8 @@ export async function GET() {
     );
   }
 
-  const upstream = await backendFetch('/v1/auth/google/url', { method: 'GET' });
+  const upstream = await backendFetch('/v1/auth/google/url', { method: 'GET' }).catch(() => null);
+  if (!upstream) return mockFail('NETWORK', 'Layanan masuk tidak tersedia.', 502);
   if (!upstream.ok) {
     return mockFail('PROVIDER_NOT_READY', 'Gagal memuat Google OAuth.', upstream.status || 502);
   }

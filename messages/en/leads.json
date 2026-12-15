@@ -1,7 +1,7 @@
 {
   "leads": {
     "title": "Request a school consultation",
-    "description": "Fill in a few details. The lembar team will review your school's needs before contacting you.",
+    "description": "Fill in a few details. The Forma Class team will review your school's needs before contacting you.",
     "labels": {
       "name": "Name",
       "contactLegend": "Work contact",
@@ -45,9 +45,17 @@
       "phone": "Work phone number is invalid.",
       "school": "School is required (2–120 characters).",
       "role": "Select your role at the school.",
-      "teacherCount": "Estimated number of teachers is invalid.",
+      "teacherCount": "Enter a whole number from 1 to 5000.",
       "goal": "Goal is limited to 280 characters.",
       "consent": "Consent must be checked."
+    },
+    "errors": {
+      "VALIDATION_FAILED": "Check your entries and try again.",
+      "RATE_LIMITED": "Too many requests. Try again in a few minutes.",
+      "MAINTENANCE_MODE": "The service is undergoing maintenance.",
+      "NETWORK": "Unable to connect. Check your connection.",
+      "TIMEOUT": "Your request timed out. Please try again.",
+      "UNKNOWN": "Your request could not be sent. Please try again later."
     }
   }
 }
