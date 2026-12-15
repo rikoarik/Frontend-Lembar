@@ -66,3 +66,36 @@ for (const route of ROUTES) {
     });
   });
 }
+
+test('home worksheet preview prints only the student copy', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Coba demo' }).click();
+  const demo = page.getByRole('region', { name: 'Coba edit satu soal.' });
+  await demo.getByLabel(/Matematika/).check();
+  const editor = demo.getByRole('textbox');
+  const question = 'Pecahan mana yang sama dengan 1/2?';
+  await editor.fill(question);
+  await demo.getByRole('button', { name: 'Pratinjau cetak' }).click();
+  await expect(demo.getByText('Kunci')).toHaveCount(0);
+  await expect(demo.getByRole('button', { name: 'Cetak soal' })).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByRole('heading', { level: 1 })).toBeHidden();
+  await expect(page.locator('footer')).toBeHidden();
+  await expect(demo.getByText('1. ' + question)).toBeVisible();
+  await expect(demo.getByRole('listitem')).toHaveCount(4);
+  await expect(page.getByRole('button')).toHaveCount(0);
+  await page.emulateMedia({ media: 'screen' });
+  await demo.getByRole('button', { name: 'Kembali' }).click();
+  await expect(editor).toHaveValue(question);
+});
+
+test('home switches to English on desktop and mobile', async ({ page }) => {
+  await page.goto('/');
+  const menu = page.getByRole('button', { name: 'Buka menu navigasi' });
+  if (await menu.isVisible()) await menu.click();
+  await page.getByRole('button', { name: 'English' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Turn lessons into questions.');
+  await expect(page.getByRole('textbox', { name: 'Edit question' })).toHaveValue(
+    'What role do plants play in a food chain?',
+  );
+});

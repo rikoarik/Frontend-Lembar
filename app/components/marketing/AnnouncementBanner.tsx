@@ -94,10 +94,10 @@ export default function AnnouncementBanner() {
 
   return (
     <aside
-      className="relative flex items-center justify-center bg-brand-accent px-4 py-2 text-white"
+      className="relative flex items-center justify-center bg-brand-accent min-h-control-lg pl-4 pr-12 sm:pl-12 py-2 text-white"
       aria-label={t('ariaLabel')}
     >
-      <div className="flex items-center gap-2 pr-7 sm:pr-0 text-center text-xs sm:text-[13px] leading-5">
+      <div className="flex items-center gap-2 text-center text-xs sm:text-[13px] leading-5">
         <Notification
           color="currentColor"
           size={16}
@@ -119,7 +119,7 @@ export default function AnnouncementBanner() {
       <button
         type="button"
         onClick={handleClose}
-        className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-md p-1 hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="absolute right-1 h-control-lg w-control-lg top-1/2 flex -translate-y-1/2 items-center justify-center rounded-md p-1 hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         aria-label={t('close')}
       >
         <CloseCircle color="currentColor" aria-hidden size={19} />

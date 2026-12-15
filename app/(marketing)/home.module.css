@@ -60,7 +60,7 @@
   object-position: 50% bottom;
 }
 .copy {
-  padding: clamp(100px, 9vw, 184px) var(--gutter) clamp(290px, 22vw, 430px);
+  padding: clamp(110px, 10.6vw, 206px) var(--gutter) clamp(290px, 22vw, 430px);
   margin-inline: auto;
 }
 .copy h1 {
@@ -158,13 +158,16 @@
 .intro:is([data-theme='dark'], [data-theme='accent']) .scene {
   opacity: 0.18;
 }
+.intro:is([data-theme='dark'], [data-theme='accent']) .primary:hover {
+  background: var(--color-accent-soft);
+}
 .intro:is([data-theme='dark'], [data-theme='accent']) .primary {
   background: var(--white);
   color: var(--forest);
 }
 
 .studio {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 76px;
 }
 .studio .wrap {
   align-items: center;
@@ -461,10 +464,10 @@
     font-size: clamp(2.7rem, 6.5vw, 4rem);
   }
   .copy {
-    padding-top: 92px;
+    padding-top: 106px;
   }
   .scene img {
-    object-position: 56% bottom;
+    object-position: 53% bottom;
   }
   .intro {
     min-height: 576px;
@@ -483,9 +486,17 @@
     text-wrap: pretty;
   }
 }
+@media (min-width: 640px) and (max-width: 735px) {
+  .scene img {
+    object-position: 49% bottom;
+  }
+}
 @media (max-width: 639px) {
   .home {
     --gutter: clamp(16px, 5vw, 28px);
+  }
+  .scene img {
+    object-position: 46% bottom;
   }
   .intro {
     min-height: clamp(590px, 147vw, 720px);

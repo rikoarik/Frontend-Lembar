@@ -27,7 +27,7 @@ const SUPPORT_LINKS: readonly FooterLink[] = [
 ];
 
 const linkClass =
-  'font-caption text-caption text-secondary hover:text-burgundy hover:underline transition-all duration-200';
+  'inline-flex items-center min-h-control-lg text-sm text-brand-ink-muted hover:text-brand-accent hover:underline underline-offset-4';
 
 function FooterColumn({
   heading,
@@ -39,11 +39,9 @@ function FooterColumn({
   t: (key: string) => string;
 }) {
   return (
-    <div className="md:col-span-2 flex flex-col gap-unit-4">
-      <span className="font-label-semibold text-ink text-body-sm uppercase tracking-wider">
-        {heading}
-      </span>
-      <div className="flex flex-col gap-unit-2">
+    <div className="md:col-span-2 flex flex-col gap-2">
+      <span className="font-semibold text-brand-accent text-sm">{heading}</span>
+      <div className="flex flex-col items-start">
         {links.map((link) => (
           <Link key={link.key} className={linkClass} href={link.href}>
             {t(`links.${link.key}`)}
@@ -58,11 +56,11 @@ export default function MarketingFooter() {
   const t = useTranslations('marketing.footer');
 
   return (
-    <footer className="w-full bg-paper border-t border-border-strong pt-unit-16 pb-unit-8 select-none">
-      <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-y-unit-12 gap-x-unit-8 pb-unit-12 border-b border-border-subtle">
+    <footer className="w-full bg-white border-t border-brand-line pt-12 pb-12 md:pt-16">
+      <div className="w-[90%] md:w-[88%] max-w-[1160px] mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-12 gap-y-8 gap-x-4 pb-unit-12 border-b border-border-subtle">
           {/* Brand Column */}
-          <div className="md:col-span-6 flex flex-col gap-unit-4">
+          <div className="col-span-full md:col-span-6 flex flex-col gap-unit-4">
             <div className="flex items-center gap-2">
               <Logo variant="mark" alt="" width={36} height={36} />
               <span className="font-h3 text-h3 font-bold tracking-tight text-brand-accent">
@@ -73,7 +71,7 @@ export default function MarketingFooter() {
               A product by Dexotic Software Factory
             </p>
 
-            <p className="font-caption text-caption text-secondary max-w-[300px] leading-relaxed">
+            <p className="text-sm text-brand-ink-muted max-w-[320px] leading-relaxed">
               {t('brandBody')}
             </p>
           </div>
@@ -85,7 +83,7 @@ export default function MarketingFooter() {
 
         {/* Bottom Section */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-unit-8">
-          <p className="font-caption text-caption text-secondary text-center sm:text-left">
+          <p className="font-caption text-caption text-brand-ink-muted text-center sm:text-left">
             {t('copyright')}
           </p>
           <span className="font-caption text-caption text-brand-ink-muted">
