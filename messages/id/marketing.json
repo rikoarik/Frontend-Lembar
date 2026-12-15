@@ -40,7 +40,11 @@
       "quotaFromCatalog": "Kuota mengikuti katalog aktif",
       "schoolName": "Sekolah & Institusi",
       "schoolPrice": "Hubungi kami",
-      "schoolBody": "Harga, kapasitas, dan dukungan disesuaikan dengan kebutuhan institusi."
+      "schoolBody": "Harga, kapasitas, dan dukungan disesuaikan dengan kebutuhan institusi.",
+      "perMonth": "per bulan",
+      "perYear": "per tahun",
+      "choosePlan": "Lihat paket",
+      "schoolCta": "Hubungi tim"
     },
     "catalogUpdate": {
       "eyebrow": "Katalog diperbarui",
@@ -170,12 +174,12 @@
         "title": "Generator Soal AI untuk Guru — Forma Class",
         "description": "Generator soal otomatis berbasis AI untuk guru Indonesia. Buat draft ujian, ulangan, dan latihan dari materi atau PDF, lalu tinjau sebelum digunakan."
       },
-      "eyebrow": "Workspace asesmen berbasis AI untuk guru",
-      "title": "Buat soal ujian otomatis. Tetap dalam kendali guru.",
-      "body": "Ubah materi kurikulum atau PDF menjadi draft soal, tinjau setiap butir, lalu cetak atau bagikan ujian melalui tautan. Siswa dapat mengerjakan langsung dan guru melihat hasilnya.",
-      "primaryCta": "Mulai membuat soal",
+      "eyebrow": "Workspace asesmen untuk guru dan sekolah",
+      "title": "Dari materi ajar, menjadi asesmen yang bermakna.",
+      "body": "Buat soal dari materi atau PDF, tinjau setiap butir, bagikan ujian kepada siswa, dan evaluasi hasil pembelajaran. Semua dalam satu ruang kerja.",
+      "primaryCta": "Mulai gratis",
       "primaryCtaSession": "Buka workspace",
-      "secondaryCta": "Lihat contoh hasil generator",
+      "secondaryCta": "Lihat contoh soal",
       "cardBadge": "Draft AI siap tinjau",
       "features": {
         "0": {
@@ -258,7 +262,79 @@
           "share": "Bagikan link"
         },
         "caption": "Ilustrasi alur kerja, bukan hasil generate langsung."
-      }
+      },
+      "demoCta": "Coba demo ujian",
+      "heroProof": {
+        "0": "Kurikulum atau PDF",
+        "1": "Kontrol penuh guru",
+        "2": "Cetak dan ujian online"
+      },
+      "showcase": {
+        "eyebrow": "SATU WORKSPACE, SELURUH ALUR ASESMEN",
+        "title": "Lebih dari sekadar generator soal.",
+        "body": "Siapkan asesmen sesuai kebutuhan kelas, dari menyusun soal sampai melihat hasil pengerjaan siswa.",
+        "items": {
+          "0": {
+            "title": "Buat soal dari materi Anda",
+            "body": "Gunakan AI untuk menyiapkan draft soal berdasarkan materi yang dipilih.",
+            "detail": "Materi IPA — Ekosistem.pdf"
+          },
+          "1": {
+            "title": "Tinjau dan edit setiap butir",
+            "body": "Guru menentukan pertanyaan, kunci jawaban, dan kesiapan soal sebelum finalisasi.",
+            "detail": "Draft soal · Tinjau kunci jawaban"
+          },
+          "2": {
+            "title": "Ujian online melalui tautan",
+            "body": "Bagikan tautan kepada siswa untuk mengerjakan ujian tanpa membuat akun.",
+            "detail": "Tautan ujian · Akses siswa"
+          },
+          "3": {
+            "title": "Lihat hasil pengerjaan",
+            "body": "Lihat respons siswa, penilaian otomatis untuk jenis soal yang didukung, dan ekspor rekap.",
+            "detail": "Respons siswa · Rekap CSV"
+          },
+          "4": {
+            "title": "Dokumen siap cetak",
+            "body": "Unduh PDF untuk kebutuhan kelas dan sesuaikan kop serta identitas sekolah pada dokumen.",
+            "detail": "PDF · Kop sekolah"
+          }
+        }
+      },
+      "demo": {
+        "eyebrow": "COBA PENGALAMAN SISWA",
+        "title": "Seperti ini siswa mengerjakan soal.",
+        "body": "Pilih jawaban dan lihat umpan balik dari contoh ujian. Tautan ujian sebenarnya dapat dibagikan oleh guru setelah soal difinalkan.",
+        "subject": "Contoh asesmen · IPA",
+        "question": "Apa peran tumbuhan hijau dalam rantai makanan?",
+        "options": {
+          "0": "Pengurai",
+          "1": "Produsen",
+          "2": "Konsumen tingkat pertama",
+          "3": "Konsumen tingkat kedua"
+        },
+        "submit": "Periksa jawaban",
+        "retry": "Coba lagi",
+        "correct": "Jawaban benar!",
+        "incorrect": "Belum tepat.",
+        "explanation": "Tumbuhan hijau adalah produsen karena menghasilkan makanan melalui fotosintesis.",
+        "disclaimer": "Demo menggunakan satu soal contoh tetap. Tidak perlu login, tidak memakai kuota AI, dan jawaban demo tidak dikirim ke server."
+      },
+      "audience": {
+        "title": "Dirancang untuk kebutuhan pendidikan.",
+        "teacher": {
+          "title": "Untuk guru",
+          "body": "Susun ulangan, latihan, dan evaluasi sesuai materi kelas. Simpan kendali atas setiap soal yang dibagikan.",
+          "cta": "Mulai membuat asesmen"
+        },
+        "school": {
+          "title": "Untuk sekolah",
+          "body": "Pelajari workspace institusi, pengelolaan akun guru, dan fitur yang tersedia pada program sekolah.",
+          "cta": "Lihat solusi sekolah"
+        }
+      },
+      "faqTitle": "Pertanyaan yang sering diajukan.",
+      "faqMore": "Lihat semua pertanyaan"
     },
     "generator": {
       "meta": {

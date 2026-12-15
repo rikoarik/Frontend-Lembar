@@ -10,8 +10,8 @@ const ROUTES = [
   {
     name: 'home',
     path: '/',
-    heading: /Buat soal ujian otomatis\. Tetap dalam kendali guru\./i,
-    cta: /Mulai membuat soal/i,
+    heading: /Dari materi ajar, menjadi asesmen yang bermakna\./i,
+    cta: /Mulai gratis/i,
   },
   {
     name: 'untuk-sekolah',

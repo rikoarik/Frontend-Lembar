@@ -40,6 +40,7 @@ it('renders a published home with the local signup route', async () => {
   );
   expect(html).toContain('CMS demo');
   expect(html).toContain('id="contoh-hasil"');
+  expect(html).toContain('id="demo-ujian"');
   expect(html).toContain('howTitle');
   expect(html).toContain('whyTitle');
   expect(html).toContain('href="/daftar"');
