@@ -274,3 +274,33 @@
     margin-top: 17px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .actions a > svg {
+    transition: translate 180ms ease-out;
+  }
+  .actions a:is(:hover, :focus-visible) > svg {
+    translate: 4px;
+  }
+  .metrics,
+  .grid {
+    animation: rise 340ms 65ms ease-out backwards;
+  }
+  .grid {
+    animation-delay: 120ms;
+  }
+  .bar {
+    animation: fill 500ms 200ms ease-out backwards;
+    transform-origin: left;
+  }
+  @keyframes fill {
+    from {
+      scale: 0 1;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+}

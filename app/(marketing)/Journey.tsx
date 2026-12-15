@@ -10,6 +10,23 @@ export default function Journey() {
       last.current = path;
       recordMarketing(path === '/untuk-sekolah' ? 'school_view' : 'landing_view');
     }
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.setAttribute('data-arrived', '');
+              observer?.unobserve(entry.target);
+            }
+          })
+        : null;
+    document
+      .querySelectorAll(
+        '.forma main > section, .forma main > article, .forma main > div > section:not([data-reveal])',
+      )
+      .forEach((section) => {
+        if (!section.querySelector('[data-reveal]')) observer?.observe(section);
+      });
     let touched = false;
     const listen = (e: Event) => {
       if (!(e.target instanceof Element)) return;
@@ -32,6 +49,7 @@ export default function Journey() {
     document.addEventListener('click', listen);
     document.addEventListener('change', listen);
     return () => {
+      observer?.disconnect();
       document.removeEventListener('click', listen);
       document.removeEventListener('change', listen);
     };

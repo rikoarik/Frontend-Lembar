@@ -88,3 +88,43 @@
     padding: 14px;
   }
 }
+.shell [data-drawer] {
+  transition: opacity 160ms;
+}
+.shell [data-drawer][inert] {
+  opacity: 0;
+  pointer-events: none;
+}
+@starting-style {
+  .shell [data-drawer] {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell [data-drawer] > div {
+    transition: translate 180ms ease-out;
+  }
+  .shell [data-drawer][inert] > div {
+    translate: -24px;
+  }
+  @starting-style {
+    .shell [data-drawer] > div {
+      translate: -24px;
+    }
+  }
+  .shell main > div {
+    animation: enter 300ms ease-out backwards;
+  }
+  .shell nav a svg {
+    transition: translate 170ms;
+  }
+  .shell nav a:is(:hover, :focus-visible) svg {
+    translate: 2px;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}

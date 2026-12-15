@@ -1372,3 +1372,87 @@
     visibility: hidden;
   }
 }
+.fc-mobile[inert] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.fc-group {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px;
+  border-top: 1px solid var(--rule);
+  font-weight: 650;
+}
+.fc-group[aria-expanded='true'] {
+  color: var(--pine);
+}
+.fc-group[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.fc-fold {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.fc-fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.fc-fold[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.fc-mobile {
+  transition:
+    opacity 150ms,
+    visibility 150ms;
+}
+.fc-fold {
+  transition: opacity 150ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fc-mobile {
+    transition:
+      opacity 160ms,
+      visibility 160ms,
+      translate 180ms ease-out;
+  }
+  .fc-mobile[inert] {
+    translate: 0 -8px;
+  }
+  .fc-fold {
+    transition:
+      grid-template-rows 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 180ms;
+  }
+  .fc-group svg {
+    transition: transform 260ms ease-out;
+  }
+  .forma :is(.fc-btn, .fc-list a, .fc-link) > svg {
+    transition: translate 200ms ease-out;
+  }
+  .forma :is(.fc-btn, .fc-list a, .fc-link):is(:hover, :focus-visible) > svg {
+    translate: 3px;
+  }
+  .fc-tabs button {
+    transition:
+      background-color 180ms,
+      color 180ms,
+      scale 120ms;
+  }
+  .fc-tabs button:active,
+  .fc-btn:active {
+    scale: 0.98;
+  }
+  .forma [data-arrived] :is(.fc-title, .fc-lead, .fc-actions) {
+    animation: fc-arrive 460ms ease-out backwards;
+  }
+  .forma [data-arrived] .fc-lead {
+    animation-delay: 60ms;
+  }
+  .forma [data-arrived] .fc-actions {
+    animation-delay: 110ms;
+  }
+}

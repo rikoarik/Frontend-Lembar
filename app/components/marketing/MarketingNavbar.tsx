@@ -1,5 +1,6 @@
 'use client';
 import {
+  ArrowDown2,
   Magicpen,
   DocumentText,
   Edit2,
@@ -52,11 +53,13 @@ export default function MarketingNavbar({
     cta = useTranslations('marketing.cta');
   const [open, set] = useState(''),
     [mobile, show] = useState(false);
+  const [group, expand] = useState('');
   const root = useRef<HTMLElement>(null),
     toggle = useRef<HTMLButtonElement>(null);
   const path = usePathname();
   function close() {
     set('');
+    expand('');
     show(false);
   }
   useEffect(() => {
@@ -209,7 +212,7 @@ export default function MarketingNavbar({
             aria-label={mobile ? nav('closeMenu') : nav('openMenu')}
             aria-expanded={mobile}
             aria-controls="fc-mobile"
-            onClick={() => show(!mobile)}
+            onClick={() => (mobile ? close() : show(true))}
           >
             {mobile ? (
               <CloseCircle color="currentColor" size={26} />
@@ -219,27 +222,46 @@ export default function MarketingNavbar({
           </button>
         </div>
       </div>
-      {mobile && (
-        <nav className="fc-mobile" id="fc-mobile" aria-label={nav('ariaMobile')}>
-          <div>
-            {login}
-            <LocaleSwitcher compact onPick={close} className="fc-lang" />
-          </div>
-          <Link onClick={close} href="/contoh-soal">
-            {t('examples')}
-          </Link>
-          <Link onClick={close} href="/harga">
-            {t('pricing')}
-          </Link>
-          {(['products', 'solutions', 'resources'] as const).map((k) => (
-            <div key={k}>
-              <strong>{t(k)}</strong>
-              {links(k)}
+      <nav
+        inert={!mobile}
+        aria-hidden={!mobile}
+        className="fc-mobile"
+        id="fc-mobile"
+        aria-label={nav('ariaMobile')}
+      >
+        <div>
+          {login}
+          <LocaleSwitcher compact onPick={close} className="fc-lang" />
+        </div>
+        <Link onClick={close} href="/contoh-soal">
+          {t('examples')}
+        </Link>
+        <Link onClick={close} href="/harga">
+          {t('pricing')}
+        </Link>
+        {(['products', 'solutions', 'resources'] as const).map((k) => (
+          <div key={k}>
+            <button
+              className="fc-group"
+              aria-controls={'fc-mobile-' + k}
+              aria-expanded={group === k}
+              onClick={() => expand(group === k ? '' : k)}
+            >
+              {t(k)}
+              <ArrowDown2 size={18} color="currentColor" aria-hidden />
+            </button>
+            <div
+              className="fc-fold"
+              id={'fc-mobile-' + k}
+              inert={group !== k}
+              aria-hidden={group !== k}
+            >
+              <div>{links(k)}</div>
             </div>
-          ))}
-          {primary}
-        </nav>
-      )}
+          </div>
+        ))}
+        {primary}
+      </nav>
     </header>
   );
 }

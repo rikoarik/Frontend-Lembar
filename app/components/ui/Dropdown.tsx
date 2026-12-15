@@ -9,6 +9,7 @@ import {
   type KeyboardEvent,
   type AriaAttributes,
 } from 'react';
+import { usePresence } from './usePresence';
 import { createPortal } from 'react-dom';
 import { ArrowDown2, TickCircle } from 'iconsax-react';
 import styles from './Dropdown.module.css';
@@ -54,6 +55,7 @@ export function Dropdown({
   const selected = options.findIndex((item) => item.value === String(value));
   const active = Math.min(cursor ?? Math.max(0, selected), options.length - 1);
   const open = !!host && cursor !== null && !disabled && options.length > 0;
+  const present = usePresence(open);
   function close() {
     move(null);
     buffer.current.query = '';
@@ -88,6 +90,7 @@ export function Dropdown({
         ),
       );
       Object.assign(panel.style, {
+        transformOrigin: up ? 'bottom' : 'top',
         width: width + 'px',
         left: Math.max(10, Math.min(box.left, w - width - 10)) + 'px',
         maxHeight: Math.max(0, Math.min(312, up ? above : below)) + 'px',
@@ -200,14 +203,17 @@ export function Dropdown({
           <ArrowDown2 className={styles.arrow} size={16} color="currentColor" aria-hidden />
         )}
       </button>
-      {open &&
+      {host &&
+        present &&
         createPortal(
           <div
             id={list}
             ref={popup}
             role="listbox"
-            aria-label={listLabel ?? aria['aria-label']}
-            aria-labelledby={listLabel || aria['aria-label'] ? undefined : control}
+            inert={!open}
+            aria-hidden={!open}
+            aria-label={open ? (listLabel ?? aria['aria-label']) : undefined}
+            aria-labelledby={!open || listLabel || aria['aria-label'] ? undefined : control}
             className={styles.menu}
             data-dropdown-popup=""
             onMouseDown={(e) => e.preventDefault()}

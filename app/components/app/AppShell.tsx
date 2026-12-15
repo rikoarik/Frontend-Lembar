@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePresence } from '../ui/usePresence';
 import styles from './shell.module.css';
 import { LocaleSwitcher } from '@/src/i18n/LocaleSwitcher';
 import { RoleSwitcher } from '@/src/features/admin/RoleSwitcher';
@@ -22,6 +23,7 @@ export function AppShell({ children }: AppShellProps) {
   const { activeWorkspace, workspaces, switchWorkspace, announcement, displayName } =
     useWorkspace();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const drawerPresent = usePresence(mobileNavOpen);
   const [collapsed, setCollapsed] = useState(false);
   const [planLabel, setPlanLabel] = useState(() => t('plan.freeLabel'));
 
@@ -114,10 +116,13 @@ export function AppShell({ children }: AppShellProps) {
           />
         </div>
 
-        {mobileNavOpen ? (
+        {drawerPresent ? (
           <div
             className="fixed inset-0 z-[var(--z-modal)] md:hidden"
             ref={drawer}
+            data-drawer=""
+            inert={!mobileNavOpen}
+            aria-hidden={!mobileNavOpen}
             role="dialog"
             onKeyDown={(e) => {
               if (e.key === 'Escape') setMobileNavOpen(false);

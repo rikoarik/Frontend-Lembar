@@ -155,3 +155,30 @@
     transition: none;
   }
 }
+.menu {
+  transition:
+    opacity 140ms ease-out,
+    scale 170ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.menu[inert] {
+  opacity: 0;
+  scale: 0.97;
+  pointer-events: none;
+}
+@starting-style {
+  .menu {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+.menu [role='option'] {
+  transition:
+    background-color 120ms,
+    color 120ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    transition: opacity 100ms;
+    scale: none !important;
+  }
+}
