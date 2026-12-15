@@ -10,7 +10,7 @@ const ROUTES = [
   {
     name: 'home',
     path: '/',
-    heading: /Dari materi, menjadi soal bermakna\./i,
+    heading: /Buat soal dari materi Anda\./i,
     cta: /Mulai membuat soal/i,
   },
   {

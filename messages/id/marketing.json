@@ -29,8 +29,8 @@
     "quotaFromCatalog": "Kuota pembuatan soal mengikuti katalog aktif",
     "popular": "Populer",
     "landing": {
-      "emptyTitle": "Untuk guru dan sekolah.",
-      "emptyBody": "Lihat pilihan paket dan kuota pembuatan soal untuk Anda atau tim sekolah.",
+      "emptyTitle": "Paket untuk guru dan sekolah",
+      "emptyBody": "Bandingkan kuota pembuatan soal untuk kelas Anda atau pelajari cara mengelola akses guru di satu sekolah.",
       "viewPlans": "Lihat paket",
       "title": "Pilih sesuai kebutuhan kelas.",
       "body": "Harga dan batas kuota pembuatan soal di bawah ini diambil langsung dari katalog paket aktif.",
@@ -113,7 +113,7 @@
     },
     "footer": {
       "brandAlt": "Forma Class logo",
-      "brandBody": "Platform pembuatan asesmen pintar berbasis AI yang dirancang khusus untuk meningkatkan produktivitas dan kualitas pengajaran pendidik di Indonesia.",
+      "brandBody": "Buat soal dari materi pelajaran, tinjau kunci jawaban, lalu cetak atau bagikan ke siswa.",
       "sections": {
         "services": "Layanan",
         "company": "Perusahaan",
@@ -172,42 +172,13 @@
         "title": "Generator Soal AI untuk Guru — Forma Class",
         "description": "Generator soal otomatis berbasis AI untuk guru Indonesia. Buat draft ujian, ulangan, dan latihan dari materi atau PDF, lalu tinjau sebelum digunakan."
       },
-      "eyebrow": "Asisten AI untuk guru",
-      "title": "Dari materi,",
-      "body": "Ubah materi pelajaran atau PDF menjadi soal dengan bantuan AI. Anda bisa meninjau, mengedit, lalu mencetak atau membagikannya ke siswa.",
+      "title": "Buat soal dari materi Anda.",
+      "body": "Unggah PDF atau pilih materi pelajaran. AI menyusun draf soal yang bisa Anda edit, cetak, atau bagikan ke siswa.",
       "primaryCta": "Mulai membuat soal",
       "primaryCtaSession": "Buka workspace",
-      "secondaryCta": "Lihat demo",
-      "features": {
-        "0": {
-          "title": "Kurikulum Indonesia"
-        },
-        "1": {
-          "title": "Materi dari PDF"
-        },
-        "2": {
-          "title": "Soal bisa diedit"
-        },
-        "3": {
-          "title": "Cetak atau bagikan"
-        }
-      },
-      "howTitle": "Coba buat satu soal.",
-      "steps": {
-        "0": {
-          "title": "Pilih materi",
-          "body": "Mulai dengan memilih salah satu topik contoh di lembar ini."
-        },
-        "1": {
-          "title": "Tinjau draf soal",
-          "body": "Periksa kunci jawaban dan sesuaikan kalimat soal untuk kelas Anda."
-        },
-        "2": {
-          "title": "Lihat hasil cetak",
-          "body": "Begini tampilan soal untuk siswa. Kunci jawaban hanya terlihat saat meninjau."
-        }
-      },
-      "whyTitle": "Sebelum mulai.",
+      "secondaryCta": "Coba demo",
+      "howTitle": "Coba edit satu soal.",
+      "whyTitle": "Pertanyaan guru",
       "benefits": {
         "0": {
           "title": "Bisakah saya memakai materi sendiri?",
@@ -226,12 +197,11 @@
           "body": "Cetak soal dari PDF atau bagikan tautan ujian. Untuk ujian daring, Anda bisa melihat hasilnya di ruang kerja."
         }
       },
-      "finalTitle": "Beri bentuk pada pengetahuan.",
+      "finalTitle": "Apa yang Anda ajarkan besok?",
       "finalCta": "Buat soal pertama",
       "finalCtaSession": "Buka workspace",
       "schemaDescription": "Forma Class membantu guru membuat, meninjau, dan membagikan soal dari materi kurikulum atau PDF.",
       "schemaPageName": "Forma Class — Generator Soal AI untuk Guru",
-      "tagline": "Where knowledge takes shape.",
       "preview": {
         "label": "Contoh tampilan pembuatan soal Forma Class",
         "workspace": "Forma Class · Workspace asesmen",
@@ -252,12 +222,8 @@
           "pdf": "PDF",
           "share": "Bagikan link"
         },
-        "caption": "Simulasi dengan contoh soal. Perubahan hanya berlaku di halaman ini."
+        "caption": "Contoh ini hanya tersimpan selama halaman terbuka."
       },
-      "lineTwo": "menjadi soal",
-      "accent": "bermakna.",
-      "packages": "Paket & harga",
-      "faqLabel": "Tanya jawab",
       "more": "Semua pertanyaan",
       "math": {
         "source": "Matematika · Kelas 4 · Pecahan",
@@ -279,22 +245,21 @@
         }
       },
       "demo": {
-        "title": "Coba contoh interaktif.",
-        "label": "Demo interaktif",
+        "title": "Contoh soal interaktif",
+        "intro": "Pilih materi, ubah kalimat soal, lalu lihat lembar yang akan diterima siswa.",
+        "choose": "Pilih materi",
         "print": "Pratinjau cetak",
-        "sample": "Contoh",
-        "choose": "Topik untuk kelas Anda",
         "name": "Nama",
         "edit": "Edit pertanyaan",
         "required": "Pertanyaan perlu diisi.",
         "key": "Kunci",
         "back": "Kembali",
-        "next": {
-          "0": "Lihat draf soal",
-          "1": "Pratinjau cetak",
-          "2": "Ganti materi"
-        }
-      }
+        "reset": "Atur ulang",
+        "student": "Lembar siswa",
+        "teacher": "Draf guru",
+        "printAction": "Cetak soal"
+      },
+      "schoolLink": "Untuk sekolah"
     },
     "generator": {
       "meta": {
