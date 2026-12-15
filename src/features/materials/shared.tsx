@@ -4,6 +4,7 @@ import { Dropdown } from '@/app/components/ui/Dropdown';
 import s from './materials.module.css';
 export { s };
 export type Content = Record<string, string>;
+export type Term = { id: string; schoolYear: string; semester: string; active: boolean };
 export type Row = {
   favorite?: boolean;
   uses?: number;
@@ -37,6 +38,7 @@ export function useList<T>(path: string) {
     data: T[];
     workspaceId?: string;
     curriculum?: string;
+    terms?: Term[];
     error?: string;
   }>();
   const [n, refresh] = useState(0);
@@ -60,6 +62,7 @@ export function useList<T>(path: string) {
     rows: current?.data ?? [],
     workspace: current?.workspaceId,
     curriculum: current?.curriculum,
+    terms: current?.terms || [],
     loading: Boolean(path && !current),
     error: current?.error,
     reload: () => refresh((v) => v + 1),
@@ -162,10 +165,11 @@ export function Fields({
             {field('subject', 'Mata pelajaran', true)}
             {field('curriculum', 'Kurikulum')}
             {field('folder', 'Folder')}
+            {field('schoolYear', 'Tahun ajaran')}
           </>
         )}
-        {field('chapter', 'Bab')}
-        {field('subchapter', 'Subbab')}
+        {!ops && field('chapter', 'Bab')}
+        {!ops && field('subchapter', 'Subbab')}
         <Select
           label="Semester"
           value={data.semester || ''}

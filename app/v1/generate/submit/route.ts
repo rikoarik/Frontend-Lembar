@@ -31,11 +31,20 @@ function toQuestionTypeCounts(value: unknown): QuestionTypeCounts {
   };
 }
 
+function pdfIds(body: Record<string, unknown>) {
+  return [
+    ...new Set(
+      [body.sourceId, ...(Array.isArray(body.sourceIds) ? body.sourceIds : [])].filter(
+        (id): id is string => typeof id === 'string' && !!id,
+      ),
+    ),
+  ];
+}
 function sanitizeGenerationContext(body: Record<string, unknown>) {
   const sourceMode =
     body.sourceMode === 'pdf' || (body.sourceMode === 'pustaka' && body.sourceId)
       ? 'pdf'
-      : body.sourceMode === 'katalog+pdf'
+      : body.sourceMode === 'katalog+pdf' || pdfIds(body).length > 0
         ? 'catalog_and_pdf'
         : 'catalog';
   const materialIds = Array.isArray(body.materialIds)
@@ -98,6 +107,7 @@ function buildBlueprintItems(
     toQuestionTypeCounts(body.questionTypeCounts),
   );
   const difficulties = buildDifficultyDistribution(count, requestedDifficulty);
+  const uploads = pdfIds(body);
   let sequence = 0;
 
   return QUESTION_TYPES.flatMap((questionType) =>
@@ -108,7 +118,7 @@ function buildBlueprintItems(
       cognitiveLevel: null,
       topicHint: String(body.teacherFocus || body.subjectId || ''),
       outcomeId: null,
-      sourceUploadId: typeof body.sourceId === 'string' && body.sourceId ? body.sourceId : null,
+      sourceUploadId: uploads.length ? uploads[(sequence - 1) % uploads.length] : null,
     })),
   );
 }
@@ -162,6 +172,17 @@ export async function POST(request: NextRequest) {
 
   const idempotencyKey = request.headers.get('idempotency-key') || crypto.randomUUID();
   const count = Math.min(200, Math.max(1, Number(body.questionCount) || 1));
+  if (pdfIds(body).length > count)
+    return NextResponse.json(
+      {
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Jumlah soal minimal sama dengan jumlah PDF.',
+          retryable: false,
+        },
+      },
+      { status: 400 },
+    );
   const reviewMode = body.reviewMode === 'detail' ? 'detail' : 'quick';
   const requestedDifficulty = String(body.difficulty || 'medium');
   const blueprintItems = buildBlueprintItems(body, count, requestedDifficulty);
@@ -192,7 +213,7 @@ export async function POST(request: NextRequest) {
         durationMinutes: Number.isFinite(Number(body.durationMinutes))
           ? Number(body.durationMinutes)
           : undefined,
-        sourceUploadIds: typeof body.sourceId === 'string' && body.sourceId ? [body.sourceId] : [],
+        sourceUploadIds: pdfIds(body),
         reviewMode,
         generationContext,
         blueprintItems,

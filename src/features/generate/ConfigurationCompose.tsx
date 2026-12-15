@@ -115,12 +115,19 @@ export default function ConfigurationCompose() {
       : INITIAL_COMPOSITION_VALUES,
   );
   const [savedId, chooseSaved] = useState(searchParams.get('material') || '');
+  const [extras, setExtras] = useState<string[]>([]);
+  const [combine, setCombine] = useState(false);
   const library = useList<Row>(
-    formValues.sourceMode === 'pustaka' || savedId
+    formValues.sourceMode === 'pustaka' || savedId || combine || extras.length
       ? endpoint + '?workspaceId=' + encodeURIComponent(workspaceId)
       : '',
   );
-  const saved = library.rows.find((r) => r.id === savedId);
+  const saved =
+    formValues.sourceMode === 'pustaka' ? library.rows.find((r) => r.id === savedId) : undefined;
+  const extraRows = useMemo(
+    () => library.rows.filter((r) => extras.includes(r.id) && r.id !== saved?.id),
+    [library.rows, extras, saved],
+  );
   const values = useMemo(
     () =>
       formValues.sourceMode === 'pustaka'
@@ -482,7 +489,7 @@ export default function ConfigurationCompose() {
       setLocalErrors({});
       const gradeLabel = grades.find((g) => g.id === values.gradeId)?.label;
       const subjectLabel = subjects.find((s) => s.id === values.subjectId)?.label;
-      const text =
+      const baseText =
         values.materialText ||
         materials
           .filter((m) => values.materialIds.includes(m.id))
@@ -490,28 +497,41 @@ export default function ConfigurationCompose() {
             reference({ ...((m as { details?: Content }).details || {}), title: m.label }),
           )
           .join('\n\n');
-      if (text.length > 16000) {
-        setLocalErrors({
-          materialIds: 'Isi gabungan melebihi 16.000 karakter. Pilih lebih sedikit materi.',
-        });
+      const text = [baseText, ...extraRows.map((r) => reference(r.content))]
+        .filter(Boolean)
+        .join('\n\n');
+      const sourceIds = [
+        ...new Set([values.sourceId, ...extraRows.map((r) => r.content.sourceId)].filter(Boolean)),
+      ];
+      const issue =
+        extras.length !== extraRows.length
+          ? 'Periksa kembali sumber tambahan yang tersedia.'
+          : sourceIds.length > values.questionCount
+            ? 'Jumlah soal minimal sama dengan jumlah PDF.'
+            : text.length > 16000
+              ? 'Isi gabungan melebihi 16.000 karakter. Pilih lebih sedikit materi.'
+              : '';
+      if (issue) {
+        setLocalErrors({ materialText: issue });
+        document.getElementById('extra-materials')?.focus();
         return;
       }
-      const result = await generateSubmit.submit(
-        {
-          ...values,
-          materialText: text,
-          gradeLabel: gradeLabel || values.gradeLabel,
-          subjectLabel: subjectLabel || values.subjectLabel,
-        },
-        workspaceId,
-      );
-      if (result.ok && saved)
-        void api(endpoint, {
-          action: 'use',
-          id: saved.id,
-          workspaceId,
-          jobId: result.value.jobId,
-        }).catch(() => undefined);
+      const payload = {
+        ...values,
+        sourceIds,
+        materialText: text,
+        gradeLabel: gradeLabel || values.gradeLabel,
+        subjectLabel: subjectLabel || values.subjectLabel,
+      };
+      const result = await generateSubmit.submit(payload, workspaceId);
+      if (result.ok)
+        for (const row of saved ? [saved, ...extraRows] : extraRows)
+          void api(endpoint, {
+            action: 'use',
+            id: row.id,
+            workspaceId,
+            jobId: result.value.jobId,
+          }).catch(() => undefined);
       if (
         !result.ok &&
         !['ENTITLEMENT_REQUIRED', 'SUBSCRIPTION_INACTIVE', 'QUOTA_EXHAUSTED'].includes(
@@ -521,7 +541,7 @@ export default function ConfigurationCompose() {
         setCompositionError(result.error);
       }
     },
-    [values, workspaceId, generateSubmit, grades, subjects, materials, t, saved],
+    [values, workspaceId, generateSubmit, grades, subjects, materials, t, saved, extraRows, extras],
   );
 
   const saveTemplate = useCallback(async () => {
@@ -788,6 +808,7 @@ export default function ConfigurationCompose() {
                           checked={values.sourceMode === mode}
                           onChange={() => {
                             chooseSaved('');
+                            setExtras([]);
                             update('sourceMode', mode);
                           }}
                           className="sr-only"
@@ -840,6 +861,7 @@ export default function ConfigurationCompose() {
                       ]}
                       onValueChange={(id) => {
                         chooseSaved(id);
+                        setExtras((prev) => prev.filter((key) => key !== id));
                         setLocalErrors({});
                       }}
                     />
@@ -1085,6 +1107,61 @@ export default function ConfigurationCompose() {
                     ) : null}
                   </div>
                 )}
+                <details
+                  className="rounded-xl border border-current/15 p-3 text-sm"
+                  onToggle={(e) => setCombine(e.currentTarget.open)}
+                >
+                  <summary id="extra-materials" className="cursor-pointer font-semibold">
+                    Gabungkan sumber {extras.length > 0 && ' · ' + extras.length}
+                  </summary>
+                  <p className="my-2">
+                    Pilih materi tambahan dari pustaka. Jika ada beberapa PDF, setiap soal memakai
+                    satu PDF secara bergiliran.
+                  </p>
+                  <div className="max-h-60 overflow-auto">
+                    {library.loading
+                      ? 'Memuat pustaka…'
+                      : library.error ||
+                        (!library.rows.some((r) => r.id !== saved?.id)
+                          ? 'Belum ada materi lain.'
+                          : library.rows
+                              .filter((r) => r.id !== saved?.id)
+                              .map((r) => (
+                                <label
+                                  key={r.id}
+                                  className="flex min-h-11 cursor-pointer items-center gap-3 border-t border-current/10 py-2"
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={extras.includes(r.id)}
+                                    onChange={() => {
+                                      setExtras((prev) =>
+                                        prev.includes(r.id)
+                                          ? prev.filter((id) => id !== r.id)
+                                          : [...prev, r.id],
+                                      );
+                                      setLocalErrors({});
+                                    }}
+                                  />
+                                  <span className="min-w-0 break-words">
+                                    {r.content.title} · {r.content.grade} ·{' '}
+                                    {r.content.sourceId ? 'PDF' : 'Teks'}
+                                  </span>
+                                </label>
+                              )))}
+                  </div>
+                  {extras.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setExtras([]);
+                        setLocalErrors({});
+                      }}
+                    >
+                      Kosongkan pilihan tambahan
+                    </button>
+                  )}
+                </details>
               </div>
             </Panel>
 

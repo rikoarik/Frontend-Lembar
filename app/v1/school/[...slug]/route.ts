@@ -1,3 +1,4 @@
+import { proxyAuthenticatedRequest } from '@/src/lib/api/bffProxy';
 import { cookies } from 'next/headers';
 import { NextResponse, type NextRequest } from 'next/server';
 import { backendFetch, JWT_COOKIE, SESSION_COOKIE } from '@/src/lib/api/session';
@@ -32,6 +33,11 @@ function extractToken(
 
 async function handleProxy(request: NextRequest, context: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await context.params;
+  if (request.method === 'GET' && slug.length === 3 && slug[0] === 'materials' && slug[2] === 'pdf')
+    return proxyAuthenticatedRequest(
+      request,
+      '/v1/school/materials/' + encodeURIComponent(slug[1]) + '/pdf',
+    );
   const fullPath = `/v1/school/${slug.join('/')}${request.nextUrl.search}`;
 
   const jar = await cookies();

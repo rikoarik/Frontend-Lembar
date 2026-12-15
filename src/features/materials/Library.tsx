@@ -1,4 +1,5 @@
 'use client';
+import { Terms } from './Terms';
 import { useState } from 'react';
 import Link from 'next/link';
 import { PrivatePdfSource } from '@/src/features/pdf-source';
@@ -18,6 +19,7 @@ import {
 } from './shared';
 const labels: Record<string, string> = {
   private: 'Pribadi',
+  archived: 'Arsip',
   pending: 'Menunggu tinjauan',
   published: 'Terbit',
   returned: 'Dikembalikan',
@@ -27,6 +29,7 @@ const actions: Record<string, string> = {
   return: 'Kembalikan',
   submit: 'Ajukan ke sekolah',
   archive: 'Arsipkan',
+  restore: 'Pulihkan sebagai materi pribadi',
 };
 function History({ id }: { id: string }) {
   const list = useList<Row>(endpoint + '?history=' + id);
@@ -53,7 +56,9 @@ export function Library({
   school?: boolean;
   workspace?: string;
 }) {
-  const list = useList<Row>(endpoint + '?workspaceId=' + encodeURIComponent(workspace));
+  const list = useList<Row>(endpoint + '?archive=1&workspaceId=' + encodeURIComponent(workspace));
+  const activeTerm = list.terms.find((t) => t.active);
+  const [filters, setFilters] = useState<Content>({});
   const scope = workspace || list.workspace || '';
   const [preference, setPreference] = useState<string>();
   const [tab, setTab] = useState(admin ? 'all' : 'mine'),
@@ -67,15 +72,30 @@ export function Library({
     [message, say] = useState('');
 
   const tabs = admin
-    ? { all: 'Semua', pending: 'Perlu ditinjau', published: 'Terbit', mine: 'Milik saya' }
-    : { mine: 'Pribadi', ...(school ? { published: 'Dari sekolah' } : {}), stars: 'Favorit' };
-  const rows = list.rows.filter(
-    (r) =>
-      tab === 'all' || (tab === 'mine' ? r.mine : tab === 'stars' ? !!r.favorite : tab === r.state),
+    ? {
+        all: 'Semua',
+        pending: 'Perlu ditinjau',
+        published: 'Terbit',
+        mine: 'Milik saya',
+        archived: 'Arsip',
+      }
+    : {
+        mine: 'Pribadi',
+        ...(school ? { published: 'Dari sekolah' } : {}),
+        stars: 'Favorit',
+        archived: 'Arsip',
+      };
+  const rows = list.rows.filter((r) =>
+    tab === 'archived'
+      ? r.state === 'archived'
+      : r.state !== 'archived' &&
+        (tab === 'all' ||
+          (tab === 'mine' ? r.mine : tab === 'stars' ? !!r.favorite : tab === r.state)),
   );
   const folders = Array.from(new Set(rows.map((r) => r.content.folder).filter(Boolean)));
   const shown = rows.filter(
     (r) =>
+      Object.entries(filters).every(([k, v]) => !v || r.content[k] === v) &&
       (!folder || r.content.folder === folder) &&
       Object.values(r.content).join(' ').toLowerCase().includes(q.toLowerCase()),
   );
@@ -102,6 +122,7 @@ export function Library({
       say(action === 'archive' ? 'Materi diarsipkan.' : 'Perubahan tersimpan.');
       list.reload();
       filter('');
+      setFilters({});
       search('');
       setTab(admin ? 'all' : 'mine');
     } catch (e) {
@@ -125,7 +146,13 @@ export function Library({
         <button
           className={s.primary}
           disabled={!scope || !!list.error}
-          onClick={() => edit({ curriculum: list.curriculum || '' })}
+          onClick={() =>
+            edit({
+              curriculum: list.curriculum || '',
+              schoolYear: activeTerm?.schoolYear || '',
+              semester: activeTerm?.semester || '',
+            })
+          }
         >
           <Icon name="add" />
           Tambah materi
@@ -169,6 +196,7 @@ export function Library({
           </form>
         </details>
       )}
+      {admin && scope && <Terms scope={scope} terms={list.terms} reload={list.reload} />}
       <div className={s.tabs}>
         {Object.entries(tabs).map(([id, label]) => (
           <button
@@ -177,6 +205,7 @@ export function Library({
             onClick={() => {
               setTab(id);
               filter('');
+              setFilters({});
             }}
           >
             {label}
@@ -204,6 +233,50 @@ export function Library({
           />
         )}
       </div>
+      {rows.length > 0 && (
+        <details className={s.organize}>
+          <summary>Filter lanjutan · {shown.length} materi</summary>
+          <div className={s.grid}>
+            {Object.entries({
+              curriculum: 'Kurikulum',
+              grade: 'Kelas',
+              subject: 'Mata pelajaran',
+              schoolYear: 'Tahun ajaran',
+              semester: 'Semester',
+              chapter: 'Bab',
+              subchapter: 'Subbab',
+            }).map(([k, title]) => {
+              const values = Array.from(
+                new Set(rows.map((r) => r.content[k]).filter(Boolean)),
+              ).sort();
+              return values.length ? (
+                <Select
+                  key={k}
+                  label={title}
+                  options={[
+                    { id: '', label: 'Semua' },
+                    ...values.map((id) => ({
+                      id,
+                      label: k === 'semester' ? (id === '1' ? 'Ganjil' : 'Genap') : id,
+                    })),
+                  ]}
+                  value={filters[k] || ''}
+                  change={(v) => setFilters({ ...filters, [k]: v })}
+                />
+              ) : null;
+            })}
+          </div>
+          <button
+            onClick={() => {
+              setFilters({});
+              search('');
+              filter('');
+            }}
+          >
+            Atur ulang
+          </button>
+        </details>
+      )}
       <div role="status">{message}</div>
       <Notice {...list} />
       {!list.loading &&
@@ -230,7 +303,17 @@ export function Library({
                   </span>
                 </button>
                 <small className={s.tag}>{labels[r.state]}</small>
-                {!admin && (
+                {r.state === 'archived' && (
+                  <button
+                    onClick={() => {
+                      pick(r);
+                      ask('restore');
+                    }}
+                  >
+                    Pulihkan
+                  </button>
+                )}
+                {!admin && r.state !== 'archived' && (
                   <>
                     <button
                       aria-label={'Favorit ' + r.content.title}
@@ -336,6 +419,8 @@ export function Library({
                     c.grade,
                     c.subject,
                     c.curriculum,
+                    c.schoolYear,
+                    c.semester ? (c.semester === '1' ? 'Ganjil' : 'Genap') : '',
                     c.chapter,
                     c.subchapter,
                     labels[current.state],
@@ -348,7 +433,21 @@ export function Library({
                 </p>
                 {c.sourceId && (
                   <>
-                    <p>PDF terlampir</p>
+                    {current.state !== 'archived' && (
+                      <>
+                        <a
+                          href={endpoint + '/' + current.id + '/pdf'}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Buka PDF lengkap <Icon name="open_in_new" />
+                        </a>
+                        <iframe
+                          title="Pratinjau materi PDF"
+                          src={endpoint + '/' + current.id + '/pdf'}
+                        />
+                      </>
+                    )}
                     <p className={s.body}>{current.preview || 'Cuplikan belum tersedia.'}</p>
                   </>
                 )}
@@ -372,6 +471,8 @@ export function Library({
                         Konfirmasi
                       </button>
                     </>
+                  ) : current.state === 'archived' ? (
+                    <button onClick={() => ask('restore')}>Pulihkan</button>
                   ) : (
                     <>
                       {current.mine && (

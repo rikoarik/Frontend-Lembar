@@ -1,3 +1,5 @@
+import { Structure, structure, type NodeItem } from '@/src/features/materials/Structure';
+import { useList } from '@/src/features/materials/shared';
 import { Dropdown } from '@/app/components/ui/Dropdown';
 import { Catalog } from '@/src/features/materials/Catalog';
 import { useRef, useState } from 'react';
@@ -12,8 +14,8 @@ import {
 } from '@/src/features/admin/AdminChrome';
 import { adminService } from '@/src/services/admin/adminService';
 
-const JENJANG_LIST = ['SD', 'SMP', 'SMA', 'SMK', 'PAUD', 'SLB'] as const;
-type Jenjang = (typeof JENJANG_LIST)[number];
+const BUILTIN = ['SD', 'SMP', 'SMA', 'SMK', 'PAUD', 'SLB'] as const;
+type Jenjang = string;
 
 const PREDEFINED_GRADES: Record<Jenjang, string[]> = {
   PAUD: ['PAUD'],
@@ -114,6 +116,14 @@ export function OpsCatalogSection({
   } | null>(null);
   const [addGradeCustom, setAddGradeCustom] = useState(false);
   const [addGradeCustomLabel, setAddGradeCustomLabel] = useState('');
+  const levels = useList<NodeItem>(structure + '?scope=levels');
+  const JENJANG_LIST = Array.from(
+    new Set([
+      ...BUILTIN,
+      ...levels.rows.map((n) => n.label),
+      ...catalogGrades.map((g) => g.jenjang).filter((v): v is string => !!v),
+    ]),
+  );
   const activeGradesCount = catalogGrades.filter((g) => g.status === 'active').length;
   const selectedGradeObj = catalogGrades.find((g) => g.id === catalogSelectedGrade);
   const activeSubjectsCount = catalogSubjects.filter((s) => s.status === 'active').length;
@@ -142,20 +152,9 @@ export function OpsCatalogSection({
       .catch(() => setCatalogLoading(false));
   };
 
-  /** Normalize jenjang to uppercase SD/SMP/SMA/SMK */
-  function normalizeJenjang(raw?: string): Jenjang | undefined {
-    if (!raw) return undefined;
-    const upper = raw.toUpperCase().trim();
-    if (upper === 'SMK') return 'SMK';
-    if (upper === 'SMA') return 'SMA';
-    if (upper === 'SMP') return 'SMP';
-    if (upper === 'SD') return 'SD';
-    return undefined;
-  }
-
-  /** Filter & group grades by jenjang */
   const gradeJenjang = (g: { label: string; jenjang?: string }) =>
-    normalizeJenjang(g.jenjang) || inferJenjang(g.label);
+    g.jenjang || inferJenjang(g.label);
+  /** Filter & group grades by jenjang */
 
   const filteredGrades =
     catalogJenjangFilter === 'semua'
@@ -165,7 +164,7 @@ export function OpsCatalogSection({
         );
 
   // Grouped: { SD: [...], SMP: [...], ... }
-  const groupedGrades: Partial<Record<Jenjang, typeof catalogGrades>> = {};
+  const groupedGrades: Partial<Record<Jenjang, typeof catalogGrades>> = Object.create(null);
   if (catalogJenjangFilter === 'semua') {
     for (const j of JENJANG_LIST) {
       const items = filteredGrades.filter((g) => gradeJenjang(g) === j);
@@ -181,6 +180,11 @@ export function OpsCatalogSection({
   function selectGrade(id: string) {
     setCatalogSelectedGrade(id);
     setCatalogSubjects([]);
+    if (!id) {
+      requestSeq.current++;
+      setCatalogSubjectsLoading(false);
+      return;
+    }
     setCatalogSubjectsLoading(true);
     const seq = ++requestSeq.current;
     fetch('/v1/catalog/subjects?gradeId=' + encodeURIComponent(id))
@@ -238,6 +242,16 @@ export function OpsCatalogSection({
         </Button>
       </div>
 
+      <Structure
+        scope="levels"
+        items={levels.rows}
+        reload={() => {
+          levels.reload();
+          setCatalogJenjangFilter('semua');
+          resetAddGradeForm();
+          refreshCatalog();
+        }}
+      />
       {/* ── Jenjang Filter Tabs ── */}
       <div className="flex flex-wrap items-center gap-2 px-1 pb-2">
         {[
@@ -252,7 +266,7 @@ export function OpsCatalogSection({
                 const matching = catalogGrades.find(
                   (g) => gradeJenjang(g).toLowerCase() === tab.key,
                 );
-                if (matching) selectGrade(matching.id);
+                selectGrade(matching?.id || '');
               }
             }}
             className={`px-3 py-1 rounded-full text-[12px] font-medium transition-all ${
@@ -312,7 +326,7 @@ export function OpsCatalogSection({
                 <p className="text-[11px] font-semibold text-[#57534e] uppercase tracking-wide mb-2">
                   1. Pilih Jenjang
                 </p>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   {JENJANG_LIST.map((j) => (
                     <button
                       key={j}
@@ -320,7 +334,7 @@ export function OpsCatalogSection({
                       onClick={() => {
                         setCatalogAddGradeJenjang(j);
                         setCatalogAddGradePredefined('');
-                        setAddGradeCustom(false);
+                        setAddGradeCustom(!Object.hasOwn(PREDEFINED_GRADES, j));
                         setAddGradeCustomLabel('');
                       }}
                       className={`px-4 py-1.5 rounded-full text-[12px] font-medium transition-all ${
@@ -342,7 +356,10 @@ export function OpsCatalogSection({
                     2. Pilih Grade
                   </p>
                   <div className="flex flex-wrap gap-1.5 mb-2">
-                    {PREDEFINED_GRADES[catalogAddGradeJenjang as Jenjang].map((g) => (
+                    {(Object.hasOwn(PREDEFINED_GRADES, catalogAddGradeJenjang)
+                      ? PREDEFINED_GRADES[catalogAddGradeJenjang]
+                      : []
+                    ).map((g) => (
                       <button
                         key={g}
                         type="button"

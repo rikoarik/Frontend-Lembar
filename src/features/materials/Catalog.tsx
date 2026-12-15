@@ -1,4 +1,5 @@
 'use client';
+import { Structure, structure, chapterOptions, type NodeItem } from './Structure';
 import { useState } from 'react';
 import { Fields, Icon, Select, Notice, Modal, api, s, useList, type Content } from './shared';
 type Option = { id: string; label: string; status?: string };
@@ -108,12 +109,17 @@ function Manager({
   subject: string;
   curriculum: string;
 }) {
-  const cp = useList<Option>(base + 'outcomes?subjectId=' + encodeURIComponent(subject));
+  const scope = [grade, subject, curriculum].join('|');
+  const nodes = useList<NodeItem>(structure + '?scope=' + encodeURIComponent(scope));
+  const cp = useList<NodeItem>(base + 'outcomes?subjectId=' + encodeURIComponent(subject));
   const list = useList<Item>(
     base +
-      'materials?' +
+      'materials?archive=1&' +
       new URLSearchParams({ gradeId: grade, subjectId: subject, curriculumVersionId: curriculum }),
   );
+  const activeCP = cp.rows.filter((n) => !n.archived);
+  const [chapter, filterChapter] = useState(''),
+    [semester, filterSemester] = useState('');
   const [mode, open] = useState(''),
     [selected, pick] = useState<Item>(),
     [draft, edit] = useState<Content>({}),
@@ -135,12 +141,18 @@ function Manager({
       title: r?.label || '',
       kind: r?.code ? r.kind : 'lesson',
       sourceRights: r?.sourceRights || 'license:internal',
-      outcomeId: r?.code ? r.outcomeId : cp.rows[0]?.id || '',
+      outcomeId: r?.code ? r.outcomeId : activeCP[0]?.id || '',
     });
   }
   const found = list.rows.filter(
     (r) =>
-      (tab === 'all' || (tab === 'official' ? !r.code : r.code && r.status === tab)) &&
+      (!chapter || r.details?.chapterId === chapter) &&
+      (!semester || r.details?.semester === semester) &&
+      (tab === 'all'
+        ? r.status !== 'archived'
+        : tab === 'official'
+          ? !r.code
+          : r.code && r.status === tab) &&
       (r.label + ' ' + (r.code || '') + ' ' + (r.details?.chapter || ''))
         .toLowerCase()
         .includes(q.toLowerCase()),
@@ -150,7 +162,8 @@ function Manager({
     fail('');
     let done = 0;
     try {
-      if (mode === 'cp')
+      if (mode === 'restore') await api(structure, { scope, action: 'restore', id: selected?.id });
+      else if (mode === 'cp')
         await api(base + 'outcomes', { subjectId: subject, code: draft.code, text: draft.title });
       else if (mode === 'archive')
         await api(base + 'materials/' + selected?.id, undefined, 'DELETE');
@@ -183,9 +196,11 @@ function Manager({
       say(
         mode === 'cp'
           ? 'Capaian ditambahkan.'
-          : mode === 'archive'
-            ? 'Materi diarsipkan.'
-            : done + ' materi ' + (publish ? 'diterbitkan.' : 'disimpan sebagai draf.'),
+          : mode === 'restore'
+            ? 'Materi dipulihkan ke draf.'
+            : mode === 'archive'
+              ? 'Materi diarsipkan.'
+              : done + ' materi ' + (publish ? 'diterbitkan.' : 'disimpan sebagai draf.'),
       );
       show('');
       setTab('all');
@@ -204,25 +219,39 @@ function Manager({
   }
   return (
     <>
+      <Structure
+        scope={scope}
+        items={nodes.rows}
+        materials={list.rows.filter((r) => r.code && r.status !== 'archived')}
+        cp={cp.rows}
+        reload={() => {
+          nodes.reload();
+          cp.reload();
+          list.reload();
+          filterChapter('');
+        }}
+      />
+      <Notice {...nodes} />
       <div className={s.tools}>
         <button onClick={() => show('cp')}>+ Tambah CP</button>
-        <button disabled={!cp.rows.length} onClick={() => show('batch')}>
+        <button disabled={!activeCP.length} onClick={() => show('batch')}>
           <Icon name="upload_file" />
           Impor
         </button>
-        <button className={s.primary} disabled={!cp.rows.length} onClick={() => show('edit')}>
+        <button className={s.primary} disabled={!activeCP.length} onClick={() => show('edit')}>
           <Icon name="add" />
           Tambah materi
         </button>
       </div>
       <Notice {...cp} />
-      {!cp.loading && !cp.error && !cp.rows.length && (
+      {!cp.loading && !cp.error && !activeCP.length && (
         <p>Tambahkan Capaian Pembelajaran (CP) pertama untuk mapel ini.</p>
       )}
       <div className={s.tabs}>
         {Object.entries({
           all: 'Semua',
           draft: 'Draf',
+          archived: 'Arsip',
           active: 'Terbit',
           official: 'Referensi resmi',
         }).map(([k, v]) => (
@@ -230,6 +259,24 @@ function Manager({
             {v}
           </button>
         ))}
+      </div>
+      <div className={s.grid}>
+        <Select
+          label="Filter bab"
+          value={chapter}
+          options={[{ id: '', label: 'Semua bab' }, ...nodes.rows.filter((n) => !n.parent)]}
+          change={filterChapter}
+        />
+        <Select
+          label="Filter semester"
+          value={semester}
+          options={[
+            { id: '', label: 'Semua semester' },
+            { id: '1', label: 'Ganjil' },
+            { id: '2', label: 'Genap' },
+          ]}
+          change={filterSemester}
+        />
       </div>
       <input
         type="search"
@@ -245,7 +292,10 @@ function Manager({
           {!found.length && <p className={s.empty}>Tidak ada materi dalam pilihan ini.</p>}
           {found.map((r) => (
             <article key={r.id} className={s.row}>
-              <button className={s.name} onClick={() => show('edit', r)}>
+              <button
+                className={s.name}
+                onClick={() => show(r.status === 'archived' ? 'restore' : 'edit', r)}
+              >
                 <Icon name={r.code ? 'article' : 'menu_book'} />
                 <span>
                   <strong>{r.label}</strong>
@@ -253,17 +303,28 @@ function Manager({
                     {[
                       r.code,
                       r.details?.chapter,
-                      r.code ? (r.status === 'draft' ? 'Draf' : 'Terbit') : 'Referensi resmi',
+                      r.code
+                        ? r.status === 'draft'
+                          ? 'Draf'
+                          : r.status === 'archived'
+                            ? 'Arsip'
+                            : 'Terbit'
+                        : 'Referensi resmi',
                     ]
                       .filter(Boolean)
                       .join(' · ')}
                   </small>
                 </span>
               </button>
-              {r.code ? (
+              {r.status === 'archived' ? (
+                <button onClick={() => show('restore', r)}>Pulihkan</button>
+              ) : r.code ? (
                 <button onClick={() => show('archive', r)}>Arsipkan</button>
               ) : (
-                <button disabled={!cp.rows.length} onClick={() => show('edit', r)}>
+                <button
+                  disabled={!activeCP.length}
+                  onClick={() => show(r.status === 'archived' ? 'restore' : 'edit', r)}
+                >
                   Salin
                 </button>
               )}
@@ -276,13 +337,15 @@ function Manager({
           title={
             mode === 'archive'
               ? 'Arsipkan materi?'
-              : mode === 'cp'
-                ? 'Tambah capaian pembelajaran'
-                : mode === 'batch'
-                  ? 'Impor materi'
-                  : selected?.code
-                    ? 'Edit materi'
-                    : 'Tambah materi'
+              : mode === 'restore'
+                ? 'Pulihkan sebagai draf?'
+                : mode === 'cp'
+                  ? 'Tambah capaian pembelajaran'
+                  : mode === 'batch'
+                    ? 'Impor materi'
+                    : selected?.code
+                      ? 'Edit materi'
+                      : 'Tambah materi'
           }
           close={() => {
             if (!busy) show('');
@@ -296,14 +359,16 @@ function Manager({
               );
             }}
           >
-            {mode === 'archive' ? (
+            {mode === 'restore' ? (
+              <p>{selected?.label}</p>
+            ) : mode === 'archive' ? (
               <p>{selected?.label} akan dihapus dari pilihan guru.</p>
             ) : (
               <>
                 {mode !== 'cp' && (
                   <Select
                     label="Capaian pembelajaran"
-                    options={cp.rows}
+                    options={activeCP}
                     disabled={!!selected?.code}
                     value={draft.outcomeId}
                     change={(outcomeId) => edit({ ...draft, outcomeId })}
@@ -408,6 +473,40 @@ function Manager({
                             change={(sourceRights) => edit({ ...draft, sourceRights })}
                           />
                         </div>
+                        <div className={s.grid}>
+                          <Select
+                            label="Bab"
+                            value={details.chapterId || ''}
+                            options={chapterOptions(nodes.rows)}
+                            change={(chapterId) =>
+                              change({
+                                ...details,
+                                chapterId,
+                                chapter: nodes.rows.find((n) => n.id === chapterId)?.label || '',
+                                subchapterId: '',
+                                subchapter: '',
+                              })
+                            }
+                          />
+                          <Select
+                            label="Subbab"
+                            disabled={!details.chapterId}
+                            value={details.subchapterId || ''}
+                            options={
+                              details.chapterId
+                                ? chapterOptions(nodes.rows, details.chapterId)
+                                : [{ id: '', label: 'Pilih bab dulu' }]
+                            }
+                            change={(subchapterId) =>
+                              change({
+                                ...details,
+                                subchapterId,
+                                subchapter:
+                                  nodes.rows.find((n) => n.id === subchapterId)?.label || '',
+                              })
+                            }
+                          />
+                        </div>
                         <Fields data={details} change={change} ops />
                         <p>
                           Materi yang diterbitkan tersedia untuk semua ruang kerja. Menyimpan draf
@@ -427,7 +526,13 @@ function Manager({
                   (mode === 'edit' && !draft.outcomeId)
                 }
               >
-                {mode === 'archive' ? 'Arsipkan' : mode === 'cp' ? 'Simpan CP' : 'Simpan draf'}
+                {mode === 'restore'
+                  ? 'Pulihkan'
+                  : mode === 'archive'
+                    ? 'Arsipkan'
+                    : mode === 'cp'
+                      ? 'Simpan CP'
+                      : 'Simpan draf'}
               </button>
               {mode === 'edit' && (
                 <button value="publish" className={s.primary} disabled={busy || !draft.outcomeId}>

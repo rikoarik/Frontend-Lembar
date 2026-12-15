@@ -72,6 +72,7 @@ describe('POST /v1/generate/submit blueprint distribution', () => {
         materialText: 'Pecahan senilai memiliki nilai yang sama.',
         exampleQuestion: 'Gunakan konteks pembagian kue yang berbeda.',
         sourceId: 'upload-1',
+        sourceIds: ['upload-1', 'upload-2'],
         imageMode: 'auto',
         imageMaxCount: 4,
         imageStyle: 'diagram',
@@ -124,9 +125,11 @@ describe('POST /v1/generate/submit blueprint distribution', () => {
     ).toBe(true);
     expect(
       assessmentBody.blueprintItems.every(
-        (item: { sourceUploadId: string | null }) => item.sourceUploadId === 'upload-1',
+        (item: { sourceUploadId: string | null }, i: number) =>
+          item.sourceUploadId === (i % 2 ? 'upload-2' : 'upload-1'),
       ),
     ).toBe(true);
+    expect(assessmentBody.sourceUploadIds).toEqual(['upload-1', 'upload-2']);
     expect(jobBody.payload.blueprintItems).toEqual(assessmentBody.blueprintItems);
     expect(jobBody.payload.generationContext).toEqual(assessmentBody.generationContext);
     expect(jobBody.payload.imageGeneration).toEqual({
