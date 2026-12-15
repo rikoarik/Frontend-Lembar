@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { describe, expect, it, vi } from 'vitest';
 import { fetchPublicPlans, formatPrice, formatTokenLimit } from '../plans';
 import type { NumberFormat } from '@/src/i18n/formats';
@@ -47,6 +49,18 @@ describe('canonical plan catalog helper', () => {
     expect(price).toMatch(/bulan/);
     expect(formatTokenLimit(plans[0]!.tokenMonthlyLimit, idNumber)).toBe('60.000 token / bulan');
     expect(formatTokenLimit(plans[1]!.tokenMonthlyLimit, idNumber)).toBe('Tidak terbatas');
+  });
+
+  it('fetches the public catalog directly from the backend on Vercel', async () => {
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('BACKEND_API_BASE_URL', 'https://api.example.test');
+    const fetchImpl = vi.fn().mockResolvedValue(Response.json({ data: [] }));
+    try {
+      expect(await fetchPublicPlans({ fetchImpl })).toEqual([]);
+      expect(fetchImpl).toHaveBeenCalledWith('https://api.example.test/v1/public/plans');
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it('returns no plans when the API is unavailable', async () => {

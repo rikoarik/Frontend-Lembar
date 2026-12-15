@@ -40,7 +40,11 @@
       "quotaFromCatalog": "Quota follows the active catalog",
       "schoolName": "Schools & Institutions",
       "schoolPrice": "Contact us",
-      "schoolBody": "Pricing, capacity, and support are tailored to your institution's needs."
+      "schoolBody": "Pricing, capacity, and support are tailored to your institution's needs.",
+      "perMonth": "per month",
+      "perYear": "per year",
+      "choosePlan": "View plan",
+      "schoolCta": "Contact the team"
     },
     "catalogUpdate": {
       "eyebrow": "Catalog update",
@@ -170,12 +174,12 @@
         "title": "AI Question Generator for Teachers — Forma Class",
         "description": "AI-powered automatic question generation for Indonesian teachers. Create exam, quiz, and practice drafts from your materials or PDFs, then review before use."
       },
-      "eyebrow": "AI-powered assessment workspace for teachers",
-      "title": "Create exam questions automatically. Stay in control.",
-      "body": "Turn curriculum materials or PDFs into question drafts, review every item, then print or share an online assessment. Students can answer directly, and teachers can review the results.",
-      "primaryCta": "Start creating questions",
+      "eyebrow": "Assessment workspace for teachers and schools",
+      "title": "Turn learning materials into meaningful assessments.",
+      "body": "Create questions from materials or PDFs, review every item, share exams with students, and evaluate learning outcomes. All in one workspace.",
+      "primaryCta": "Start free",
       "primaryCtaSession": "Open workspace",
-      "secondaryCta": "See an example output",
+      "secondaryCta": "See sample questions",
       "cardBadge": "AI draft ready for review",
       "features": {
         "0": {
@@ -258,7 +262,79 @@
           "share": "Share link"
         },
         "caption": "Illustrative workflow, not a live generated result."
-      }
+      },
+      "demoCta": "Try the exam demo",
+      "heroProof": {
+        "0": "Curriculum or PDF",
+        "1": "Teacher control",
+        "2": "Print and online exams"
+      },
+      "showcase": {
+        "eyebrow": "ONE WORKSPACE, THE FULL ASSESSMENT FLOW",
+        "title": "More than a question generator.",
+        "body": "Prepare assessments for your classroom, from creating questions to reviewing student submissions.",
+        "items": {
+          "0": {
+            "title": "Create questions from your materials",
+            "body": "Use AI to draft questions from selected materials.",
+            "detail": "Science — Ecosystems.pdf"
+          },
+          "1": {
+            "title": "Review and edit every item",
+            "body": "Teachers decide the questions, answer keys, and readiness of each assessment before finalization.",
+            "detail": "Question draft · Review answer key"
+          },
+          "2": {
+            "title": "Online exams through a link",
+            "body": "Share a link so students can complete an exam without creating an account.",
+            "detail": "Exam link · Student access"
+          },
+          "3": {
+            "title": "Review student results",
+            "body": "Review submissions, automatic marking for supported question types, and export results.",
+            "detail": "Student responses · CSV export"
+          },
+          "4": {
+            "title": "Print-ready documents",
+            "body": "Download classroom PDFs and customize the school identity and letterhead on the document.",
+            "detail": "PDF · School letterhead"
+          }
+        }
+      },
+      "demo": {
+        "eyebrow": "TRY THE STUDENT EXPERIENCE",
+        "title": "See how students answer questions.",
+        "body": "Select an answer and view feedback from a sample assessment. Teachers can share real exam links after finalizing their questions.",
+        "subject": "Sample assessment · Science",
+        "question": "What role do green plants play in a food chain?",
+        "options": {
+          "0": "Decomposers",
+          "1": "Producers",
+          "2": "Primary consumers",
+          "3": "Secondary consumers"
+        },
+        "submit": "Check answer",
+        "retry": "Try again",
+        "correct": "Correct answer!",
+        "incorrect": "Not quite.",
+        "explanation": "Green plants are producers because they make their own food through photosynthesis.",
+        "disclaimer": "This demo uses a fixed sample question. No sign-in or AI quota is required, and demo responses are not sent to the server."
+      },
+      "audience": {
+        "title": "Built for educators.",
+        "teacher": {
+          "title": "For teachers",
+          "body": "Create classroom tests, practice materials, and assessments. Stay in control of every question you share.",
+          "cta": "Start creating assessments"
+        },
+        "school": {
+          "title": "For schools",
+          "body": "Explore institution workspaces, teacher account management, and available school programme features.",
+          "cta": "Explore school solutions"
+        }
+      },
+      "faqTitle": "Frequently asked questions.",
+      "faqMore": "See all questions"
     },
     "generator": {
       "meta": {

@@ -1,4 +1,7 @@
 import { cookies } from 'next/headers';
+import { backendBaseUrl } from './backendOrigin';
+
+export { backendBaseUrl } from './backendOrigin';
 
 export const SESSION_COOKIE = 'lembar_session';
 export const JWT_COOKIE = 'lembar_token';
@@ -12,16 +15,15 @@ export function isMockApiMode(): boolean {
   return process.env.NEXT_PUBLIC_API_MODE !== 'live';
 }
 
-export function backendBaseUrl(): string {
-  const raw =
-    process.env.BACKEND_API_BASE_URL ||
-    process.env.NEXT_PUBLIC_BACKEND_API_BASE_URL ||
-    'https://api.lembar.web.id';
-  return raw.replace(/\/$/, '');
-}
-
 export function appOrigin(): string {
-  return (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/$/, '');
+  const vercelHost =
+    process.env.VERCEL_ENV === 'production'
+      ? process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
+      : process.env.VERCEL_URL;
+  return (
+    process.env.NEXT_PUBLIC_APP_URL ||
+    (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000')
+  ).replace(/\/$/, '');
 }
 
 export type BackendUser = {

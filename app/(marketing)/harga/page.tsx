@@ -160,7 +160,7 @@ function PlanCard({
       <Link
         className={`flex min-h-11 w-full items-center justify-center rounded-lg px-4 text-center text-body-sm font-label-semibold transition duration-200 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${
           isPopular
-            ? 'bg-burgundy text-white hover:bg-[#8d1b24]'
+            ? 'bg-burgundy text-white hover:bg-brand-accent-hover'
             : 'border border-burgundy text-burgundy hover:bg-burgundy hover:text-white'
         }`}
         href={ctaHref}

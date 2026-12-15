@@ -6,6 +6,8 @@ import { BlockRenderer } from '@/app/components/marketing/BlockRenderer';
 import { getMarketingSession } from '@/src/lib/api/marketingSession';
 import JsonLd from '@/app/components/marketing/JsonLd';
 import Logo from '@/app/components/marketing/Logo';
+import LandingAssessmentDemo from '@/app/components/marketing/LandingAssessmentDemo';
+import LandingFeatures from '@/app/components/marketing/LandingFeatures';
 import { marketingMetadata } from '@/src/lib/marketing/marketingMetadata';
 import { fetchPublicPlans, type PublicPlan } from '@/src/lib/api/plans';
 import type { NumberFormat } from '@/src/i18n/formats';
@@ -39,7 +41,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const FEATURE_ICONS = ['quiz', 'auto_stories', 'fact_check', 'print'] as const;
 const STEP_ICONS = ['upload_file', 'auto_awesome', 'task_alt'] as const;
 const BENEFIT_KEYS = ['0', '1', '2', '3'] as const;
 
@@ -94,6 +95,10 @@ type LandingPricingCopy = {
   schoolName: string;
   schoolPrice: string;
   schoolBody: string;
+  perMonth: string;
+  perYear: string;
+  choosePlan: string;
+  schoolCta: string;
 };
 
 function LivePlanCatalog({
@@ -153,6 +158,32 @@ function LivePlanCatalog({
                     ? copy.quotaFromCatalog
                     : copy.quotaPerMonth({ count: number(plan.tokenMonthlyLimit) })}
                 </p>
+                {plan.billingPeriod && plan.priceAmount > 0 && (
+                  <p className="mt-1 text-caption text-brand-ink-muted">
+                    {plan.billingPeriod === 'monthly' ? copy.perMonth : copy.perYear}
+                  </p>
+                )}
+                {plan.features.length > 0 && (
+                  <ul className="mt-5 grid gap-2 border-t border-brand-line pt-4 text-body-sm text-brand-ink-muted">
+                    {plan.features.slice(0, 4).map((feature, index) => (
+                      <li key={index} className="flex gap-2">
+                        <span
+                          className="material-symbols-outlined shrink-0 text-brand-sage"
+                          aria-hidden="true"
+                        >
+                          check
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <Link
+                  href="/harga"
+                  className="mt-5 inline-flex min-h-11 items-center justify-center rounded-lg border border-brand-accent px-3 py-2 text-body-sm font-semibold text-brand-accent hover:bg-brand-accent-soft"
+                >
+                  {copy.choosePlan}
+                </Link>
               </article>
             );
           })}
@@ -160,6 +191,12 @@ function LivePlanCatalog({
             <h3 className="font-label-large text-label-large text-ink">{copy.schoolName}</h3>
             <p className="mt-2 font-h3 text-h3 text-ink">{copy.schoolPrice}</p>
             <p className="mt-2 text-body-sm text-secondary">{copy.schoolBody}</p>
+            <Link
+              href="/kontak"
+              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-lg border border-brand-accent px-3 py-2 text-body-sm font-semibold text-brand-accent hover:bg-brand-accent-soft"
+            >
+              {copy.schoolCta}
+            </Link>
           </article>
         </div>
         <div className="mt-8 text-center">
@@ -173,12 +210,13 @@ function LivePlanCatalog({
 }
 
 export default async function LandingPage() {
-  const [session, cmsDoc, plans, t, th] = await Promise.all([
+  const [session, cmsDoc, plans, t, th, tf] = await Promise.all([
     getMarketingSession(),
     fetchMarketingPage('home'),
     fetchPublicPlans(),
     getTranslations('pricing.landing'),
     getTranslations('marketing.home'),
+    getTranslations('marketing.faq'),
   ]);
   const { number } = await getLocaleFormat();
   const pricingCopy: LandingPricingCopy = {
@@ -194,6 +232,10 @@ export default async function LandingPage() {
     schoolName: t('schoolName'),
     schoolPrice: t('schoolPrice'),
     schoolBody: t('schoolBody'),
+    perMonth: t('perMonth'),
+    perYear: t('perYear'),
+    choosePlan: t('choosePlan'),
+    schoolCta: t('schoolCta'),
   };
   const primaryHref = session?.homePath ?? '/daftar';
   const primaryLabel = session ? th('primaryCtaSession') : th('primaryCta');
@@ -307,37 +349,39 @@ export default async function LandingPage() {
                   >
                     {th('secondaryCta')}
                   </a>
+                  <a
+                    href="#demo-ujian"
+                    className="inline-flex min-h-control-lg items-center px-2 text-body-sm font-semibold text-brand-accent underline underline-offset-4"
+                  >
+                    {th('demoCta')}
+                  </a>
                 </div>
-                <p className="mt-6 text-caption text-brand-ink-muted">{th('tagline')}</p>
+                <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-caption font-medium text-brand-sage">
+                  {(['0', '1', '2'] as const).map((key) => (
+                    <span key={key} className="flex items-center gap-1.5">
+                      <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                        check_circle
+                      </span>
+                      {th(`heroProof.${key}`)}
+                    </span>
+                  ))}
+                </div>
               </div>
               {preview}
             </div>
           </section>
         )}
         {!hasBlock('product_proof') && (
-          <section className="mx-auto max-w-container-max px-margin-mobile pb-16 md:px-8">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {FEATURE_ICONS.map((icon, index) => (
-                <article
-                  key={icon}
-                  className="rounded-xl border border-brand-line bg-brand-surface-raised p-5"
-                >
-                  <span
-                    className="material-symbols-outlined mb-4 text-[26px] text-brand-sage"
-                    aria-hidden
-                  >
-                    {icon}
-                  </span>
-                  <h2 className="mb-2 text-body-default font-semibold text-brand-ink">
-                    {th(`features.${index}.title`)}
-                  </h2>
-                  <p className="text-body-sm text-brand-ink-muted">
-                    {th(`features.${index}.body`)}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </section>
+          <LandingFeatures
+            eyebrow={th('showcase.eyebrow')}
+            title={th('showcase.title')}
+            body={th('showcase.body')}
+            items={(['0', '1', '2', '3', '4'] as const).map((key) => ({
+              title: th(`showcase.items.${key}.title`),
+              body: th(`showcase.items.${key}.body`),
+              detail: th(`showcase.items.${key}.detail`),
+            }))}
+          />
         )}
         {contentBlocks.length > 0 && <BlockRenderer blocks={contentBlocks} />}
         {!hasBlock('workflow') && (
@@ -370,6 +414,22 @@ export default async function LandingPage() {
             </div>
           </section>
         )}
+        <LandingAssessmentDemo
+          copy={{
+            eyebrow: th('demo.eyebrow'),
+            title: th('demo.title'),
+            body: th('demo.body'),
+            subject: th('demo.subject'),
+            question: th('demo.question'),
+            options: (['0', '1', '2', '3'] as const).map((key) => th(`demo.options.${key}`)),
+            submit: th('demo.submit'),
+            retry: th('demo.retry'),
+            correct: th('demo.correct'),
+            incorrect: th('demo.incorrect'),
+            explanation: th('demo.explanation'),
+            disclaimer: th('demo.disclaimer'),
+          }}
+        />
         {!hasBlock('trust') && (
           <section className="mx-auto max-w-container-max px-margin-mobile py-16 md:px-8">
             <h2 className="mb-4 text-center font-display-lg text-display-lg text-brand-accent">
@@ -393,7 +453,73 @@ export default async function LandingPage() {
             </div>
           </section>
         )}
+        {!hasBlock('audience') && (
+          <section className="mx-auto max-w-container-max px-margin-mobile pb-16 md:px-8">
+            <h2 className="mb-7 font-display-lg text-display-lg text-brand-accent">
+              {th('audience.title')}
+            </h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {(['teacher', 'school'] as const).map((key) => (
+                <article
+                  key={key}
+                  className="rounded-2xl border border-brand-line bg-brand-surface-raised p-7"
+                >
+                  <h3 className="font-h3 text-h3 text-brand-accent">
+                    {th(`audience.${key}.title`)}
+                  </h3>
+                  <p className="mt-3 text-body-default text-brand-ink-muted">
+                    {th(`audience.${key}.body`)}
+                  </p>
+                  <Link
+                    href={key === 'teacher' ? primaryHref : '/untuk-sekolah'}
+                    className="mt-5 inline-flex min-h-11 items-center font-semibold text-brand-accent underline underline-offset-4"
+                  >
+                    {key === 'teacher' && session ? primaryLabel : th(`audience.${key}.cta`)}
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
         <LivePlanCatalog plans={plans} copy={pricingCopy} number={number} />
+        {!hasBlock('faq') && (
+          <section className="mx-auto max-w-container-max px-margin-mobile py-16 md:px-8 lg:py-24">
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+              <div>
+                <h2 className="font-display-lg text-display-lg text-brand-accent">
+                  {th('faqTitle')}
+                </h2>
+                <Link
+                  href="/faq"
+                  className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-accent underline underline-offset-4"
+                >
+                  {th('faqMore')}
+                </Link>
+              </div>
+              <div className="grid gap-3">
+                {(['0', '1', '2', '3', '4', '5'] as const).map((key) => (
+                  <details
+                    key={key}
+                    className="group rounded-xl border border-brand-line bg-brand-surface-raised px-5 py-4"
+                  >
+                    <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between gap-3 text-body-default font-semibold text-brand-accent">
+                      {tf(`items.${key}.question`)}
+                      <span
+                        className="material-symbols-outlined shrink-0 transition-transform group-open:rotate-180"
+                        aria-hidden="true"
+                      >
+                        expand_more
+                      </span>
+                    </summary>
+                    <p className="mt-3 text-body-sm leading-relaxed text-brand-ink-muted">
+                      {tf(`items.${key}.answer`)}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
         {finalBlocks.length > 0 ? (
           <BlockRenderer blocks={finalBlocks} />
         ) : (

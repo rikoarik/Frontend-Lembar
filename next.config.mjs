@@ -10,7 +10,7 @@ function apiOrigin(value) {
 }
 
 const isDev = process.env.NODE_ENV === 'development';
-const isStandaloneBuild = process.env.NEXT_OUTPUT_MODE !== 'server';
+const isStandaloneBuild = process.env.VERCEL !== '1' && process.env.NEXT_OUTPUT_MODE !== 'server';
 const shouldUpgradeInsecureRequests =
   process.env.VERCEL === '1' || process.env.NEXT_PUBLIC_APP_URL?.startsWith('https://');
 const connectSrc = [

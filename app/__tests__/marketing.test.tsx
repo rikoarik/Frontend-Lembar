@@ -66,7 +66,7 @@ describe('marketing routes — baseline', () => {
 
     const hero = await screen.findByRole('heading', {
       level: 1,
-      name: /Buat soal ujian otomatis/i,
+      name: /Dari materi ajar, menjadi asesmen yang bermakna/i,
     });
     expect(hero).toBeInTheDocument();
 
