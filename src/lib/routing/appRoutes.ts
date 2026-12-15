@@ -22,6 +22,7 @@ export const APP_STATIC_ROUTES: readonly string[] = [
   '/app/gates',
   '/app/generate',
   '/app/kelas',
+  '/app/materi',
   '/app/onboarding',
   '/app/pengaturan/langganan',
   '/app/pengaturan/langganan/trial/konfirmasi',

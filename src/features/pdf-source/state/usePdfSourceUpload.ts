@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback, useRef, useState } from 'react';
+import { useMemo, useEffect, useCallback, useRef, useState } from 'react';
 import { sourceService } from '@/src/services/source/sourceService';
-import type { SourceError, SourceState, SourceUploadIntent } from '@/src/types/source';
+import type { SourceError, SourceState } from '@/src/types/source';
 import { redactTokens } from '@/src/features/pdf-source/validation/pdf-validation';
 
 type UploadPhase =
@@ -58,10 +58,38 @@ export function usePdfSourceUpload(options: UsePdfSourceUploadOptions): UsePdfSo
       return result.value;
     },
     enabled: !!sourceId && (phase === 'processing' || phase === 'done'),
-    refetchInterval: phase === 'processing' ? pollingIntervalMs : false,
+    refetchInterval: (q) =>
+      phase === 'processing' &&
+      !q.state.error &&
+      !['ready', 'failed', 'deleted'].includes(q.state.data?.status ?? '')
+        ? pollingIntervalMs
+        : false,
     retry: 3,
   });
 
+  const state = sourceQuery.data;
+  const processed = phase === 'processing' && state?.status === 'ready';
+  const failed =
+    phase === 'processing' &&
+    (sourceQuery.isError || state?.status === 'failed' || state?.status === 'deleted');
+  const processingError = useMemo(
+    () =>
+      failed
+        ? {
+            code: state?.failureCode || 'PROCESSING_FAILED',
+            safeMessage: 'PDF gagal diproses. Coba unggah ulang.',
+            retryable: true,
+          }
+        : null,
+    [failed, state?.failureCode],
+  );
+  const notified = useRef<string | null>(null);
+  useEffect(() => {
+    if (!sourceId || notified.current === sourceId || (!processed && !processingError)) return;
+    notified.current = sourceId;
+    if (processed && state) onSuccess?.(state);
+    else if (processingError) onError?.(processingError);
+  }, [sourceId, processed, processingError, state, onSuccess, onError]);
   const deleteMutation = useMutation({
     mutationFn: async (uploadId: string) => {
       const result = await sourceService.deleteSource(uploadId, workspaceId);
@@ -125,48 +153,8 @@ export function usePdfSourceUpload(options: UsePdfSourceUploadOptions): UsePdfSo
 
       setProgress(60);
       setPhase('processing');
-
-      const sourceResult = await sourceService.getSource(intent.sourceId, workspaceId);
-
-      if (!sourceResult.ok) {
-        const safeError = {
-          ...sourceResult.error,
-          safeMessage: redactTokens(sourceResult.error.safeMessage),
-        };
-        setError(safeError);
-        setPhase('idle');
-        onError?.(safeError);
-        return;
-      }
-
-      if (sourceResult.value.status === 'ready') {
-        setProgress(100);
-        setPhase('done');
-        onSuccess?.(sourceResult.value);
-      } else if (sourceResult.value.status === 'failed') {
-        const failCode = sourceResult.value.failureCode ?? 'PROCESSING_FAILED';
-        if (failCode === 'SOURCE_TEXT_INSUFFICIENT') {
-          setPhase('insufficient');
-          const insufficientError: SourceError = {
-            code: 'SOURCE_TEXT_INSUFFICIENT',
-            safeMessage: 'Dokumen tidak memiliki konten yang cukup untuk diproses.',
-            retryable: false,
-          };
-          setError(insufficientError);
-          onError?.(insufficientError);
-        } else {
-          const safeError: SourceError = {
-            code: failCode,
-            safeMessage: redactTokens('Pemrosesan dokumen gagal. Silakan coba lagi.'),
-            retryable: true,
-          };
-          setError(safeError);
-          setPhase('idle');
-          onError?.(safeError);
-        }
-      }
     },
-    [workspaceId, onSuccess, onError],
+    [workspaceId, onError],
   );
 
   const cancel = useCallback(() => {
@@ -197,10 +185,16 @@ export function usePdfSourceUpload(options: UsePdfSourceUploadOptions): UsePdfSo
   }, []);
 
   return {
-    phase,
-    progress,
+    phase: processed
+      ? 'done'
+      : failed
+        ? processingError?.code === 'SOURCE_TEXT_INSUFFICIENT'
+          ? 'insufficient'
+          : 'idle'
+        : phase,
+    progress: processed ? 100 : progress,
     sourceState: sourceQuery.data ?? null,
-    error,
+    error: processingError || error,
     upload,
     cancel,
     retry,

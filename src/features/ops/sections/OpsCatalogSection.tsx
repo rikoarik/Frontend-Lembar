@@ -1,5 +1,6 @@
 import { Dropdown } from '@/app/components/ui/Dropdown';
-import { useEffect, useState } from 'react';
+import { Catalog } from '@/src/features/materials/Catalog';
+import { useRef, useState } from 'react';
 import { Button } from '@/app/components/ui';
 import {
   AdminPageHeader,
@@ -11,10 +12,12 @@ import {
 } from '@/src/features/admin/AdminChrome';
 import { adminService } from '@/src/services/admin/adminService';
 
-const JENJANG_LIST = ['SD', 'SMP', 'SMA', 'SMK'] as const;
+const JENJANG_LIST = ['SD', 'SMP', 'SMA', 'SMK', 'PAUD', 'SLB'] as const;
 type Jenjang = (typeof JENJANG_LIST)[number];
 
 const PREDEFINED_GRADES: Record<Jenjang, string[]> = {
+  PAUD: ['PAUD'],
+  SLB: Array.from({ length: 12 }, (_, i) => 'Kelas ' + (i + 1) + ' SLB'),
   SD: ['Kelas 1 SD', 'Kelas 2 SD', 'Kelas 3 SD', 'Kelas 4 SD', 'Kelas 5 SD', 'Kelas 6 SD'],
   SMP: ['Kelas 7 SMP', 'Kelas 8 SMP', 'Kelas 9 SMP'],
   SMA: ['Kelas 10 SMA', 'Kelas 11 SMA', 'Kelas 12 SMA'],
@@ -24,6 +27,8 @@ const PREDEFINED_GRADES: Record<Jenjang, string[]> = {
 /** Infer jenjang from grade label — fallback to 'SD' if no match */
 function inferJenjang(label: string): Jenjang {
   const upper = label.toUpperCase().trim();
+  if (upper.includes('PAUD')) return 'PAUD';
+  if (upper.includes('SLB')) return 'SLB';
   if (upper.includes('SMK')) return 'SMK';
   if (upper.includes('SMA')) return 'SMA';
   if (upper.includes('SMP')) return 'SMP';
@@ -109,44 +114,6 @@ export function OpsCatalogSection({
   } | null>(null);
   const [addGradeCustom, setAddGradeCustom] = useState(false);
   const [addGradeCustomLabel, setAddGradeCustomLabel] = useState('');
-  const [showAddMaterial, setShowAddMaterial] = useState(false);
-  const [materialSubjectId, setMaterialSubjectId] = useState('');
-  const [materialOutcomeId, setMaterialOutcomeId] = useState('');
-  const [materialOutcomes, setMaterialOutcomes] = useState<{ id: string; label: string }[]>([]);
-  const [materialCode, setMaterialCode] = useState('');
-  const [materialTitle, setMaterialTitle] = useState('');
-  const [materialKind, setMaterialKind] = useState<
-    'lesson' | 'exercise' | 'reading' | 'video' | 'assessment' | 'reference'
-  >('lesson');
-  const [materialSourceRights, setMaterialSourceRights] = useState<
-    | 'license:internal'
-    | 'license:cc-by'
-    | 'license:cc-by-sa'
-    | 'license:cc-by-nc'
-    | 'license:cc-by-nd'
-    | 'license:unknown'
-  >('license:internal');
-  const [materialPublish, setMaterialPublish] = useState(true);
-  const [materialSaving, setMaterialSaving] = useState(false);
-  useEffect(() => {
-    if (!materialSubjectId) return;
-    let cancelled = false;
-    adminService.listOutcomes(materialSubjectId).then((result) => {
-      if (!cancelled && result.ok) setMaterialOutcomes(result.value);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [materialSubjectId]);
-
-  // Clearing the dependent outcome state belongs to the change handler, not the
-  // effect: setState inside an effect body triggers a cascading re-render.
-  const handleMaterialSubjectChange = (value: string) => {
-    setMaterialSubjectId(value);
-    setMaterialOutcomeId('');
-    if (!value) setMaterialOutcomes([]);
-  };
-
   const activeGradesCount = catalogGrades.filter((g) => g.status === 'active').length;
   const selectedGradeObj = catalogGrades.find((g) => g.id === catalogSelectedGrade);
   const activeSubjectsCount = catalogSubjects.filter((s) => s.status === 'active').length;
@@ -210,6 +177,18 @@ export function OpsCatalogSection({
     groupedGrades[matchKey] = filteredGrades;
   }
 
+  const requestSeq = useRef(0);
+  function selectGrade(id: string) {
+    setCatalogSelectedGrade(id);
+    setCatalogSubjects([]);
+    setCatalogSubjectsLoading(true);
+    const seq = ++requestSeq.current;
+    fetch('/v1/catalog/subjects?gradeId=' + encodeURIComponent(id))
+      .then((r) => r.json())
+      .then((j) => seq === requestSeq.current && setCatalogSubjects(j.data ?? []))
+      .catch(() => setToast('Gagal memuat mapel.'))
+      .finally(() => seq === requestSeq.current && setCatalogSubjectsLoading(false));
+  }
   const resetAddGradeForm = () => {
     setCatalogShowAddGrade(false);
     setCatalogAddGradeJenjang(null);
@@ -255,19 +234,27 @@ export function OpsCatalogSection({
           >
             refresh
           </span>
-          <span className="leading-none">Refresh</span>
+          <span className="leading-none">Muat ulang</span>
         </Button>
       </div>
 
       {/* ── Jenjang Filter Tabs ── */}
-      <div className="flex items-center gap-2 px-1 pb-2">
+      <div className="flex flex-wrap items-center gap-2 px-1 pb-2">
         {[
           { key: 'semua', label: 'Semua' },
           ...JENJANG_LIST.map((j) => ({ key: j.toLowerCase(), label: j })),
         ].map((tab) => (
           <button
             key={tab.key}
-            onClick={() => setCatalogJenjangFilter(tab.key)}
+            onClick={() => {
+              setCatalogJenjangFilter(tab.key);
+              if (tab.key !== 'semua') {
+                const matching = catalogGrades.find(
+                  (g) => gradeJenjang(g).toLowerCase() === tab.key,
+                );
+                if (matching) selectGrade(matching.id);
+              }
+            }}
             className={`px-3 py-1 rounded-full text-[12px] font-medium transition-all ${
               catalogJenjangFilter === tab.key
                 ? 'bg-[#171717] text-white'
@@ -281,133 +268,12 @@ export function OpsCatalogSection({
 
       {catalogLoading ? <AdminContentLoading /> : null}
 
-      <section className="rounded-2xl border border-[#ddd4c8]/80 bg-white p-5">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <h3 className="text-[14px] font-bold text-[#171717]">Materi</h3>
-            <p className="text-[12px] text-[#57534e]">
-              Buat materi dari CP/outcome yang sudah ada.
-            </p>
-          </div>
-          <Button size="sm" onClick={() => setShowAddMaterial((v) => !v)}>
-            {showAddMaterial ? 'Batal' : 'Tambah Materi'}
-          </Button>
-        </div>
-        {showAddMaterial ? (
-          <form
-            className="mt-4 grid gap-3 md:grid-cols-2"
-            onSubmit={async (event) => {
-              event.preventDefault();
-              if (!materialOutcomeId || !materialCode.trim() || !materialTitle.trim()) return;
-              setMaterialSaving(true);
-              const result = await adminService.createMaterial({
-                outcomeId: materialOutcomeId,
-                code: materialCode.trim(),
-                title: materialTitle.trim(),
-                kind: materialKind,
-                sourceRights: materialSourceRights,
-                publish: materialPublish,
-              });
-              setMaterialSaving(false);
-              if (!result.ok) return setToast(`Gagal: ${result.error.safeMessage}`);
-              setToast(
-                `Materi \"${result.value.title}\" ${result.value.published ? 'dipublikasikan' : 'disimpan sebagai draft'}.`,
-              );
-              setShowAddMaterial(false);
-              setMaterialCode('');
-              setMaterialTitle('');
-              setMaterialOutcomeId('');
-            }}
-          >
-            <label className="text-[12px] text-[#57534e]">
-              Mapel
-              <Dropdown
-                required
-                value={materialSubjectId}
-                onValueChange={(next) => handleMaterialSubjectChange(next)}
-                options={[
-                  { value: '', label: 'Pilih mapel' },
-                  ...catalogSubjects.map((item) => ({ value: item.id, label: item.label })),
-                ]}
-              />
-            </label>
-            <label className="text-[12px] text-[#57534e]">
-              CP / Outcome
-              <Dropdown
-                required
-                disabled={!materialSubjectId}
-                value={materialOutcomeId}
-                onValueChange={(next) => setMaterialOutcomeId(next)}
-                options={[
-                  { value: '', label: 'Pilih CP' },
-                  ...materialOutcomes.map((item) => ({ value: item.id, label: item.label })),
-                ]}
-              />
-            </label>
-            <label className="text-[12px] text-[#57534e]">
-              Kode
-              <input
-                required
-                className="mt-1 w-full rounded-xl border border-[#ddd4c8] px-3 py-2 text-[#171717]"
-                value={materialCode}
-                onChange={(e) => setMaterialCode(e.target.value)}
-                placeholder="MAT-001"
-              />
-            </label>
-            <label className="text-[12px] text-[#57534e]">
-              Jenis
-              <Dropdown
-                value={materialKind}
-                onValueChange={(next) => setMaterialKind(next as typeof materialKind)}
-                options={['lesson', 'exercise', 'reading', 'video', 'assessment', 'reference'].map(
-                  (value) => ({ value, label: value }),
-                )}
-              />
-            </label>
-            <label className="text-[12px] text-[#57534e] md:col-span-2">
-              Judul
-              <input
-                required
-                className="mt-1 w-full rounded-xl border border-[#ddd4c8] px-3 py-2 text-[#171717]"
-                value={materialTitle}
-                onChange={(e) => setMaterialTitle(e.target.value)}
-                placeholder="Judul materi"
-              />
-            </label>
-            <label className="text-[12px] text-[#57534e]">
-              Hak sumber
-              <Dropdown
-                value={materialSourceRights}
-                onValueChange={(next) =>
-                  setMaterialSourceRights(next as typeof materialSourceRights)
-                }
-                options={[
-                  'license:internal',
-                  'license:cc-by',
-                  'license:cc-by-sa',
-                  'license:cc-by-nc',
-                  'license:cc-by-nd',
-                  'license:unknown',
-                ].map((value) => ({ value, label: value }))}
-              />
-            </label>
-            <label className="flex items-center gap-2 self-end text-[12px] text-[#57534e]">
-              <input
-                type="checkbox"
-                checked={materialPublish}
-                onChange={(e) => setMaterialPublish(e.target.checked)}
-              />{' '}
-              Publikasikan sekarang
-            </label>
-            <div className="md:col-span-2">
-              <Button size="sm" type="submit" disabled={materialSaving || !materialOutcomeId}>
-                {materialSaving ? 'Menyimpan…' : 'Simpan Materi'}
-              </Button>
-            </div>
-          </form>
-        ) : null}
-      </section>
-
+      <Catalog
+        key={catalogSubjects.map((r) => r.id + r.status).join()}
+        grade={catalogSelectedGrade}
+        grades={filteredGrades}
+        choose={selectGrade}
+      />
       {/* Grade list + Subjects list grid */}
       <div className="grid gap-4 lg:grid-cols-2">
         {/* ── Grades Panel ── */}
@@ -415,7 +281,7 @@ export function OpsCatalogSection({
           <div className="flex items-center justify-between border-b border-[#eee6da]/60 pb-3">
             <div>
               <h3 className="text-[14px] font-bold text-[#171717]">
-                Tingkat Kelas / Grade ({catalogGrades.length})
+                Tingkat kelas ({catalogGrades.length})
               </h3>
               <p className="text-[12px] text-[#57534e]">Jenjang pendidikan yang tersedia</p>
             </div>
@@ -434,7 +300,7 @@ export function OpsCatalogSection({
               <span className="material-symbols-outlined text-[16px] leading-none inline-flex items-center justify-center shrink-0 align-middle">
                 {catalogShowAddGrade ? 'close' : 'add'}
               </span>
-              <span className="leading-none">{catalogShowAddGrade ? 'Batal' : 'Tambah Grade'}</span>
+              <span className="leading-none">{catalogShowAddGrade ? 'Batal' : 'Tambah kelas'}</span>
             </Button>
           </div>
 
@@ -559,7 +425,7 @@ export function OpsCatalogSection({
                       <span className="material-symbols-outlined text-[16px] leading-none inline-flex items-center justify-center shrink-0 align-middle">
                         add
                       </span>
-                      <span className="leading-none">Tambah Grade Baru</span>
+                      <span className="leading-none">Tambah kelas Baru</span>
                     </Button>
                   }
                 />
@@ -600,20 +466,7 @@ export function OpsCatalogSection({
                               <button
                                 className="flex-1 text-left flex items-center gap-2 min-w-0"
                                 onClick={() => {
-                                  setCatalogSelectedGrade(g.id);
-                                  setCatalogSubjectsLoading(true);
-                                  const base = (
-                                    process.env.NEXT_PUBLIC_API_BASE_URL ?? '/v1'
-                                  ).replace(/\/+$/, '');
-                                  fetch(`${base}/catalog/subjects?gradeId=${g.id}`, {
-                                    credentials: 'include',
-                                  })
-                                    .then((r) => r.json())
-                                    .then((j) => {
-                                      setCatalogSubjects(j?.data ?? []);
-                                      setCatalogSubjectsLoading(false);
-                                    })
-                                    .catch(() => setCatalogSubjectsLoading(false));
+                                  selectGrade(g.id);
                                 }}
                               >
                                 <span
@@ -640,49 +493,56 @@ export function OpsCatalogSection({
                                 <AdminPill tone={g.status === 'active' ? 'ok' : 'neutral'}>
                                   {g.status}
                                 </AdminPill>
-                                <Button
-                                  size="sm"
-                                  variant="secondary"
-                                  disabled={isUpdating}
-                                  onClick={async () => {
-                                    setCatalogUpdatingIds((s) => new Set(s).add(g.id));
-                                    const next = g.status === 'active' ? 'archived' : 'active';
-                                    const res = await adminService.updateGradeStatus(g.id, next);
-                                    if (res.ok) {
-                                      setCatalogGrades((prev) =>
-                                        prev.map((x) =>
-                                          x.id === g.id ? { ...x, status: next } : x,
-                                        ),
-                                      );
-                                      setToast(`Grade "${g.label}" diubah ke ${next}.`);
-                                    } else {
-                                      setToast(
-                                        `Gagal: ${(res as { ok: false; error: { safeMessage: string } }).error.safeMessage}`,
-                                      );
-                                    }
-                                    setCatalogUpdatingIds((s) => {
-                                      const n = new Set(s);
-                                      n.delete(g.id);
-                                      return n;
-                                    });
-                                  }}
-                                >
-                                  {isUpdating
-                                    ? '…'
-                                    : g.status === 'active'
-                                      ? 'Archive'
-                                      : 'Aktifkan'}
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant="danger"
-                                  disabled={isUpdating}
-                                  onClick={() => {
-                                    setConfirmDeleteGrade({ id: g.id, label: g.label });
-                                  }}
-                                >
-                                  Hapus
-                                </Button>
+                                {!g.id.startsWith('official-') && (
+                                  <>
+                                    <Button
+                                      size="sm"
+                                      variant="secondary"
+                                      disabled={isUpdating}
+                                      onClick={async () => {
+                                        setCatalogUpdatingIds((s) => new Set(s).add(g.id));
+                                        const next = g.status === 'active' ? 'archived' : 'active';
+                                        const res = await adminService.updateGradeStatus(
+                                          g.id,
+                                          next,
+                                        );
+                                        if (res.ok) {
+                                          setCatalogGrades((prev) =>
+                                            prev.map((x) =>
+                                              x.id === g.id ? { ...x, status: next } : x,
+                                            ),
+                                          );
+                                          setToast(`Grade "${g.label}" diubah ke ${next}.`);
+                                        } else {
+                                          setToast(
+                                            `Gagal: ${(res as { ok: false; error: { safeMessage: string } }).error.safeMessage}`,
+                                          );
+                                        }
+                                        setCatalogUpdatingIds((s) => {
+                                          const n = new Set(s);
+                                          n.delete(g.id);
+                                          return n;
+                                        });
+                                      }}
+                                    >
+                                      {isUpdating
+                                        ? '…'
+                                        : g.status === 'active'
+                                          ? 'Arsipkan'
+                                          : 'Aktifkan'}
+                                    </Button>
+                                    <Button
+                                      size="sm"
+                                      variant="danger"
+                                      disabled={isUpdating}
+                                      onClick={() => {
+                                        setConfirmDeleteGrade({ id: g.id, label: g.label });
+                                      }}
+                                    >
+                                      Hapus
+                                    </Button>
+                                  </>
+                                )}
                               </div>
                             </div>
                           );
@@ -739,6 +599,7 @@ export function OpsCatalogSection({
                 if (!label) return;
                 setCatalogAddingSubject(true);
                 const res = await adminService.createSubject({
+                  gradeId: catalogSelectedGrade,
                   label,
                 });
                 if (res.ok) {
@@ -808,43 +669,47 @@ export function OpsCatalogSection({
                         <AdminPill tone={s.status === 'active' ? 'ok' : 'neutral'}>
                           {s.status}
                         </AdminPill>
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          disabled={isUpdating}
-                          onClick={async () => {
-                            setCatalogUpdatingIds((prev) => new Set(prev).add(s.id));
-                            const next = s.status === 'active' ? 'archived' : 'active';
-                            const res = await adminService.updateSubjectStatus(s.id, next);
-                            if (res.ok) {
-                              setCatalogSubjects((prev) =>
-                                prev.map((x) => (x.id === s.id ? { ...x, status: next } : x)),
-                              );
-                              setToast(`Mapel "${s.label}" diubah ke ${next}.`);
-                            } else {
-                              setToast(
-                                `Gagal: ${(res as { ok: false; error: { safeMessage: string } }).error.safeMessage}`,
-                              );
-                            }
-                            setCatalogUpdatingIds((prev) => {
-                              const n = new Set(prev);
-                              n.delete(s.id);
-                              return n;
-                            });
-                          }}
-                        >
-                          {isUpdating ? '…' : s.status === 'active' ? 'Archive' : 'Aktifkan'}
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="danger"
-                          disabled={isUpdating}
-                          onClick={() => {
-                            setConfirmDeleteSubject({ id: s.id, label: s.label });
-                          }}
-                        >
-                          Hapus
-                        </Button>
+                        {!s.id.startsWith('official-') && (
+                          <>
+                            <Button
+                              size="sm"
+                              variant="secondary"
+                              disabled={isUpdating}
+                              onClick={async () => {
+                                setCatalogUpdatingIds((prev) => new Set(prev).add(s.id));
+                                const next = s.status === 'active' ? 'archived' : 'active';
+                                const res = await adminService.updateSubjectStatus(s.id, next);
+                                if (res.ok) {
+                                  setCatalogSubjects((prev) =>
+                                    prev.map((x) => (x.id === s.id ? { ...x, status: next } : x)),
+                                  );
+                                  setToast(`Mapel "${s.label}" diubah ke ${next}.`);
+                                } else {
+                                  setToast(
+                                    `Gagal: ${(res as { ok: false; error: { safeMessage: string } }).error.safeMessage}`,
+                                  );
+                                }
+                                setCatalogUpdatingIds((prev) => {
+                                  const n = new Set(prev);
+                                  n.delete(s.id);
+                                  return n;
+                                });
+                              }}
+                            >
+                              {isUpdating ? '…' : s.status === 'active' ? 'Arsipkan' : 'Aktifkan'}
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="danger"
+                              disabled={isUpdating}
+                              onClick={() => {
+                                setConfirmDeleteSubject({ id: s.id, label: s.label });
+                              }}
+                            >
+                              Hapus
+                            </Button>
+                          </>
+                        )}
                       </div>
                     </div>
                   );

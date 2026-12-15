@@ -1,5 +1,6 @@
 'use client';
 
+import { Library } from '@/src/features/materials/Library';
 import Link from 'next/link';
 import { Dropdown } from '@/app/components/ui/Dropdown';
 import { useState, useEffect, useCallback, useRef } from 'react';
@@ -1418,6 +1419,7 @@ export function SchoolAdminView({ section = '' }: { section?: string }) {
 
       {current === 'pengaturan' ? <SectionPengaturan setToast={setToast} /> : null}
 
+      {current === 'materi' ? <Library admin school /> : null}
       {current === 'library' ? (
         <SectionLibrary search={search} setSearch={setSearch} setToast={setToast} />
       ) : null}

@@ -24,6 +24,7 @@ export const SCHOOL_NAV: AdminNavItem[] = [
   { href: '/school/penggunaan', labelKey: 'nav.penggunaan', icon: 'monitoring' },
   { href: '/school/billing', labelKey: 'nav.schoolBilling', icon: 'payments' },
   { href: '/school/pengaturan', labelKey: 'nav.pengaturan', icon: 'settings' },
+  { href: '/school/materi', labelKey: 'nav.materi', icon: 'auto_stories' },
   { href: '/school/library', labelKey: 'nav.library', icon: 'inventory_2' },
   { href: '/school/audit', labelKey: 'nav.audit', icon: 'history' },
   { href: '/school/notifikasi', labelKey: 'nav.notifikasi', icon: 'notifications' },

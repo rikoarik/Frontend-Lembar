@@ -1,3 +1,4 @@
+import { sourceService } from '@/src/services/source/sourceService';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -31,6 +32,34 @@ function renderWithQueryClient(ui: React.ReactElement) {
 describe('PrivatePdfSource', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it('makes a PDF usable once asynchronous extraction finishes', async () => {
+    const ready = vi.fn();
+    const source = { id: 'sample', fileName: 'test.pdf', type: 'pdf' as const };
+    vi.mocked(sourceService.createUploadIntent).mockResolvedValueOnce({
+      ok: true,
+      value: { sourceId: 'sample', uploadUrl: '/upload', expiresAt: '' },
+    });
+    vi.mocked(sourceService.uploadFile).mockResolvedValueOnce({
+      ok: true,
+      value: {
+        uploadId: 'sample',
+        status: 'verified',
+        byteSize: 1024,
+        contentType: 'application/pdf',
+        maxBytes: 2000,
+      },
+    });
+    vi.mocked(sourceService.getSource)
+      .mockResolvedValueOnce({ ok: true, value: { ...source, status: 'processing' } })
+      .mockResolvedValue({ ok: true, value: { ...source, status: 'ready' } });
+    renderWithQueryClient(<PrivatePdfSource workspaceId="test-workspace" onSuccess={ready} />);
+    fireEvent.change(screen.getByLabelText('Pilih file PDF'), {
+      target: { files: [createMockFile('test.pdf', 1024)] },
+    });
+    await waitFor(() => expect(ready).toHaveBeenCalledWith('sample'), { timeout: 4200 });
+    expect(ready).toHaveBeenCalledTimes(1);
   });
 
   it('should render empty state initially', () => {

@@ -7,6 +7,7 @@ import type { SourceError } from '@/src/types/source';
 
 type PrivatePdfSourceProps = {
   workspaceId: string;
+  onRemove?: () => void;
   onSuccess?: (sourceId: string) => void;
   className?: string;
 };
@@ -242,7 +243,12 @@ function InsufficientState({ onReplace, isBusy }: { onReplace: () => void; isBus
   );
 }
 
-export function PrivatePdfSource({ workspaceId, onSuccess, className }: PrivatePdfSourceProps) {
+export function PrivatePdfSource({
+  workspaceId,
+  onSuccess,
+  onRemove,
+  className,
+}: PrivatePdfSourceProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -287,8 +293,9 @@ export function PrivatePdfSource({ workspaceId, onSuccess, className }: PrivateP
 
   const handleDeleteConfirm = useCallback(async () => {
     await upload.deleteSource();
+    onRemove?.();
     setShowDeleteConfirm(false);
-  }, [upload]);
+  }, [upload, onRemove]);
 
   const handleDeleteCancel = useCallback(() => {
     setShowDeleteConfirm(false);

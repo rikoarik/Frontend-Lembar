@@ -25,6 +25,9 @@
     "curriculum": {
       "kurmer-1": "Kurikulum Merdeka (Fase A)",
       "kurmer-2": "Kurikulum Merdeka (Fase B)",
+      "kurmer-4": "Kurikulum Merdeka (Fase D)",
+      "kurmer-5": "Kurikulum Merdeka (Fase E)",
+      "kurmer-6": "Kurikulum Merdeka (Fase F)",
       "kurmer-3": "Kurikulum Merdeka (Fase C)",
       "k13": "Kurikulum 2013"
     },
@@ -141,10 +144,12 @@
       }
     },
     "sourceMode": {
+      "library": "Pustaka",
+      "text": "Tulis materi",
       "label": "Sumber materi",
-      "katalog": "Buku/katalog yang tersedia",
-      "pdf": "PDF saya saja",
-      "both": "Buku/katalog + PDF saya"
+      "katalog": "Katalog",
+      "pdf": "Unggah PDF",
+      "both": "Gabungkan katalog dan PDF"
     },
     "select": {
       "curriculum": "Pilih kurikulum",

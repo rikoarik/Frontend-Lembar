@@ -39,6 +39,7 @@ export const SCHOOL_SECTIONS = [
   'penggunaan',
   'billing',
   'pengaturan',
+  'materi',
   'library',
   'audit',
   'notifikasi',

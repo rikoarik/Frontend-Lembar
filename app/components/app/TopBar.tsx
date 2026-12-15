@@ -69,6 +69,7 @@ export function titleKeyFromPath(pathname: string): string {
   if (pathname === '/app') return 'nav.beranda';
   if (pathname.startsWith('/app/generate')) return 'nav.buatLembar';
   if (pathname.startsWith('/app/riwayat')) return 'nav.riwayat';
+  if (pathname.startsWith('/app/materi')) return 'nav.materi';
   if (pathname.startsWith('/app/bank-soal')) return 'nav.bankSoal';
   if (pathname.startsWith('/app/template')) return 'nav.template';
   if (pathname.startsWith('/app/bantuan')) return 'nav.bantuan';

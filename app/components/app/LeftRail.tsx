@@ -22,6 +22,7 @@ const PRIMARY_NAV = [
 ] as const;
 
 const LIBRARY_NAV = [
+  { href: '/app/materi', labelKey: 'nav.materi', icon: 'auto_stories' },
   { href: '/app/bank-soal', labelKey: 'nav.bankSoal', icon: 'inventory_2' },
   { href: '/app/template', labelKey: 'nav.template', icon: 'description' },
 ] as const;

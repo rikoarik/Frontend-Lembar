@@ -69,6 +69,7 @@ describe('POST /v1/generate/submit blueprint distribution', () => {
         sourceMode: 'katalog+pdf',
         materialIds: ['material-1', 'material-2'],
         teacherFocus: 'pecahan',
+        materialText: 'Pecahan senilai memiliki nilai yang sama.',
         exampleQuestion: 'Gunakan konteks pembagian kue yang berbeda.',
         sourceId: 'upload-1',
         imageMode: 'auto',
@@ -105,6 +106,7 @@ describe('POST /v1/generate/submit blueprint distribution', () => {
         sourceMode: 'catalog_and_pdf',
         materialIds: ['material-1', 'material-2'],
         teacherFocus: 'pecahan',
+        materialText: 'Pecahan senilai memiliki nilai yang sama.',
         exampleQuestion: 'Gunakan konteks pembagian kue yang berbeda.',
       },
     });

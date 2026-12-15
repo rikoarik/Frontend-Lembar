@@ -1007,6 +1007,7 @@ export const adminService = {
     );
   },
   createSubject(data: {
+    gradeId?: string;
     label: string;
     status?: string;
   }): Promise<Result<{ id: string; label: string; status: string }, AdminError>> {

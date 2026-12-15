@@ -5,6 +5,15 @@ import { recordMarketing } from '@/src/lib/marketing/metrics';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import {
+  api,
+  endpoint,
+  reference,
+  useList,
+  Notice,
+  type Row,
+  type Content,
+} from '@/src/features/materials/shared';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { catalogService } from '@/src/services/catalog/catalogService';
 import { useWorkspace } from '@/src/features/workspace/workspaceContext';
@@ -41,7 +50,15 @@ import {
 
 type CatalogOption = components['schemas']['CatalogOption'];
 
-const CURRICULUM_IDS = ['kurmer-1', 'kurmer-2', 'kurmer-3', 'k13'] as const;
+const CURRICULUM_IDS = [
+  'kurmer-1',
+  'kurmer-2',
+  'kurmer-3',
+  'kurmer-4',
+  'kurmer-5',
+  'kurmer-6',
+  'k13',
+] as const;
 const ASSESSMENT_TYPES: AssessmentType[] = [
   'practice',
   'daily',
@@ -61,6 +78,7 @@ const MAX_QUESTIONS = 200;
  *  preserves the compile-time guarantee that every composition field is labelled. */
 function buildLabels(t: Translate): Record<CompositionFieldKey, string> {
   return {
+    materialText: t('fields.materialIds'),
     sourceMode: t('fields.sourceMode'),
     curriculumVersionId: t('fields.curriculumVersionId'),
     gradeId: t('fields.gradeId'),
@@ -91,7 +109,32 @@ export default function ConfigurationCompose() {
   const { activeWorkspace } = useWorkspace();
   const workspaceId = activeWorkspace.id;
 
-  const [values, setValues] = useState<CompositionValues>(INITIAL_COMPOSITION_VALUES);
+  const [formValues, setValues] = useState<CompositionValues>(() =>
+    searchParams.get('material')
+      ? { ...INITIAL_COMPOSITION_VALUES, sourceMode: 'pustaka' }
+      : INITIAL_COMPOSITION_VALUES,
+  );
+  const [savedId, chooseSaved] = useState(searchParams.get('material') || '');
+  const library = useList<Row>(
+    formValues.sourceMode === 'pustaka' || savedId
+      ? endpoint + '?workspaceId=' + encodeURIComponent(workspaceId)
+      : '',
+  );
+  const saved = library.rows.find((r) => r.id === savedId);
+  const values = useMemo(
+    () =>
+      formValues.sourceMode === 'pustaka'
+        ? {
+            ...formValues,
+            sourceId: saved?.content.sourceId || '',
+            materialText: saved ? reference(saved.content) : '',
+            gradeLabel: saved?.content.grade,
+            subjectLabel: saved?.content.subject,
+          }
+        : formValues,
+    [formValues, saved],
+  );
+  const [saveNote, note] = useState('');
   const [templateName, setTemplateName] = useState('');
   const [templateStatus, setTemplateStatus] = useState('');
   const [templateBusy, setTemplateBusy] = useState(false);
@@ -234,6 +277,9 @@ export default function ConfigurationCompose() {
       setLoading((prev) => ({ ...prev, subjectId: false }));
       if (result.ok) {
         setSubjects(result.value);
+      } else {
+        setSubjects([]);
+        setLocalErrors((prev) => ({ ...prev, subjectId: result.error.safeMessage }));
       }
     })();
     return () => {
@@ -256,6 +302,9 @@ export default function ConfigurationCompose() {
       setLoading((prev) => ({ ...prev, materialIds: false }));
       if (result.ok) {
         setMaterials(result.value);
+      } else {
+        setMaterials([]);
+        setLocalErrors((prev) => ({ ...prev, materialIds: result.error.safeMessage }));
       }
     })();
     return () => {
@@ -299,6 +348,7 @@ export default function ConfigurationCompose() {
       values.gradeId ||
       values.subjectId ||
       values.materialIds.length > 0 ||
+      values.materialText ||
       values.sourceId;
     if (hasAnyValue) return 'composing';
     return 'empty';
@@ -312,6 +362,18 @@ export default function ConfigurationCompose() {
       setValues((prev) => {
         const next = { ...prev, [key]: value };
 
+        if (key === 'sourceMode') {
+          next.sourceId = '';
+          next.materialText = '';
+          next.gradeLabel = '';
+          next.subjectLabel = '';
+          if (value !== 'katalog' && value !== 'katalog+pdf') {
+            next.gradeId = '';
+            next.subjectId = '';
+            next.curriculumVersionId = '';
+            next.materialIds = [];
+          }
+        }
         let ann: string | null = null;
         if (key === 'curriculumVersionId' && value !== prev.curriculumVersionId) {
           next.gradeId = '';
@@ -420,10 +482,36 @@ export default function ConfigurationCompose() {
       setLocalErrors({});
       const gradeLabel = grades.find((g) => g.id === values.gradeId)?.label;
       const subjectLabel = subjects.find((s) => s.id === values.subjectId)?.label;
+      const text =
+        values.materialText ||
+        materials
+          .filter((m) => values.materialIds.includes(m.id))
+          .map((m) =>
+            reference({ ...((m as { details?: Content }).details || {}), title: m.label }),
+          )
+          .join('\n\n');
+      if (text.length > 16000) {
+        setLocalErrors({
+          materialIds: 'Isi gabungan melebihi 16.000 karakter. Pilih lebih sedikit materi.',
+        });
+        return;
+      }
       const result = await generateSubmit.submit(
-        { ...values, gradeLabel, subjectLabel },
+        {
+          ...values,
+          materialText: text,
+          gradeLabel: gradeLabel || values.gradeLabel,
+          subjectLabel: subjectLabel || values.subjectLabel,
+        },
         workspaceId,
       );
+      if (result.ok && saved)
+        void api(endpoint, {
+          action: 'use',
+          id: saved.id,
+          workspaceId,
+          jobId: result.value.jobId,
+        }).catch(() => undefined);
       if (
         !result.ok &&
         !['ENTITLEMENT_REQUIRED', 'SUBSCRIPTION_INACTIVE', 'QUOTA_EXHAUSTED'].includes(
@@ -433,7 +521,7 @@ export default function ConfigurationCompose() {
         setCompositionError(result.error);
       }
     },
-    [values, workspaceId, generateSubmit, grades, subjects, t],
+    [values, workspaceId, generateSubmit, grades, subjects, materials, t, saved],
   );
 
   const saveTemplate = useCallback(async () => {
@@ -448,7 +536,7 @@ export default function ConfigurationCompose() {
       method: 'POST',
       credentials: 'include',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ name, config: { ...values, sourceId: '' } }),
+      body: JSON.stringify({ name, config: { ...formValues, sourceId: '', materialText: '' } }),
     });
     const payload = await response.json().catch(() => null);
     setTemplateBusy(false);
@@ -457,7 +545,7 @@ export default function ConfigurationCompose() {
       return;
     }
     setTemplateStatus(t('template.saved', { name }));
-  }, [templateName, values, t]);
+  }, [templateName, formValues, t]);
 
   const summaryItems = useMemo(() => {
     const items: { label: string; value: string }[] = [];
@@ -480,6 +568,11 @@ export default function ConfigurationCompose() {
         value: t('summary.topics', { count: names.length }),
       });
     }
+    if (values.materialText)
+      items.push({
+        label: t('summary.labels.material'),
+        value: values.materialText.split('\n')[0].slice(0, 80),
+      });
     if (values.sourceId) {
       items.push({ label: t('summary.labels.sourcePdf'), value: t('summary.uploaded') });
     }
@@ -540,6 +633,7 @@ export default function ConfigurationCompose() {
           { ok: Boolean(values.difficulty) },
           { ok: Boolean(values.reviewMode) },
         ];
+  if (!hasKatalog && !hasPdf) readinessChecks.push({ ok: !!values.materialText?.trim() });
   const readyCount = readinessChecks.filter((c) => c.ok).length;
   const totalRequired = readinessChecks.length;
   const readinessLabel = `${readyCount}/${totalRequired}`;
@@ -677,11 +771,11 @@ export default function ConfigurationCompose() {
               <div className="flex flex-col gap-5">
                 <fieldset>
                   <legend className={`${labelClass} mb-2`}>{t('sourceMode.label')}</legend>
-                  <div className={radioGroupClass}>
-                    {(['katalog', 'pdf', 'katalog+pdf'] as const).map((mode) => (
+                  <div className="grid grid-cols-2 gap-2">
+                    {(['katalog', 'pustaka', 'teks', 'pdf', 'katalog+pdf'] as const).map((mode) => (
                       <label
                         key={mode}
-                        className={`flex cursor-pointer items-center gap-2 rounded-md border px-4 py-3 transition-colors ${
+                        className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-3 transition-colors focus-within:ring-2 focus-within:ring-brand-accent last:col-span-2 ${
                           values.sourceMode === mode
                             ? 'border-brand-accent bg-brand-accent-soft ring-1 ring-brand-accent'
                             : 'border-brand-line hover:bg-brand-paper'
@@ -692,7 +786,10 @@ export default function ConfigurationCompose() {
                           name="sourceMode"
                           value={mode}
                           checked={values.sourceMode === mode}
-                          onChange={() => update('sourceMode', mode)}
+                          onChange={() => {
+                            chooseSaved('');
+                            update('sourceMode', mode);
+                          }}
                           className="sr-only"
                         />
                         <span
@@ -711,13 +808,66 @@ export default function ConfigurationCompose() {
                             ? t('sourceMode.katalog')
                             : mode === 'pdf'
                               ? t('sourceMode.pdf')
-                              : t('sourceMode.both')}
+                              : mode === 'pustaka'
+                                ? t('sourceMode.library')
+                                : mode === 'teks'
+                                  ? t('sourceMode.text')
+                                  : t('sourceMode.both')}
                         </span>
                       </label>
                     ))}
                   </div>
                 </fieldset>
 
+                {values.sourceMode === 'pustaka' && (
+                  <div className="grid gap-3">
+                    <Notice {...library} />
+                    <Dropdown
+                      id="compose-materialText"
+                      aria-label="Pilih materi tersimpan"
+                      value={saved?.id || ''}
+                      options={[
+                        { value: '', label: 'Pilih materi tersimpan' },
+                        ...library.rows.map((r) => ({
+                          value: r.id,
+                          label:
+                            (r.mine ? 'Pribadi' : 'Sekolah') +
+                            ' · ' +
+                            r.content.title +
+                            ' · ' +
+                            r.content.grade,
+                        })),
+                      ]}
+                      onValueChange={(id) => {
+                        chooseSaved(id);
+                        setLocalErrors({});
+                      }}
+                    />
+                    {saved ? (
+                      <p>
+                        {saved.content.subject} · {saved.content.grade} ·{' '}
+                        {saved.content.sourceId ? 'PDF' : 'Teks'}
+                      </p>
+                    ) : (
+                      <Link href="/app/materi" className="underline">
+                        Kelola materi saya
+                      </Link>
+                    )}
+                  </div>
+                )}
+                {values.sourceMode === 'teks' && (
+                  <textarea
+                    id="compose-materialText"
+                    className={fieldClass}
+                    rows={7}
+                    aria-label="Isi materi"
+                    placeholder="Tempel atau tulis materi…"
+                    maxLength={12000}
+                    value={values.materialText || ''}
+                    onChange={(e) => update('materialText', e.target.value)}
+                  />
+                )}
+                {localErrors.materialText && <p role="alert">{localErrors.materialText}</p>}
                 {hasKatalog && (
                   <>
                     <div className="flex flex-col gap-2">
@@ -870,6 +1020,44 @@ export default function ConfigurationCompose() {
                             })
                           )}
                         </div>
+                        {values.materialIds.length > 0 && (
+                          <button
+                            type="button"
+                            className="underline"
+                            onClick={async () => {
+                              note('Menyimpan…');
+                              try {
+                                for (const m of materials.filter((m) =>
+                                  values.materialIds.includes(m.id),
+                                )) {
+                                  const d = (m as { details?: Content }).details || {};
+                                  await api(endpoint, {
+                                    action: 'save',
+                                    workspaceId,
+                                    content: {
+                                      title: m.label.slice(0, 200),
+                                      grade: grades.find((g) => g.id === values.gradeId)?.label,
+                                      subject: subjects.find((g) => g.id === values.subjectId)
+                                        ?.label,
+                                      folder: 'Katalog',
+                                      text: d.text || m.label,
+                                      chapter: d.chapter,
+                                      goal: d.goal,
+                                      reference: d.reference,
+                                      curriculum: values.curriculumVersionId,
+                                    },
+                                  });
+                                }
+                                note('Disimpan di Materi saya.');
+                              } catch (e) {
+                                note((e as Error).message);
+                              }
+                            }}
+                          >
+                            Simpan pilihan ke Materi saya
+                          </button>
+                        )}
+                        <p role="status">{saveNote}</p>
                         {localErrors.materialIds ? (
                           <p className={errorClass} role="alert">
                             {localErrors.materialIds}
@@ -885,7 +1073,11 @@ export default function ConfigurationCompose() {
                     <label className={labelClass}>
                       {LABELS.sourceId} <span className="text-brand-danger">*</span>
                     </label>
-                    <PrivatePdfSource workspaceId={workspaceId} onSuccess={handleSourceSuccess} />
+                    <PrivatePdfSource
+                      workspaceId={workspaceId}
+                      onSuccess={handleSourceSuccess}
+                      onRemove={() => update('sourceId', '')}
+                    />
                     {localErrors.sourceId ? (
                       <p className={errorClass} role="alert">
                         {localErrors.sourceId}
@@ -1283,7 +1475,7 @@ export default function ConfigurationCompose() {
                 disabled={
                   compositionState === 'permission' ||
                   compositionState === 'success' ||
-                  !!initialLoadError ||
+                  (hasKatalog && !!initialLoadError) ||
                   generateSubmit.busy
                 }
                 aria-busy={generateSubmit.busy ? true : undefined}

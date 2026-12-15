@@ -25,6 +25,9 @@
     "curriculum": {
       "kurmer-1": "Kurikulum Merdeka (Phase A)",
       "kurmer-2": "Kurikulum Merdeka (Phase B)",
+      "kurmer-4": "Kurikulum Merdeka (Phase D)",
+      "kurmer-5": "Kurikulum Merdeka (Phase E)",
+      "kurmer-6": "Kurikulum Merdeka (Phase F)",
       "kurmer-3": "Kurikulum Merdeka (Phase C)",
       "k13": "Kurikulum 2013"
     },
@@ -141,6 +144,8 @@
       }
     },
     "sourceMode": {
+      "library": "Library",
+      "text": "Paste text",
       "label": "Material source",
       "katalog": "Available books/catalog",
       "pdf": "My PDF only",

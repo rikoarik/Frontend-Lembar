@@ -1,6 +1,6 @@
 import type { Translate } from '@/src/i18n/types';
 
-export type SourceMode = 'katalog' | 'pdf' | 'katalog+pdf';
+export type SourceMode = 'teks' | 'pustaka' | 'katalog' | 'pdf' | 'katalog+pdf';
 export type AssessmentType = 'practice' | 'daily' | 'midterm' | 'final' | 'tka' | 'promotion';
 export type Difficulty = 'easy' | 'medium' | 'hard' | 'mixed';
 export type ReviewMode = 'quick' | 'detail';
@@ -163,6 +163,7 @@ export function parseQuestionTypeCountInput(value: string): number {
 
 export type CompositionValues = {
   sourceMode: SourceMode;
+  materialText?: string;
   curriculumVersionId: string;
   gradeId: string;
   subjectId: string;

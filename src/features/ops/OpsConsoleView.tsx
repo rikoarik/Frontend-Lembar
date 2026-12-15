@@ -587,7 +587,9 @@ export function OpsConsoleView({ section = '' }: { section?: string }) {
         .then((j) => {
           setCatalogGrades(j?.data ?? []);
           setCatalogLoading(false);
-          const firstGrade = j?.data?.[0]?.id;
+          const firstGrade =
+            j?.data?.find((g: { id: string }) => g.id === 'official-grade-sd-mi-1')?.id ??
+            j?.data?.[0]?.id;
           if (firstGrade) {
             setCatalogSelectedGrade(firstGrade);
             setCatalogSubjectsLoading(true);

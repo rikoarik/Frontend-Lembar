@@ -33,7 +33,7 @@ function toQuestionTypeCounts(value: unknown): QuestionTypeCounts {
 
 function sanitizeGenerationContext(body: Record<string, unknown>) {
   const sourceMode =
-    body.sourceMode === 'pdf'
+    body.sourceMode === 'pdf' || (body.sourceMode === 'pustaka' && body.sourceId)
       ? 'pdf'
       : body.sourceMode === 'katalog+pdf'
         ? 'catalog_and_pdf'
@@ -47,6 +47,9 @@ function sanitizeGenerationContext(body: Record<string, unknown>) {
   return {
     sourceMode,
     materialIds,
+    ...(typeof body.materialText === 'string' && body.materialText.trim()
+      ? { materialText: body.materialText.slice(0, 16000) }
+      : {}),
     teacherFocus:
       typeof body.teacherFocus === 'string' ? body.teacherFocus.trim().slice(0, 500) : '',
     exampleQuestion:

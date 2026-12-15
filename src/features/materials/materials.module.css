@@ -1,0 +1,299 @@
+.root,
+.modal {
+  --line: #d9e4dc;
+  --accent: #106349;
+  --soft: #eaf5ed;
+  color: #15382d;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.root,
+.modal form,
+.field,
+.list {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.root h1,
+.modal h2,
+.root h3 {
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.root h1 {
+  font-size: clamp(25px, 3vw, 34px);
+}
+.root h3,
+.modal h2 {
+  font-size: 21px;
+}
+.root p,
+.modal p,
+.root small {
+  color: #52695f;
+}
+.root p,
+.modal p {
+  margin: 5px 0;
+}
+.head,
+.tools,
+.row,
+.top,
+.tabs,
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.head,
+.top {
+  justify-content: space-between;
+}
+.head {
+  padding: 8px 0;
+}
+.root :is(button:not([role='combobox']), a),
+.modal button:not([role='combobox']) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 8px 13px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+}
+.root :global(.material-symbols-outlined) {
+  font-size: 20px;
+  flex: none;
+}
+.root button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.root :is(button:not(:disabled), a):hover,
+.root button[aria-pressed='true'],
+.modal .actions button {
+  background: var(--soft);
+  color: var(--accent);
+}
+.root button.primary,
+.modal button.primary {
+  color: white;
+  background: var(--accent);
+  padding-inline: 19px;
+}
+.root button.primary:not(:disabled):hover {
+  background: #094a38;
+  color: white;
+}
+.root :is(input:not([type='file'], [type='checkbox']), textarea),
+.modal :is(input:not([type='file'], [type='checkbox']), textarea) {
+  background: white;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 10px;
+  min-width: 0;
+  width: 100%;
+  font-weight: 400;
+  font-size: 15px;
+}
+.root :focus-visible {
+  outline: 3px solid #479578;
+  outline-offset: 2px;
+}
+.tools > input {
+  flex: 1 1 240px;
+}
+.tools > .field {
+  flex: 1 1 145px;
+}
+.tools {
+  align-items: end;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.field {
+  gap: 5px;
+  font-weight: 600;
+  font-size: 13px;
+  min-width: 0;
+}
+.tabs {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  gap: 4px;
+}
+.list,
+.empty {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  gap: 0;
+}
+.row {
+  padding: 12px 16px;
+}
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+.root button.name {
+  flex: 1 1 240px;
+  min-width: 0;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 15px;
+  padding: 6px 0;
+}
+.name > span:first-child,
+.empty > span:first-child {
+  padding: 12px;
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 12px;
+}
+.name strong,
+.name small {
+  display: block;
+}
+.name strong {
+  font-size: 16px;
+}
+.name small {
+  font-weight: 400;
+  font-size: 13px;
+  margin-top: 3px;
+}
+.tag {
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: #f4f6f2;
+  font-size: 12px;
+}
+.empty {
+  text-align: center;
+  padding: clamp(28px, 6vw, 76px) 16px;
+}
+.empty h3 {
+  margin-top: 14px;
+}
+.modal {
+  max-width: 100vw;
+  background: white;
+  margin: auto;
+  width: min(660px, 94vw);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  padding: 0 24px 24px;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 22px 80px #112d2230;
+}
+.modal::backdrop {
+  background: #09291f70;
+}
+.top {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 16px 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+  flex-wrap: nowrap;
+}
+.body {
+  white-space: pre-wrap;
+}
+.modal summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 600;
+}
+.actions {
+  margin-top: 14px;
+}
+.root [role='alert'] {
+  color: #a02e1f;
+  padding: 12px 0;
+}
+@media (max-width: 620px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .root button.name {
+    flex-basis: 100%;
+  }
+  .row {
+    gap: 6px;
+    padding: 10px 12px;
+  }
+  .row > a {
+    margin-left: auto;
+  }
+  .modal {
+    padding: 0 16px 20px;
+    width: 100%;
+    margin: auto 0 0;
+    max-height: 94dvh;
+    border-radius: 20px 20px 0 0;
+  }
+  .root :is(input, textarea) {
+    font-size: 16px !important;
+  }
+  .head > .primary {
+    width: 100%;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root,
+  .modal[open],
+  .row,
+  .empty,
+  .modal form,
+  .modal details[open] {
+    animation: arrive 0.26s cubic-bezier(0.22, 0.75, 0.25, 1) both;
+  }
+  .row:nth-child(2) {
+    animation-delay: 35ms;
+  }
+  .row:nth-child(3) {
+    animation-delay: 70ms;
+  }
+  .root button:not(:disabled):active {
+    transform: scale(0.98);
+  }
+  .root a:hover span {
+    transform: translateX(3px);
+  }
+  .root a span {
+    transition: transform 0.18s;
+  }
+}

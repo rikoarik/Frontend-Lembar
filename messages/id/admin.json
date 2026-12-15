@@ -38,7 +38,7 @@
       "ringkasan": "Ringkasan",
       "accounts": "Akun",
       "schools": "Sekolah",
-      "catalog": "Katalog",
+      "catalog": "Kurikulum & materi",
       "prompts": "Prompt",
       "learningSignals": "Learning Signals",
       "jobs": "Jobs",
@@ -56,6 +56,7 @@
       "penggunaan": "Penggunaan",
       "schoolBilling": "Langganan & Billing",
       "pengaturan": "Pengaturan",
+      "materi": "Materi sekolah",
       "library": "Library",
       "notifikasi": "Notifikasi"
     },

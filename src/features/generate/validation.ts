@@ -29,6 +29,15 @@ export function validateComposition(
     }
   }
 
+  if (
+    (values.sourceMode === 'teks' || values.sourceMode === 'pustaka') &&
+    !values.materialText?.trim()
+  )
+    failures.push({
+      field: 'materialText',
+      message:
+        values.sourceMode === 'teks' ? 'Isi materi terlebih dahulu.' : 'Pilih materi dari pustaka.',
+    });
   if (!values.assessmentType) {
     failures.push({ field: 'assessmentType', message: t('validation.assessmentType') });
   }
