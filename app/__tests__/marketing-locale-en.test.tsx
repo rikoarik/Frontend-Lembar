@@ -108,7 +108,7 @@ describe('marketing routes render English copy', () => {
 
   it('/faq', async () => {
     await mountSubPage(FaqPage);
-    expect(screen.getByText(/What is lembar\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/What is Forma Class\?/i)).toBeInTheDocument();
   });
 
   it('/keamanan-data', async () => {

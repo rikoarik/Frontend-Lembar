@@ -50,7 +50,7 @@ describe('SEO and AI discovery surfaces', () => {
 
   it('publishes focused metadata and includes the landing page in the sitemap', async () => {
     const metadata = await generateMetadata();
-    expect(metadata.title).toBe('Generator Soal AI untuk Guru Indonesia | Lembar');
+    expect(metadata.title).toBe('Generator Soal AI untuk Guru Indonesia | Forma Class');
     expect(metadata.alternates).toMatchObject({ canonical: '/generator-soal-ai' });
     expect(sitemap()).toEqual(
       expect.arrayContaining([
