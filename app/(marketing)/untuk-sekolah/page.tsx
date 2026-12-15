@@ -1,3 +1,4 @@
+import { ShieldTick } from 'iconsax-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
@@ -282,7 +283,7 @@ export default async function UntukSekolahPage() {
                   <p className="text-surface-variant text-body-sm">{t('insight.securityBody')}</p>
                 </div>
                 <div className="relative z-10 flex items-center gap-unit-2 text-secondary-fixed">
-                  <span className="material-symbols-outlined text-burgundy">verified_user</span>
+                  <ShieldTick color="currentColor" size={20} aria-hidden />
                   <span className="text-caption font-label-semibold">
                     {t('insight.securityBadge')}
                   </span>
