@@ -377,7 +377,7 @@
         "webPageName": "Generator Soal AI untuk Guru Indonesia",
         "webPageDescription": "Panduan dan fitur generator soal AI Forma Class untuk membuat draft soal dari PDF, materi, dan konteks kurikulum.",
         "howToName": "Cara membuat soal dengan AI di Forma Class",
-        "howToDescription": "Empat tahap untuk menyiapkan dan meninjau draft soal dengan Lembar.",
+        "howToDescription": "Empat tahap untuk menyiapkan dan meninjau draft soal dengan Forma Class.",
         "softwareDescription": "Aplikasi web untuk membuat dan meninjau draft soal dari PDF, materi, atau konteks kurikulum.",
         "softwareSubCategory": "Generator soal AI untuk guru"
       }
@@ -469,7 +469,7 @@
     },
     "help": {
       "title": "Mulai dari sini.",
-      "description": "Panduan singkat untuk langsung produktif dengan lembar.",
+      "description": "Panduan singkat untuk langsung produktif dengan Forma Class.",
       "badge": "Dukungan",
       "firstStepEyebrow": "Langkah Pertama",
       "firstStepTitle": "Buat asesmen pertama Anda",
@@ -611,9 +611,9 @@
     },
     "privacy": {
       "meta": {
-        "title": "Kebijakan Privasi - lembar",
+        "title": "Kebijakan Privasi - Forma Class",
         "description": "Kebijakan privasi Forma Class — data yang dikumpulkan, penggunaan, perlindungan, hak pengguna, dan perubahan kebijakan.",
-        "ogTitle": "Kebijakan Privasi - lembar",
+        "ogTitle": "Kebijakan Privasi - Forma Class",
         "ogDescription": "Pelajari bagaimana Forma Class melindungi data pribadi Anda sesuai UU PDP Indonesia."
       },
       "title": "Kebijakan Privasi",
@@ -652,9 +652,9 @@
     },
     "terms": {
       "meta": {
-        "title": "Syarat & Ketentuan - lembar",
+        "title": "Syarat & Ketentuan - Forma Class",
         "description": "Syarat dan ketentuan penggunaan platform Forma Class — akun, penggunaan yang diizinkan, kepemilikan konten, dan ketersediaan layanan.",
-        "ogTitle": "Syarat & Ketentuan - lembar",
+        "ogTitle": "Syarat & Ketentuan - Forma Class",
         "ogDescription": "Ketentuan penggunaan platform Forma Class untuk guru dan institusi pendidikan."
       },
       "title": "Syarat & Ketentuan",

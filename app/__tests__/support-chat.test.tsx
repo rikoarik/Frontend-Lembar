@@ -58,8 +58,8 @@ describe('SupportChat', () => {
     const launcher = screen.getByRole('button', { name: /buka chat layanan pelanggan/i });
     await user.click(launcher);
 
-    expect(screen.getByRole('dialog', { name: /tanya lembar/i })).toBeInTheDocument();
-    expect(screen.getByText(/hanya menjawab pertanyaan tentang Lembar/i)).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: /tanya Forma Class/i })).toBeInTheDocument();
+    expect(screen.getByText(/hanya menjawab pertanyaan tentang Forma Class/i)).toBeInTheDocument();
     expect(
       screen.getByText(/tidak dapat menjawab topik coding atau topik umum/i),
     ).toBeInTheDocument();
