@@ -49,6 +49,18 @@ describe('canonical plan catalog helper', () => {
     expect(formatTokenLimit(plans[1]!.tokenMonthlyLimit, idNumber)).toBe('Tidak terbatas');
   });
 
+  it('fetches the public catalog directly from the backend on Vercel', async () => {
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('BACKEND_API_BASE_URL', 'https://api.example.test');
+    const fetchImpl = vi.fn().mockResolvedValue(Response.json({ data: [] }));
+    try {
+      expect(await fetchPublicPlans({ fetchImpl })).toEqual([]);
+      expect(fetchImpl).toHaveBeenCalledWith('https://api.example.test/v1/public/plans');
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('returns no plans when the API is unavailable', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
     expect(await fetchPublicPlans({ baseUrl: 'https://api.example.test' })).toEqual([]);

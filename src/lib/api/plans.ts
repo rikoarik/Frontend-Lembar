@@ -7,6 +7,7 @@
  */
 
 import type { NumberFormat } from '@/src/i18n/formats';
+import { backendBaseUrl } from './session';
 import {
   parsePublicPlans,
   planPricePublishable,
@@ -93,7 +94,12 @@ export type FetchPublicPlansOptions = {
 export async function fetchPublicPlans(opts?: FetchPublicPlansOptions): Promise<PublicPlan[]> {
   const doFetch = opts?.fetchImpl ?? fetch;
   try {
-    const res = await doFetch(publicPlansUrl(opts?.baseUrl));
+    // Avoid self-fetching a protected Vercel preview or localhost.
+    const url =
+      process.env.VERCEL === '1' && !opts?.baseUrl
+        ? `${backendBaseUrl()}${PUBLIC_PLANS_PATH}`
+        : publicPlansUrl(opts?.baseUrl);
+    const res = await doFetch(url);
     if (!res.ok) return [];
     // The owner's decision on pricing (D-009) is applied per row, not by
     // refusing to read the catalog at all: while it is open the page still
