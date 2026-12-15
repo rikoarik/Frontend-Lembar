@@ -22,23 +22,24 @@ const manrope = Manrope({
 
 export const metadata = {
   metadataBase: new URL('https://app.lembar.web.id'),
+  icons: { icon: '/icon.svg' },
   title: {
-    default: 'lembar',
-    template: '%s · lembar',
+    default: 'Forma Class',
+    template: '%s · Forma Class',
   },
   description:
-    'lembar — workspace asesmen untuk guru. Buat draft, tinjau, dan finalkan lembar soal.',
+    'Forma Class — workspace asesmen untuk guru. Buat draft, tinjau, dan finalkan lembar soal.',
   openGraph: {
-    title: 'lembar',
+    title: 'Forma Class',
     description: 'Workspace asesmen untuk guru. Buat draft, tinjau, dan finalkan lembar soal.',
     url: 'https://app.lembar.web.id',
-    siteName: 'lembar',
+    siteName: 'Forma Class',
     images: [
       {
-        url: '/og/lembar-home',
+        url: '/og-image.svg',
         width: 1200,
         height: 630,
-        alt: 'lembar — workspace asesmen untuk guru',
+        alt: 'Forma Class — workspace asesmen untuk guru',
       },
     ],
     locale: 'id_ID',
@@ -46,9 +47,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'lembar',
+    title: 'Forma Class',
     description: 'Workspace asesmen untuk guru. Buat draft, tinjau, dan finalkan lembar soal.',
-    images: ['/og/lembar-home.jpg'],
+    images: ['/og-image.svg'],
   },
 };
 

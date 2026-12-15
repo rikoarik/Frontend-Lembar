@@ -141,7 +141,7 @@ export default function SupportChat() {
       style={isMobile ? {} : { width: 360, height: 520 }}
     >
       {/* Header */}
-      <div className="flex items-center gap-3 border-b border-[#e6dfd4] bg-[#a3202b] px-4 py-3">
+      <div className="flex items-center gap-3 border-b border-[#e6dfd4] bg-[#0F3D32] px-4 py-3">
         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20">
           <span className="material-symbols-outlined text-[20px] text-white">support_agent</span>
         </div>
@@ -166,7 +166,7 @@ export default function SupportChat() {
         {/* Welcome bubble */}
         {messages.length === 0 && (
           <div className="flex items-start gap-2">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#a3202b]">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0F3D32]">
               <span className="material-symbols-outlined text-[14px] text-white">smart_toy</span>
             </div>
             <div className="max-w-[260px] rounded-2xl rounded-tl-sm bg-white px-3 py-2.5 shadow-sm border border-[#e6dfd4]">
@@ -186,7 +186,7 @@ export default function SupportChat() {
             className={`flex items-end gap-2 ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
           >
             {msg.role === 'bot' && (
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#a3202b]">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0F3D32]">
                 <span className="material-symbols-outlined text-[14px] text-white">smart_toy</span>
               </div>
             )}
@@ -196,7 +196,7 @@ export default function SupportChat() {
               <div
                 className={`rounded-2xl px-3 py-2.5 text-[13px] leading-relaxed ${
                   msg.role === 'user'
-                    ? 'rounded-br-sm bg-[#a3202b] text-white'
+                    ? 'rounded-br-sm bg-[#0F3D32] text-white'
                     : 'rounded-bl-sm bg-white text-[#171717] shadow-sm border border-[#e6dfd4]'
                 }`}
               >
@@ -218,14 +218,14 @@ export default function SupportChat() {
         ))}
 
         {requestError ? (
-          <p role="alert" className="text-[12px] text-[#a3202b]">
+          <p role="alert" className="text-[12px] text-[#0F3D32]">
             {requestError}
           </p>
         ) : null}
 
         {loading && (
           <div className="flex items-end gap-2">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#a3202b]">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0F3D32]">
               <span className="material-symbols-outlined text-[14px] text-white">smart_toy</span>
             </div>
             <div className="rounded-2xl rounded-bl-sm bg-white px-4 py-3 shadow-sm border border-[#e6dfd4]">
@@ -263,13 +263,13 @@ export default function SupportChat() {
             maxLength={500}
             rows={1}
             disabled={loading}
-            className="flex-1 resize-none rounded-xl border border-[#e6dfd4] bg-[#faf8f5] px-3 py-2.5 text-[13px] text-[#171717] placeholder:text-[#8a8379] focus:border-[#a3202b] focus:outline-none focus:ring-2 focus:ring-[#a3202b]/20 disabled:opacity-60 max-h-[96px] overflow-y-auto"
+            className="flex-1 resize-none rounded-xl border border-[#e6dfd4] bg-[#faf8f5] px-3 py-2.5 text-[13px] text-[#171717] placeholder:text-[#8a8379] focus:border-[#0F3D32] focus:outline-none focus:ring-2 focus:ring-[#0F3D32]/20 disabled:opacity-60 max-h-[96px] overflow-y-auto"
             style={{ lineHeight: '1.5' }}
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#a3202b] text-white hover:bg-[#851925] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F3D32] text-white hover:bg-[#0B2F26] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             aria-label={loading ? t('sending') : t('send')}
           >
             <span className="material-symbols-outlined text-[18px]">send</span>
@@ -299,7 +299,7 @@ export default function SupportChat() {
           type="button"
           aria-label={open ? t('close') : t('openLauncher')}
           onClick={() => setOpen((v) => !v)}
-          className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#a3202b] text-white shadow-lg hover:bg-[#851925] active:scale-95 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3202b]"
+          className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#0F3D32] text-white shadow-lg hover:bg-[#0B2F26] active:scale-95 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D32]"
         >
           <span
             className={`material-symbols-outlined text-[26px] transition-all duration-200 ${open ? 'rotate-90 opacity-0 absolute' : 'rotate-0 opacity-100'}`}
@@ -314,7 +314,7 @@ export default function SupportChat() {
 
           {/* Pulse ring — hanya saat tutup */}
           {!open && (
-            <span className="absolute inset-0 rounded-full bg-[#a3202b] animate-ping opacity-20" />
+            <span className="absolute inset-0 rounded-full bg-[#0F3D32] animate-ping opacity-20" />
           )}
 
           {/* Tooltip */}

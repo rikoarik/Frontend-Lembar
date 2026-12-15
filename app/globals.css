@@ -7,18 +7,20 @@
    (legacy CSS in marketing routes, inline styles, third-party libs) can consume the same
    values. Do not hardcode hex in component CSS — extend this map. */
 :root {
-  --color-paper: #f7f3ec;
-  --color-surface: #fffcf7;
+  --color-paper: #f5f2e9;
+  --color-surface: #faf9f5;
   --color-surface-raised: #ffffff;
-  --color-ink: #171717;
-  --color-ink-muted: #625d55;
-  --color-ink-subtle: #726c63;
-  --color-line: #d8d0c5;
-  --color-line-strong: #b9afa2;
-  --color-accent: #a3202b;
-  --color-accent-hover: #851925;
-  --color-accent-soft: #f5e4e5;
-  --color-focus: #1d4ed8;
+  --color-sage: #2f6b58;
+  --color-moss: #a8c7a1;
+  --color-ink: #0f172a;
+  --color-ink-muted: #52615a;
+  --color-ink-subtle: #65736b;
+  --color-line: #d4ddd2;
+  --color-line-strong: #a9b8a7;
+  --color-accent: #0f3d32;
+  --color-accent-hover: #0b2f26;
+  --color-accent-soft: #e5ede0;
+  --color-focus: #2f6b58;
   --color-success: #176b45;
   --color-success-soft: #e4f2ea;
   --color-warning: #8a5400;
@@ -128,12 +130,12 @@
   }
   .paper-card {
     background-color: #ffffff;
-    border: 1px solid #deded8;
+    border: 1px solid #d4ddd2;
     box-shadow: 0 3px 3px rgba(0, 0, 0, 0.04);
   }
   .glass-nav {
     backdrop-filter: blur(8px);
-    background-color: rgba(251, 249, 244, 0.8);
+    background-color: rgba(245, 242, 233, 0.8);
   }
   .nav-underline {
     position: relative;
@@ -145,6 +147,6 @@
     left: 0;
     width: 100%;
     height: 2px;
-    background-color: #a1262f;
+    background-color: #0f3d32;
   }
 }

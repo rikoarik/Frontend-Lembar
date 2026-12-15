@@ -34,14 +34,14 @@ describe('canonical legal pages — F1-08', () => {
   it('PrivasiPage exports correct metadata', async () => {
     const metadata = await privasiMetadata();
     expect(metadata).toBeDefined();
-    expect(metadata.title).toContain('Kebijakan Privasi - lembar');
-    expect(metadata.description).toContain('privasi lembar');
+    expect(metadata.title).toContain('Kebijakan Privasi - Forma Class');
+    expect(metadata.description).toContain('privasi Forma Class');
   });
 
   it('SyaratPage exports correct metadata', async () => {
     const metadata = await syaratMetadata();
     expect(metadata).toBeDefined();
-    expect(metadata.title).toContain('Syarat & Ketentuan - lembar');
-    expect(metadata.description).toContain('platform lembar');
+    expect(metadata.title).toContain('Syarat & Ketentuan - Forma Class');
+    expect(metadata.description).toContain('platform Forma Class');
   });
 });

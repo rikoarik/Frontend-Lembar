@@ -4,6 +4,7 @@ type LogoVariant = 'mark' | 'wordmark';
 
 export type LogoProps = {
   variant?: LogoVariant;
+  tone?: 'default' | 'inverse';
   alt?: string;
   width?: number;
   height?: number;
@@ -13,23 +14,25 @@ export type LogoProps = {
 
 export default function Logo({
   variant = 'mark',
-  alt = 'lembar',
+  tone = 'default',
+  alt = 'Forma Class',
   width,
   height,
   className,
   priority = false,
 }: LogoProps) {
-  const src = variant === 'mark' ? '/lembar/logo-mark.png' : '/lembar/logo-wordmark.png';
-  const defaultWidth = variant === 'mark' ? 32 : 96;
-  const defaultHeight = variant === 'mark' ? 32 : 64;
+  const suffix = tone === 'inverse' ? '-inverse' : '';
+  const src = `/forma/${variant}${suffix}.svg`;
+  const defaultWidth = variant === 'mark' ? 32 : 140;
   return (
     <Image
       src={src}
       alt={alt}
       width={width ?? defaultWidth}
-      height={height ?? defaultHeight}
+      height={height ?? 32}
       className={className}
       priority={priority}
+      unoptimized
     />
   );
 }

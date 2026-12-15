@@ -82,15 +82,15 @@ function NavLink({
         'group flex min-h-10 items-center rounded-lg text-[13px] font-medium transition-colors',
         collapsed ? 'justify-center px-2' : 'gap-3 px-3',
         active
-          ? 'bg-[#171717] text-white'
-          : 'text-[#514b44] hover:bg-[#f0ebe3] hover:text-[#171717]',
+          ? 'bg-[#0F172A] text-white'
+          : 'text-[#42564A] hover:bg-[#E5EDE0] hover:text-[#0F172A]',
       ].join(' ')}
     >
       <span
         aria-hidden="true"
         className={[
           'material-symbols-outlined text-[18px]',
-          active ? 'text-white' : 'text-[#8a8379] group-hover:text-[#171717]',
+          active ? 'text-white' : 'text-[#65736B] group-hover:text-[#0F172A]',
         ].join(' ')}
       >
         {icon}
@@ -113,9 +113,9 @@ function NavSection({
     <div className="flex flex-col gap-1">
       {label ? (
         collapsed ? (
-          <div className="my-1.5 border-t border-[#e6dfd4]" />
+          <div className="my-1.5 border-t border-[#D4DDD2]" />
         ) : (
-          <div className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8a8379]">
+          <div className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#65736B]">
             {label}
           </div>
         )
@@ -148,12 +148,12 @@ export function LeftRail({
     <nav
       aria-label={t('nav.primaryLabel')}
       className={[
-        'flex h-full shrink-0 flex-col overflow-hidden border-r border-[#e6dfd4] bg-[#fbf8f2] transition-all duration-200 ease-in-out',
+        'flex h-full shrink-0 flex-col overflow-hidden border-r border-[#D4DDD2] bg-[#FAF9F5] transition-all duration-200 ease-in-out',
         collapsed ? 'w-[68px]' : 'w-[248px]',
       ].join(' ')}
     >
       {workspaceSwitcher ? (
-        <div className="shrink-0 border-b border-[#e6dfd4] p-3">{workspaceSwitcher}</div>
+        <div className="shrink-0 border-b border-[#D4DDD2] p-3">{workspaceSwitcher}</div>
       ) : null}
 
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-2 py-3">
@@ -217,7 +217,7 @@ export function LeftRail({
       </div>
 
       {accountMenu ? (
-        <div className="shrink-0 border-t border-[#e6dfd4] p-3">{accountMenu}</div>
+        <div className="shrink-0 border-t border-[#D4DDD2] p-3">{accountMenu}</div>
       ) : null}
     </nav>
   );
