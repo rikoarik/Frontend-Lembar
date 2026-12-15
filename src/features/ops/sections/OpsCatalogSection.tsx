@@ -1,3 +1,4 @@
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import { useEffect, useState } from 'react';
 import { Button } from '@/app/components/ui';
 import {
@@ -320,36 +321,28 @@ export function OpsCatalogSection({
           >
             <label className="text-[12px] text-[#57534e]">
               Mapel
-              <select
+              <Dropdown
                 required
-                className="mt-1 w-full rounded-xl border border-[#ddd4c8] bg-white px-3 py-2 text-[#171717]"
                 value={materialSubjectId}
-                onChange={(e) => handleMaterialSubjectChange(e.target.value)}
-              >
-                <option value="">Pilih mapel</option>
-                {catalogSubjects.map((subject) => (
-                  <option key={subject.id} value={subject.id}>
-                    {subject.label}
-                  </option>
-                ))}
-              </select>
+                onValueChange={(next) => handleMaterialSubjectChange(next)}
+                options={[
+                  { value: '', label: 'Pilih mapel' },
+                  ...catalogSubjects.map((item) => ({ value: item.id, label: item.label })),
+                ]}
+              />
             </label>
             <label className="text-[12px] text-[#57534e]">
               CP / Outcome
-              <select
+              <Dropdown
                 required
                 disabled={!materialSubjectId}
-                className="mt-1 w-full rounded-xl border border-[#ddd4c8] bg-white px-3 py-2 text-[#171717]"
                 value={materialOutcomeId}
-                onChange={(e) => setMaterialOutcomeId(e.target.value)}
-              >
-                <option value="">Pilih CP</option>
-                {materialOutcomes.map((outcome) => (
-                  <option key={outcome.id} value={outcome.id}>
-                    {outcome.label}
-                  </option>
-                ))}
-              </select>
+                onValueChange={(next) => setMaterialOutcomeId(next)}
+                options={[
+                  { value: '', label: 'Pilih CP' },
+                  ...materialOutcomes.map((item) => ({ value: item.id, label: item.label })),
+                ]}
+              />
             </label>
             <label className="text-[12px] text-[#57534e]">
               Kode
@@ -363,19 +356,13 @@ export function OpsCatalogSection({
             </label>
             <label className="text-[12px] text-[#57534e]">
               Jenis
-              <select
-                className="mt-1 w-full rounded-xl border border-[#ddd4c8] bg-white px-3 py-2 text-[#171717]"
+              <Dropdown
                 value={materialKind}
-                onChange={(e) => setMaterialKind(e.target.value as typeof materialKind)}
-              >
-                {['lesson', 'exercise', 'reading', 'video', 'assessment', 'reference'].map(
-                  (kind) => (
-                    <option key={kind} value={kind}>
-                      {kind}
-                    </option>
-                  ),
+                onValueChange={(next) => setMaterialKind(next as typeof materialKind)}
+                options={['lesson', 'exercise', 'reading', 'video', 'assessment', 'reference'].map(
+                  (value) => ({ value, label: value }),
                 )}
-              </select>
+              />
             </label>
             <label className="text-[12px] text-[#57534e] md:col-span-2">
               Judul
@@ -389,26 +376,20 @@ export function OpsCatalogSection({
             </label>
             <label className="text-[12px] text-[#57534e]">
               Hak sumber
-              <select
-                className="mt-1 w-full rounded-xl border border-[#ddd4c8] bg-white px-3 py-2 text-[#171717]"
+              <Dropdown
                 value={materialSourceRights}
-                onChange={(e) =>
-                  setMaterialSourceRights(e.target.value as typeof materialSourceRights)
+                onValueChange={(next) =>
+                  setMaterialSourceRights(next as typeof materialSourceRights)
                 }
-              >
-                {[
+                options={[
                   'license:internal',
                   'license:cc-by',
                   'license:cc-by-sa',
                   'license:cc-by-nc',
                   'license:cc-by-nd',
                   'license:unknown',
-                ].map((rights) => (
-                  <option key={rights} value={rights}>
-                    {rights}
-                  </option>
-                ))}
-              </select>
+                ].map((value) => ({ value, label: value }))}
+              />
             </label>
             <label className="flex items-center gap-2 self-end text-[12px] text-[#57534e]">
               <input

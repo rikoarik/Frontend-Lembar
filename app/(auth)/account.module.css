@@ -5,71 +5,217 @@
   font-display: swap;
 }
 .account {
-  background: var(--color-surface);
-  color: var(--color-accent);
+  background: #fcfcf8;
+  color: #12372d;
   font-family: Forma, var(--font-inter), sans-serif;
 }
 .account aside {
-  background: var(--color-home-pine);
-  padding: 38px clamp(30px, 4vw, 80px);
+  isolation: isolate;
   position: sticky;
   top: 0;
-  height: 100dvh;
   min-height: 0;
+  height: 100dvh;
   overflow: auto;
+  background: #063c32;
+  padding: clamp(26px, 4vh, 58px) clamp(36px, 4.25vw, 84px);
+}
+.account aside:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(#a2e2be45 0.9px, transparent 1px) 0 0/19px 19px;
+  mask-image: linear-gradient(160deg, transparent 32%, black 68%, transparent 91%);
+}
+.account aside a span {
+  font: 730 23px/1 Forma;
+  letter-spacing: -0.035em;
 }
 .account aside > div:first-of-type {
-  padding: 46px 0;
-  gap: 20px;
+  padding: 36px 0;
+  gap: 16px;
 }
-.account aside > div:first-of-type:after {
-  content: '';
-  margin-top: 20px;
-  display: block;
-  background: var(--color-surface) url(/forma/life.svg) center/88% auto no-repeat;
-  width: min(90%, 430px);
-  aspect-ratio: 2.8;
-  transform: rotate(-4deg);
-  border-radius: 6px;
-  box-shadow:
-    4px 6px var(--color-moss),
-    7px 10px var(--color-home-lime);
+.account aside > div:first-of-type > p:first-child {
+  color: #d7f797;
+  font-size: 14px;
+  letter-spacing: 0.01em;
 }
 .account aside h2 {
-  font: 650 clamp(34px, 3.75vw, 68px) / 1.07 Forma;
-  letter-spacing: -0.04em;
+  font: 670 clamp(37px, 3.7vw, 61px) / 1.055 Forma;
+  letter-spacing: -0.042em;
 }
-.account aside a {
-  font-size: 23px;
+.account aside h2 + p {
+  color: #dbeae2;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.55;
+  max-width: 43ch;
+}
+.account aside ul {
+  gap: 10px;
+}
+.account aside li span {
+  color: #dcf0e6;
+}
+.specimen {
+  background: #fffef8;
+  color: #153f33;
+  transform: rotate(-4deg);
+  margin: clamp(16px, 3.3vh, 32px) auto 14px;
+  padding: 4% 6%;
+  width: 91%;
+  max-width: 420px;
+  border-radius: 8px;
+  position: relative;
+  box-shadow:
+    2px 5px #cfdfc9,
+    6px 11px #8ac19c,
+    10px 17px 24px #011d1a60;
+}
+.specimen:after {
+  content: '';
+  width: 23%;
+  height: 14%;
+  position: absolute;
+  left: 39%;
+  top: -7%;
+  background: #e8f495da;
+  transform: rotate(7deg);
+  clip-path: polygon(1% 0, 100% 0, 97% 100%, 0 99%, 2% 62%);
+}
+.specimen div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #d0dcd2;
+  padding-bottom: 7px;
+  font-size: 12px;
+}
+.specimen h3 {
+  font: 680 clamp(16px, 1.5vw, 23px) / 1.25 Forma;
+  margin: 11px 0 4px;
   letter-spacing: -0.03em;
 }
-.account aside p,
-.account aside li {
-  color: var(--color-home-mint);
+.specimen img {
+  width: 100%;
 }
 .account main {
-  padding-block: 30px;
-  max-width: 560px;
+  padding: clamp(20px, 3.5vh, 46px) 34px;
+  max-width: 536px;
+  gap: 24px;
+  min-height: 100dvh;
+}
+.toolbar,
+.toolbar a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 580 14px/1.4 Forma;
+  color: #204a3a;
+}
+.toolbar a:hover,
+.account main section a:hover {
+  color: #0a734d;
 }
 .account main > section {
   margin-block: auto;
+  gap: 19px;
 }
 .account main h1 {
-  font: 660 clamp(31px, 3vw, 41px) / 1.07 Forma;
-  letter-spacing: -0.04em;
-  color: var(--color-accent);
+  font: 685 clamp(30px, 2.7vw, 40px) / 1.12 Forma;
+  letter-spacing: -0.041em;
+  color: #103b2e;
 }
-.account main :is(input, button) {
-  border-radius: 9px;
+.account main section > div:empty {
+  display: none;
 }
-.account main > div:last-child {
-  margin-top: 0;
+.account main input:not([type='checkbox']),
+.account main button[type='submit'],
+.account main button[aria-busy] {
+  border-radius: 11px;
+  height: 47px;
+  font-size: 15px;
 }
-.account main input {
-  background-color: white;
+.account main input:not([type='checkbox']),
+.account main button[type='button'][aria-busy] {
+  background: white;
+  border: 1px solid #c6d5cd;
+  box-shadow: 0 2px 3px #26453205;
 }
-@media (max-height: 700px) {
-  .account aside > div:first-of-type:after {
-    display: none;
+.account main button[type='button'][aria-busy]:hover {
+  background: #f1f6ef;
+  border-color: #93b19f;
+}
+.account main input:not([type='checkbox']):focus {
+  outline: none;
+  box-shadow: 0 0 0 3px #22855f20;
+  border-color: #267854;
+}
+.account main input[aria-invalid='true']:not([type='checkbox']) {
+  border-color: #b34044;
+}
+.account main label {
+  font: 575 14px/1.35 Forma;
+  color: #19372d;
+}
+.account main section a {
+  font-weight: 600;
+  color: #116447;
+}
+.account main button[type='submit'] {
+  background: #083f33;
+  color: white;
+  font-weight: 600;
+}
+.account main button[type='submit']:hover {
+  background: #12654b;
+}
+.foot {
+  text-align: center;
+  color: #53665b;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.foot span {
+  font-size: 13px;
+}
+.account main form ul {
+  row-gap: 6px;
+}
+.account main form li {
+  font-size: 12px;
+}
+.account main form li span {
+  font-weight: 700;
+}
+@media (max-height: 740px) {
+  .specimen {
+    max-width: 310px;
+  }
+  .account aside > div:first-of-type {
+    padding: 24px 0;
+    gap: 12px;
+  }
+  .account aside h2 {
+    font-size: 38px;
+  }
+  .account aside > div:last-child {
+    padding-top: 15px;
+  }
+}
+@media (max-width: 1023px) {
+  .account main {
+    padding: 18px clamp(19px, 5vw, 34px) 32px;
+    gap: 38px;
+  }
+  .account main > section {
+    margin-block: clamp(0px, 4vh, 50px) auto;
+  }
+  .account main input:not([type='checkbox']) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .account main > section {
+    margin-top: 0;
+    gap: 17px;
   }
 }

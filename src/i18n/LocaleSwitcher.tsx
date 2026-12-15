@@ -1,6 +1,7 @@
 'use client';
 
-import { ArrowDown2, Global } from 'iconsax-react';
+import { Dropdown } from '@/app/components/ui/Dropdown';
+import { Global } from 'iconsax-react';
 
 import { useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -15,9 +16,11 @@ const SHORT_LABEL: Record<Locale, string> = {
 export function LocaleSwitcher({
   className,
   compact = false,
+  onPick,
 }: {
   className?: string;
   compact?: boolean;
+  onPick?: () => void;
 }) {
   const t = useTranslations('common.language');
   const activeLocale = useLocale() as Locale;
@@ -32,27 +35,19 @@ export function LocaleSwitcher({
 
   if (compact)
     return (
-      <label className={className}>
-        <select
-          className="cursor-pointer appearance-none border-none bg-transparent bg-none py-2 pl-1 pr-5 text-base font-semibold"
-          aria-label={t('label')}
-          value={activeLocale}
-          disabled={isPending}
-          onChange={(e) => selectLocale(e.target.value as Locale)}
-        >
-          {locales.map((locale) => (
-            <option className="text-brand-ink" key={locale} value={locale} aria-label={t(locale)}>
-              {SHORT_LABEL[locale]}
-            </option>
-          ))}
-        </select>
-        <ArrowDown2
-          className="-ml-6 pointer-events-none"
-          color="currentColor"
-          size={15}
-          aria-hidden
-        />
-      </label>
+      <Dropdown
+        variant="language"
+        className={className}
+        aria-label={t('label')}
+        disabled={isPending}
+        value={activeLocale}
+        display={SHORT_LABEL[activeLocale]}
+        options={locales.map((code) => ({ value: code, label: t(code) }))}
+        onValueChange={(code) => {
+          selectLocale(code as Locale);
+          onPick?.();
+        }}
+      />
     );
   return (
     <div

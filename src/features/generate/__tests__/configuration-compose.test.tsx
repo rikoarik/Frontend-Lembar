@@ -1,3 +1,4 @@
+import { pickDropdown } from '@/src/test/pickDropdown';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -77,15 +78,15 @@ function Wrapper({ children }: { children: React.ReactNode }) {
 // ── Helpers ──
 
 function getCurriculumSelect() {
-  return document.getElementById('compose-curriculumVersionId') as HTMLSelectElement;
+  return document.getElementById('compose-curriculumVersionId') as HTMLButtonElement;
 }
 
 function getGradeSelect() {
-  return document.getElementById('compose-gradeId') as HTMLSelectElement;
+  return document.getElementById('compose-gradeId') as HTMLButtonElement;
 }
 
 function getSubjectSelect() {
-  return document.getElementById('compose-subjectId') as HTMLSelectElement;
+  return document.getElementById('compose-subjectId') as HTMLButtonElement;
 }
 
 // ── Tests ──
@@ -111,22 +112,22 @@ describe('ConfigurationCompose — dependency-reset', () => {
     render(<ConfigurationCompose />, { wrapper: Wrapper });
 
     await waitFor(() => {
-      expect(getCurriculumSelect().options.length).toBeGreaterThan(1);
+      expect(Number(getCurriculumSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
     });
 
-    await user.selectOptions(getCurriculumSelect(), 'kurmer-2');
+    await pickDropdown(user, getCurriculumSelect(), 'kurmer-2');
 
     await waitFor(() => {
-      expect(getGradeSelect().options.length).toBeGreaterThan(1);
+      expect(Number(getGradeSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
     });
 
-    await user.selectOptions(getGradeSelect(), 'g-4');
+    await pickDropdown(user, getGradeSelect(), 'g-4');
 
     await waitFor(() => {
-      expect(getSubjectSelect().options.length).toBeGreaterThan(1);
+      expect(Number(getSubjectSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
     });
 
-    await user.selectOptions(getSubjectSelect(), 's-4');
+    await pickDropdown(user, getSubjectSelect(), 's-4');
 
     await waitFor(() => {
       expect(screen.getByText('Bilangan Cacah')).toBeInTheDocument();
@@ -135,7 +136,7 @@ describe('ConfigurationCompose — dependency-reset', () => {
     await user.click(screen.getByLabelText('Bilangan Cacah'));
 
     // Change grade — subject and materials should clear
-    await user.selectOptions(getGradeSelect(), 'g-1');
+    await pickDropdown(user, getGradeSelect(), 'g-1');
 
     await waitFor(() => {
       expect(getSubjectSelect().value).toBe('');
@@ -148,22 +149,22 @@ describe('ConfigurationCompose — dependency-reset', () => {
     render(<ConfigurationCompose />, { wrapper: Wrapper });
 
     await waitFor(() => {
-      expect(getCurriculumSelect().options.length).toBeGreaterThan(1);
+      expect(Number(getCurriculumSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
     });
 
-    await user.selectOptions(getCurriculumSelect(), 'kurmer-2');
+    await pickDropdown(user, getCurriculumSelect(), 'kurmer-2');
 
     await waitFor(() => {
-      expect(getGradeSelect().options.length).toBeGreaterThan(1);
+      expect(Number(getGradeSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
     });
 
-    await user.selectOptions(getGradeSelect(), 'g-4');
+    await pickDropdown(user, getGradeSelect(), 'g-4');
 
     await waitFor(() => {
-      expect(getSubjectSelect().options.length).toBeGreaterThan(1);
+      expect(Number(getSubjectSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
     });
 
-    await user.selectOptions(getSubjectSelect(), 's-4');
+    await pickDropdown(user, getSubjectSelect(), 's-4');
 
     await waitFor(() => {
       expect(screen.getByText('Bilangan Cacah')).toBeInTheDocument();
@@ -171,7 +172,7 @@ describe('ConfigurationCompose — dependency-reset', () => {
     await user.click(screen.getByLabelText('Bilangan Cacah'));
 
     // Change subject
-    await user.selectOptions(getSubjectSelect(), 's-5');
+    await pickDropdown(user, getSubjectSelect(), 's-5');
 
     await waitFor(() => {
       expect(screen.queryByText('Bilangan Cacah')).not.toBeInTheDocument();
@@ -241,13 +242,13 @@ describe('ConfigurationCompose — 390px', () => {
     const { container } = render(<ConfigurationCompose />, { wrapper: Wrapper });
 
     await waitFor(() => {
-      expect(getCurriculumSelect().options.length).toBeGreaterThan(1);
+      expect(Number(getCurriculumSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
     });
 
-    await userEvent.setup().selectOptions(getCurriculumSelect(), 'kurmer-2');
+    await pickDropdown(userEvent.setup(), getCurriculumSelect(), 'kurmer-2');
 
     await waitFor(() => {
-      expect(getGradeSelect().options.length).toBeGreaterThan(1);
+      expect(Number(getGradeSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
     });
 
     const allElements = container.querySelectorAll('*');
@@ -309,19 +310,19 @@ describe('ConfigurationCompose — success state', () => {
 
     // Fill in all required katalog fields
     await waitFor(() => {
-      expect(getCurriculumSelect().options.length).toBeGreaterThan(1);
+      expect(Number(getCurriculumSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
     });
-    await user.selectOptions(getCurriculumSelect(), 'kurmer-2');
+    await pickDropdown(user, getCurriculumSelect(), 'kurmer-2');
 
     await waitFor(() => {
-      expect(getGradeSelect().options.length).toBeGreaterThan(1);
+      expect(Number(getGradeSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
     });
-    await user.selectOptions(getGradeSelect(), 'g-4');
+    await pickDropdown(user, getGradeSelect(), 'g-4');
 
     await waitFor(() => {
-      expect(getSubjectSelect().options.length).toBeGreaterThan(1);
+      expect(Number(getSubjectSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
     });
-    await user.selectOptions(getSubjectSelect(), 's-4');
+    await pickDropdown(user, getSubjectSelect(), 's-4');
 
     await waitFor(() => {
       expect(screen.getByText('Bilangan Cacah')).toBeInTheDocument();

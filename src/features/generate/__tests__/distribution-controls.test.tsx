@@ -1,3 +1,4 @@
+import { pickDropdown } from '@/src/test/pickDropdown';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -49,13 +50,13 @@ function Wrapper({ children }: { children: React.ReactNode }) {
 }
 
 function getCurriculumSelect() {
-  return document.getElementById('compose-curriculumVersionId') as HTMLSelectElement;
+  return document.getElementById('compose-curriculumVersionId') as HTMLButtonElement;
 }
 function getGradeSelect() {
-  return document.getElementById('compose-gradeId') as HTMLSelectElement;
+  return document.getElementById('compose-gradeId') as HTMLButtonElement;
 }
 function getSubjectSelect() {
-  return document.getElementById('compose-subjectId') as HTMLSelectElement;
+  return document.getElementById('compose-subjectId') as HTMLButtonElement;
 }
 function getQuestionCountInput() {
   return document.getElementById('compose-questionCount') as HTMLInputElement;
@@ -63,17 +64,17 @@ function getQuestionCountInput() {
 
 async function fillKatalogRequired(user: ReturnType<typeof userEvent.setup>) {
   await waitFor(() => {
-    expect(getCurriculumSelect().options.length).toBeGreaterThan(1);
+    expect(Number(getCurriculumSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
   });
-  await user.selectOptions(getCurriculumSelect(), 'kurmer-2');
+  await pickDropdown(user, getCurriculumSelect(), 'kurmer-2');
   await waitFor(() => {
-    expect(getGradeSelect().options.length).toBeGreaterThan(1);
+    expect(Number(getGradeSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
   });
-  await user.selectOptions(getGradeSelect(), 'g-4');
+  await pickDropdown(user, getGradeSelect(), 'g-4');
   await waitFor(() => {
-    expect(getSubjectSelect().options.length).toBeGreaterThan(1);
+    expect(Number(getSubjectSelect().getAttribute('data-option-count'))).toBeGreaterThan(1);
   });
-  await user.selectOptions(getSubjectSelect(), 's-4');
+  await pickDropdown(user, getSubjectSelect(), 's-4');
   await waitFor(() => {
     expect(screen.getByText('Bilangan Cacah')).toBeInTheDocument();
   });
@@ -113,13 +114,13 @@ describe('ConfigurationCompose — distribution controls', () => {
     await user.click(screen.getByRole('checkbox', { name: /Tambahkan gambar jika membantu/i }));
 
     const maxCount = document.getElementById('compose-imageMaxCount') as HTMLInputElement;
-    const style = document.getElementById('compose-imageStyle') as HTMLSelectElement;
+    const style = document.getElementById('compose-imageStyle') as HTMLButtonElement;
     expect(maxCount).toHaveValue(2);
     expect(style).toHaveValue('auto');
 
     await user.clear(maxCount);
     await user.type(maxCount, '5');
-    await user.selectOptions(style, 'diagram');
+    await pickDropdown(user, style, 'diagram');
     await user.click(screen.getByRole('button', { name: /Buat draft/i }));
 
     await waitFor(() => expect(mockSubmitConfiguration).toHaveBeenCalledOnce());

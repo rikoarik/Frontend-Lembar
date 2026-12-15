@@ -17,7 +17,7 @@ describe('WorkspaceSwitcher', () => {
         ]}
       />,
     );
-    await user.click(screen.getByRole('button', { name: /workspace pribadi/i }));
+    await user.click(screen.getByRole('combobox', { name: /workspace pribadi/i }));
     const school = screen.getByRole('option', { name: /Sekolah/ });
     expect(school).toBeEnabled();
     await user.click(school);

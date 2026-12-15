@@ -1,3 +1,4 @@
+import { pickDropdown } from '@/src/test/pickDropdown';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -55,7 +56,7 @@ describe('AccountDetailView entitlement control', () => {
     ).toBeInTheDocument();
     expect(screen.queryByText('Kuota terpakai: 7')).not.toBeInTheDocument();
 
-    await user.selectOptions(screen.getByLabelText('Paket baru'), 'free');
+    await pickDropdown(user, screen.getByLabelText('Paket baru'), 'free');
     await user.click(screen.getByRole('button', { name: 'Ubah entitlement' }));
 
     expect(screen.getByRole('dialog')).toHaveTextContent('Free');

@@ -24,7 +24,7 @@ export default function Journey() {
             tag && known.includes(tag) ? tag : link.closest('header') ? 'header' : 'body',
           );
         }
-      } else if (!touched && e.target.closest('.fc-tabs button,.fc-lab button,.fc-lab select')) {
+      } else if (!touched && e.target.closest('.fc-tabs button,.fc-lab button')) {
         touched = true;
         recordMarketing('example_try');
       }

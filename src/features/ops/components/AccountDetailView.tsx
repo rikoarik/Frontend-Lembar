@@ -1,3 +1,4 @@
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/app/components/ui';
 import { AdminPageHeader, AdminPill, AdminConfirmModal } from '@/src/features/admin/AdminChrome';
@@ -372,20 +373,20 @@ export function AccountDetailView({
                   >
                     Paket baru
                   </label>
-                  <select
+                  <Dropdown
                     id="workspace-entitlement-plan"
                     value={selectedPlan}
-                    onChange={(event) => {
-                      setSelectedPlan(event.target.value as 'free' | 'pro' | 'plus');
+                    onValueChange={(next) => {
+                      setSelectedPlan(next as 'free' | 'pro' | 'plus');
                       setEntitlementMessage(null);
                     }}
                     disabled={entitlementSaving}
-                    className="h-10 w-full rounded-xl border border-[#ddd4c8] bg-white px-3 text-[13px] text-[#171717] focus:outline-none focus:ring-2 focus:ring-[#171717]/20 disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    <option value="free">Free</option>
-                    <option value="pro">Pro</option>
-                    <option value="plus">Plus</option>
-                  </select>
+                    options={[
+                      { value: 'free', label: 'Free' },
+                      { value: 'pro', label: 'Pro' },
+                      { value: 'plus', label: 'Plus' },
+                    ]}
+                  />
                   {entitlementMessage ? (
                     <p
                       role={entitlementMessage.startsWith('Gagal') ? 'alert' : 'status'}

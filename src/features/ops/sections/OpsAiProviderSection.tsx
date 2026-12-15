@@ -1,5 +1,6 @@
 'use client';
 
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import { useEffect, useRef, useState } from 'react';
 import { AdminPageHeader, AdminPill } from '@/src/features/admin/AdminChrome';
 import {
@@ -252,16 +253,16 @@ export function OpsAiProviderSection({ setToast }: { setToast?: (msg: string) =>
         <Panel title="Primary">
           <div className="space-y-4">
             <ProviderField label="Driver">
-              <select
-                className={fieldCls}
+              <Dropdown
                 value={driver}
-                onChange={(e) => setDriver(e.target.value as Driver)}
+                onValueChange={(next) => setDriver(next as Driver)}
                 disabled={saving}
-              >
-                <option value="mock">mock - tidak kirim ke provider</option>
-                <option value="hermes">hermes - OpenAI-compatible endpoint</option>
-                <option value="openai">openai - api.openai.com</option>
-              </select>
+                options={[
+                  { value: 'mock', label: 'mock - tidak kirim ke provider' },
+                  { value: 'hermes', label: 'hermes - OpenAI-compatible endpoint' },
+                  { value: 'openai', label: 'openai - api.openai.com' },
+                ]}
+              />
             </ProviderField>
 
             <ProviderField

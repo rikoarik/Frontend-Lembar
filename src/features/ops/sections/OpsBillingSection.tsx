@@ -1,3 +1,4 @@
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import { Button } from '@/app/components/ui';
 import {
   AdminPageHeader,
@@ -135,19 +136,19 @@ export function OpsBillingSection({
                     >
                       State
                     </label>
-                    <select
+                    <Dropdown
                       id="billing-edit-state"
                       value={billingEditState}
-                      onChange={(e) =>
-                        setBillingEditState(e.target.value as AdminBillingRow['state'])
+                      onValueChange={(next) =>
+                        setBillingEditState(next as AdminBillingRow['state'])
                       }
-                      className="w-full h-9 rounded-xl border border-[#ddd4c8] bg-white px-3 text-[13px] text-[#171717] focus:outline-none focus:ring-2 focus:ring-[#171717]/20"
-                    >
-                      <option value="active">active</option>
-                      <option value="grace">grace</option>
-                      <option value="blocked">blocked</option>
-                      <option value="expired">expired</option>
-                    </select>
+                      options={[
+                        { value: 'active', label: 'active' },
+                        { value: 'grace', label: 'grace' },
+                        { value: 'blocked', label: 'blocked' },
+                        { value: 'expired', label: 'expired' },
+                      ]}
+                    />
                   </div>
                   <div>
                     <label

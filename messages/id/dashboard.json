@@ -13,7 +13,7 @@
     "greeting": {
       "fallbackName": "Guru",
       "hello": "Halo, {name}",
-      "subtitle": "Lanjutkan draft, tinjau hasil generate, atau buat lembar baru dari materi.",
+      "subtitle": "Siapkan soal baru atau lanjutkan lembar yang belum selesai.",
       "emptyTitle": "Halo, {name}. Siap buat lembar pertama?",
       "emptyDescription": "Mulai dari materi atau topik, lalu tinjau draft sebelum difinalkan di {workspace}."
     },
@@ -25,34 +25,36 @@
       "viewTemplates": "Lihat template"
     },
     "quickActions": {
-      "title": "Aksi cepat",
+      "title": "Mulai dari sini",
       "scope": "Subscriber workspace",
       "generate": {
         "title": "Buat lembar",
-        "description": "Generate draft soal dari materi atau topik."
+        "description": "Susun soal dari materi atau PDF."
       },
       "history": {
         "title": "Lihat riwayat",
-        "description": "Lanjutkan draft, tinjauan, atau final."
+        "description": "Buka kembali lembar sebelumnya."
       },
       "bank": {
         "title": "Bank soal",
-        "description": "Ambil item yang sudah pernah dipakai."
+        "description": "Gunakan kembali soal pilihan."
       },
       "template": {
         "title": "Template",
-        "description": "Mulai dari struktur yang sudah siap."
+        "description": "Pilih format lembar yang tersedia."
       }
     },
     "metrics": {
-      "assessmentsTotal": "Total asesmen",
+      "assessmentsTotal": "Total lembar",
       "assessmentsTotalHint": "Semua lembar workspace aktif",
-      "sourcesReady": "Sumber siap",
+      "sourcesReady": "Sumber siap pakai",
       "sourcesReadyHint": "{count} sumber di workspace aktif",
       "inReview": "Perlu ditinjau",
       "inReviewHint": "Siap dicek sebelum final",
       "final": "Final",
-      "finalHint": "Siap dicetak atau diunduh"
+      "finalHint": "Siap dicetak atau diunduh",
+      "draft": "Draf",
+      "progress": "Status lembar"
     },
     "status": {
       "title": "Status workspace",
@@ -60,8 +62,14 @@
       "type": "Tipe",
       "typeSchool": "Sekolah",
       "typePersonal": "Pribadi",
-      "role": "Role aktif",
+      "role": "Peran",
       "activeSpace": "Ruang aktif"
+    },
+    "roles": {
+      "teacher": "Guru",
+      "school_admin": "Admin sekolah",
+      "subscriber": "Pelanggan",
+      "superadmin": "Superadmin"
     }
   }
 }

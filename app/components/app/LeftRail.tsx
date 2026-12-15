@@ -79,10 +79,10 @@ function NavLink({
       aria-label={collapsed ? label : undefined}
       aria-current={active ? 'page' : undefined}
       className={[
-        'group flex min-h-10 items-center rounded-lg text-[13px] font-medium transition-colors',
+        'group flex min-h-11 items-center rounded-xl text-[14px] font-medium transition-colors',
         collapsed ? 'justify-center px-2' : 'gap-3 px-3',
         active
-          ? 'bg-[#0F172A] text-white'
+          ? 'bg-[#0b493a] text-white'
           : 'text-[#42564A] hover:bg-[#E5EDE0] hover:text-[#0F172A]',
       ].join(' ')}
     >
@@ -115,7 +115,7 @@ function NavSection({
         collapsed ? (
           <div className="my-1.5 border-t border-[#D4DDD2]" />
         ) : (
-          <div className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#65736B]">
+          <div className="px-3 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#65736B]">
             {label}
           </div>
         )
@@ -148,15 +148,15 @@ export function LeftRail({
     <nav
       aria-label={t('nav.primaryLabel')}
       className={[
-        'flex h-full shrink-0 flex-col overflow-hidden border-r border-[#D4DDD2] bg-[#FAF9F5] transition-all duration-200 ease-in-out',
-        collapsed ? 'w-[68px]' : 'w-[248px]',
+        'flex h-full shrink-0 flex-col border-r border-[#d8e3dc] bg-white transition-all duration-200 ease-in-out',
+        onNavigate ? 'w-full' : collapsed ? 'w-[70px]' : 'w-[244px]',
       ].join(' ')}
     >
       {workspaceSwitcher ? (
         <div className="shrink-0 border-b border-[#D4DDD2] p-3">{workspaceSwitcher}</div>
       ) : null}
 
-      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-2 py-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 py-4">
         <NavSection collapsed={collapsed}>
           {PRIMARY_NAV.map((item) => (
             <NavLink

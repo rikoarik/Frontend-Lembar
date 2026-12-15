@@ -1,3 +1,4 @@
+import { pickDropdown } from '@/src/test/pickDropdown';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -128,7 +129,7 @@ describe('school lead form', () => {
     await user.type(screen.getByLabelText(/^Nama$/), 'Ibu Sari');
     await user.type(screen.getByLabelText(/Nomor telepon kerja/i), '81234567890');
     await user.type(screen.getByLabelText(/^Sekolah$/), 'SDN Contoh 01');
-    await user.selectOptions(screen.getByLabelText(/^Peran$/), 'kepala_sekolah');
+    await pickDropdown(user, screen.getByLabelText(/^Peran$/), 'kepala_sekolah');
     await user.type(screen.getByLabelText(/Perkiraan jumlah guru/i), '24');
     await user.click(screen.getByLabelText(/saya menyetujui pemrosesan data/i));
     await user.click(screen.getByRole('button', { name: /Kirim permintaan/i }));
@@ -145,7 +146,7 @@ describe('school lead form', () => {
     await user.type(screen.getByLabelText(/^Nama$/), 'Ibu Sari');
     await user.type(screen.getByLabelText(/Email kerja/i), 'rate-limited@example.com');
     await user.type(screen.getByLabelText(/^Sekolah$/), 'SDN Contoh 01');
-    await user.selectOptions(screen.getByLabelText(/^Peran$/), 'guru');
+    await pickDropdown(user, screen.getByLabelText(/^Peran$/), 'guru');
     await user.type(screen.getByLabelText(/Perkiraan jumlah guru/i), '12');
     await user.click(screen.getByLabelText(/saya menyetujui pemrosesan data/i));
     await user.click(screen.getByRole('button', { name: /Kirim permintaan/i }));

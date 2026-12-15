@@ -1,5 +1,6 @@
 'use client';
 
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/app/components/ui';
 import {
@@ -504,15 +505,15 @@ function SectionUndang({ setToast }: { setToast: (msg: string) => void }) {
         <label className="block text-sm font-medium mb-1" htmlFor="invite-role">
           {t('undang.role')}
         </label>
-        <select
+        <Dropdown
           id="invite-role"
           value={role}
-          onChange={(e) => setRole(e.target.value as 'teacher' | 'school_admin')}
-          className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
-        >
-          <option value="teacher">{t('undang.roleTeacher')}</option>
-          <option value="school_admin">{t('undang.roleAdmin')}</option>
-        </select>
+          onValueChange={(next) => setRole(next as 'teacher' | 'school_admin')}
+          options={[
+            { value: 'teacher', label: t('undang.roleTeacher') },
+            { value: 'school_admin', label: t('undang.roleAdmin') },
+          ]}
+        />
       </div>
       <Button type="submit" size="sm" disabled={loading}>
         {loading ? t('undang.submitting') : t('undang.submit')}

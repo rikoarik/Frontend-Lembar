@@ -1,5 +1,6 @@
 'use client';
 
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -88,17 +89,14 @@ export function HelpCenterView() {
           />
           <label className="flex flex-col gap-1">
             <span className="text-label-semibold">{t('report.reasonLabel')}</span>
-            <select
-              className="min-h-[var(--control-md)] rounded-md border border-brand-line px-3"
+            <Dropdown
               value={reason}
-              onChange={(e) => setReason(e.target.value)}
-            >
-              {REPORT_REASON_KEYS.map((key) => (
-                <option key={key} value={REPORT_REASON_VALUES[key]}>
-                  {t(`report.reasons.${key}`)}
-                </option>
-              ))}
-            </select>
+              onValueChange={(next) => setReason(next)}
+              options={REPORT_REASON_KEYS.map((key) => ({
+                value: REPORT_REASON_VALUES[key],
+                label: t(`report.reasons.${key}`),
+              }))}
+            />
           </label>
           <label className="flex flex-col gap-1">
             <span className="text-label-semibold">{t('report.noteLabel')}</span>

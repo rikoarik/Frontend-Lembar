@@ -1,4 +1,5 @@
 'use client';
+import { ArrowRight } from 'iconsax-react';
 
 import { Spinner } from '@/app/components/ui/Spinner';
 
@@ -34,7 +35,10 @@ export default function SubmitButton({
           <span>{busyLabel}</span>
         </>
       ) : (
-        <span>{label}</span>
+        <>
+          <span>{label}</span>
+          <ArrowRight size={18} color="currentColor" aria-hidden />
+        </>
       )}
     </button>
   );

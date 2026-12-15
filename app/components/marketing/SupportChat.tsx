@@ -304,6 +304,7 @@ export default function SupportChat() {
 
       {/* Launcher button */}
       <div
+        data-chat-launcher=""
         hidden={isMobile && open}
         className="fixed bottom-4 right-4 z-[60] sm:bottom-6 sm:right-6"
       >

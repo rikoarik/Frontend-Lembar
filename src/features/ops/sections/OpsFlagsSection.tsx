@@ -1,3 +1,4 @@
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import { useState } from 'react';
 import { Button } from '@/app/components/ui';
 import {
@@ -101,15 +102,15 @@ export function OpsFlagsSection({
               >
                 Scope
               </label>
-              <select
+              <Dropdown
                 id="create-flag-scope"
                 value={createFlagScope}
-                onChange={(e) => setCreateFlagScope(e.target.value as 'global' | 'pilot')}
-                className="h-9 rounded-xl border border-[#ddd4c8] bg-white pl-3 pr-8 text-[12px] text-[#171717] focus:outline-none focus:ring-2 focus:ring-[#171717]/20"
-              >
-                <option value="global">global</option>
-                <option value="pilot">pilot</option>
-              </select>
+                onValueChange={(next) => setCreateFlagScope(next as 'global' | 'pilot')}
+                options={[
+                  { value: 'global', label: 'global' },
+                  { value: 'pilot', label: 'pilot' },
+                ]}
+              />
             </div>
             <Button
               size="sm"

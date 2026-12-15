@@ -1,4 +1,5 @@
 'use client';
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import { recordMarketing } from '@/src/lib/marketing/metrics';
 
 import { useTranslations } from 'next-intl';
@@ -74,6 +75,12 @@ export default function SchoolLeadForm() {
   const [form, setForm] = useState<LeadFormInput>(initialForm);
   const [localErrors, setLocalErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const started = useRef(false);
+  const markStarted = () => {
+    if (!started.current) {
+      recordMarketing('lead_start');
+      started.current = true;
+    }
+  };
   const submit = useLeadSubmit({
     onSuccess: () => recordMarketing('lead_accepted'),
     submit: (input, idempotencyKey) => leadsService.submitSchoolLead(input, idempotencyKey),
@@ -139,12 +146,7 @@ export default function SchoolLeadForm() {
 
   return (
     <form
-      onChangeCapture={() => {
-        if (!started.current) {
-          recordMarketing('lead_start');
-          started.current = true;
-        }
-      }}
+      onChangeCapture={markStarted}
       onSubmit={onSubmit}
       className="flex flex-col gap-unit-5 rounded-2xl border border-border-strong bg-paper p-unit-6 sm:p-unit-8"
       noValidate
@@ -280,21 +282,24 @@ export default function SchoolLeadForm() {
           <label htmlFor="lead-role" className={labelClass}>
             {t('labels.role')}
           </label>
-          <select
+          <Dropdown
             id="lead-role"
             value={form.role}
-            onChange={(event) => update('role', event.target.value)}
-            className={fieldClass}
+            onValueChange={(next) => {
+              markStarted();
+              update('role', next);
+            }}
             aria-invalid={errors.role ? true : undefined}
             aria-describedby={describedBy(errors.role ? 'lead-role-error' : undefined)}
             disabled={submit.busy}
-          >
-            <option value="">{t('roleOptions.placeholder')}</option>
-            <option value="kepala_sekolah">{t('roleOptions.principal')}</option>
-            <option value="guru">{t('roleOptions.teacher')}</option>
-            <option value="kurikulum">{t('roleOptions.curriculum')}</option>
-            <option value="lainnya">{t('roleOptions.other')}</option>
-          </select>
+            options={[
+              { value: '', label: t('roleOptions.placeholder') },
+              { value: 'kepala_sekolah', label: t('roleOptions.principal') },
+              { value: 'guru', label: t('roleOptions.teacher') },
+              { value: 'kurikulum', label: t('roleOptions.curriculum') },
+              { value: 'lainnya', label: t('roleOptions.other') },
+            ]}
+          />
           {errors.role ? (
             <p id="lead-role-error" className={errorClass}>
               {errors.role}

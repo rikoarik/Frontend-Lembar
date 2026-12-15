@@ -1,6 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { LocaleSwitcher } from '@/src/i18n/LocaleSwitcher';
+import Logo from '@/app/components/marketing/Logo';
+import { ArrowLeft2 } from 'iconsax-react';
+import styles from '../account.module.css';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
@@ -20,17 +24,25 @@ export default function AuthFormShell({
   foot,
 }: AuthFormShellProps) {
   const t = useTranslations('auth');
+  const common = useTranslations('common');
   return (
     <main
       id="main"
       className="mx-auto flex min-h-screen w-full max-w-reading-max flex-col gap-6 px-margin-mobile py-unit-8 md:px-10 md:py-unit-12"
     >
-      <Link
-        href="/"
-        className="font-caption text-caption font-medium text-secondary hover:text-burgundy"
-      >
-        ← {t('backToHome')}
-      </Link>
+      <div className={styles.toolbar}>
+        <Link href="/" aria-label={t('backToHome')}>
+          <span className="hidden lg:inline-flex items-center gap-2">
+            <ArrowLeft2 color="currentColor" size={16} aria-hidden />
+            {t('backToHome')}
+          </span>
+          <span className="inline-flex lg:hidden items-center gap-2 text-xl font-bold tracking-tight">
+            <Logo variant="mark" alt="" width={30} height={30} />
+            {common('brand')}
+          </span>
+        </Link>
+        <LocaleSwitcher compact />
+      </div>
       <section className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
           {eyebrow ? (
@@ -44,10 +56,8 @@ export default function AuthFormShell({
           ) : null}
         </div>
         {children}
+        {foot && <div className={styles.foot}>{foot}</div>}
       </section>
-      <div className="mt-auto flex flex-col gap-2 text-center font-body-sm text-body-sm text-secondary">
-        {foot ?? null}
-      </div>
     </main>
   );
 }

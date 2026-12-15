@@ -1,5 +1,6 @@
 'use client';
 
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { catalogService } from '@/src/services/catalog/catalogService';
@@ -370,7 +371,6 @@ export default function GenerateForm() {
   const errorClass = 'text-body-sm text-brand-danger';
   const labelClass = 'text-label-semibold text-brand-ink';
   const helpClass = 'text-body-sm text-brand-ink-muted';
-  const selectClass = `${fieldClass} appearance-none`;
   const radioGroupClass = 'flex flex-wrap gap-3';
 
   return (
@@ -479,20 +479,19 @@ export default function GenerateForm() {
                       <label htmlFor="gen-curriculumVersionId" className={labelClass}>
                         Kurikulum <span className="text-brand-danger">*</span>
                       </label>
-                      <select
+                      <Dropdown
                         id="gen-curriculumVersionId"
                         value={values.curriculumVersionId}
-                        onChange={(e) => update('curriculumVersionId', e.target.value)}
-                        className={selectClass}
+                        onValueChange={(next) => update('curriculumVersionId', next)}
                         aria-invalid={localErrors.curriculumVersionId ? true : undefined}
-                      >
-                        <option value="">Pilih kurikulum</option>
-                        {CURRICULUM_OPTIONS.map((c) => (
-                          <option key={c.id} value={c.id}>
-                            {c.label}
-                          </option>
-                        ))}
-                      </select>
+                        options={[
+                          { value: '', label: 'Pilih kurikulum' },
+                          ...CURRICULUM_OPTIONS.map((item) => ({
+                            value: item.id,
+                            label: item.label,
+                          })),
+                        ]}
+                      />
                       {localErrors.curriculumVersionId ? (
                         <p className={errorClass} role="alert">
                           {localErrors.curriculumVersionId}
@@ -511,24 +510,22 @@ export default function GenerateForm() {
                         </p>
                       ) : (
                         <>
-                          <select
+                          <Dropdown
                             id="gen-gradeId"
                             value={values.gradeId}
-                            onChange={(e) => update('gradeId', e.target.value)}
-                            className={selectClass}
+                            onValueChange={(next) => update('gradeId', next)}
                             disabled={loading.gradeId}
                             aria-invalid={localErrors.gradeId ? true : undefined}
-                          >
-                            <option value="">
-                              {loading.gradeId ? 'Memuat daftar kelas…' : 'Pilih kelas'}
-                            </option>
-                            {!loading.gradeId &&
-                              grades.map((g) => (
-                                <option key={g.id} value={g.id}>
-                                  {g.label}
-                                </option>
-                              ))}
-                          </select>
+                            options={[
+                              {
+                                value: '',
+                                label: loading.gradeId ? 'Memuat daftar kelas…' : 'Pilih kelas',
+                              },
+                              ...(loading.gradeId
+                                ? []
+                                : grades.map((item) => ({ value: item.id, label: item.label }))),
+                            ]}
+                          />
                           {localErrors.gradeId ? (
                             <p className={errorClass} role="alert">
                               {localErrors.gradeId}
@@ -543,27 +540,24 @@ export default function GenerateForm() {
                       <label htmlFor="gen-subjectId" className={labelClass}>
                         Mata Pelajaran <span className="text-brand-danger">*</span>
                       </label>
-                      <select
+                      <Dropdown
                         id="gen-subjectId"
                         value={values.subjectId}
-                        onChange={(e) => update('subjectId', e.target.value)}
-                        className={selectClass}
+                        onValueChange={(next) => update('subjectId', next)}
                         disabled={!values.gradeId}
                         aria-invalid={localErrors.subjectId ? true : undefined}
-                      >
-                        <option value="">
-                          {loading.subjectId
-                            ? 'Memuat…'
-                            : values.gradeId
-                              ? 'Pilih mata pelajaran'
-                              : 'Pilih kelas terlebih dahulu'}
-                        </option>
-                        {subjects.map((s) => (
-                          <option key={s.id} value={s.id}>
-                            {s.label}
-                          </option>
-                        ))}
-                      </select>
+                        options={[
+                          {
+                            value: '',
+                            label: loading.subjectId
+                              ? 'Memuat…'
+                              : values.gradeId
+                                ? 'Pilih mata pelajaran'
+                                : 'Pilih kelas terlebih dahulu',
+                          },
+                          ...subjects.map((item) => ({ value: item.id, label: item.label })),
+                        ]}
+                      />
                       {localErrors.subjectId ? (
                         <p className={errorClass} role="alert">
                           {localErrors.subjectId}
@@ -638,19 +632,13 @@ export default function GenerateForm() {
                   <label htmlFor="gen-assessmentType" className={labelClass}>
                     Jenis Lembar <span className="text-brand-danger">*</span>
                   </label>
-                  <select
+                  <Dropdown
                     id="gen-assessmentType"
                     value={values.assessmentType}
-                    onChange={(e) => update('assessmentType', e.target.value as AssessmentType)}
-                    className={selectClass}
+                    onValueChange={(next) => update('assessmentType', next as AssessmentType)}
                     aria-invalid={localErrors.assessmentType ? true : undefined}
-                  >
-                    {ASSESSMENT_TYPE_OPTIONS.map((a) => (
-                      <option key={a.value} value={a.value}>
-                        {a.label}
-                      </option>
-                    ))}
-                  </select>
+                    options={ASSESSMENT_TYPE_OPTIONS}
+                  />
                   {localErrors.assessmentType ? (
                     <p className={errorClass} role="alert">
                       {localErrors.assessmentType}
@@ -662,19 +650,13 @@ export default function GenerateForm() {
                   <label htmlFor="gen-difficulty" className={labelClass}>
                     Tingkat Kesulitan <span className="text-brand-danger">*</span>
                   </label>
-                  <select
+                  <Dropdown
                     id="gen-difficulty"
                     value={values.difficulty}
-                    onChange={(e) => update('difficulty', e.target.value as Difficulty)}
-                    className={selectClass}
+                    onValueChange={(next) => update('difficulty', next as Difficulty)}
                     aria-invalid={localErrors.difficulty ? true : undefined}
-                  >
-                    {DIFFICULTY_OPTIONS.map((d) => (
-                      <option key={d.value} value={d.value}>
-                        {d.label}
-                      </option>
-                    ))}
-                  </select>
+                    options={DIFFICULTY_OPTIONS}
+                  />
                   {localErrors.difficulty ? (
                     <p className={errorClass} role="alert">
                       {localErrors.difficulty}

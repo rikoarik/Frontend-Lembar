@@ -1,3 +1,6 @@
+import { TickCircle } from 'iconsax-react';
+import styles from '../account.module.css';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import Logo from '@/app/components/marketing/Logo';
@@ -11,6 +14,7 @@ type AuthSidePanelProps = {
 
 export default function AuthSidePanel({ eyebrow, title, description, proofs }: AuthSidePanelProps) {
   const t = useTranslations('auth');
+  const site = useTranslations('marketing.site');
   const common = useTranslations('common');
   const resolvedEyebrow = eyebrow ?? t('side.defaultEyebrow');
   const resolvedProofs = proofs ?? [t('side.proofPrivacy'), t('side.proofDraft')];
@@ -35,16 +39,30 @@ export default function AuthSidePanel({ eyebrow, title, description, proofs }: A
             {description}
           </p>
         ) : null}
+        <div aria-hidden="true" className={styles.specimen}>
+          <div>
+            <strong>
+              {site('sheet')} · {site('grade')}
+            </strong>
+            <span>{site('sample')}</span>
+          </div>
+          <h3>{site('subtitle')}</h3>
+          <Image
+            alt=""
+            src="/forma/life.svg"
+            loading="eager"
+            unoptimized
+            width={610}
+            height={195}
+          />
+        </div>
       </div>
 
       <div className="max-w-[32rem] border-t border-white/20 pt-unit-6">
         <ul className="flex flex-col gap-unit-4" aria-label={t('side.commitmentsLabel')}>
           {resolvedProofs.map((proof) => (
             <li key={proof} className="flex items-start gap-unit-3">
-              <span
-                aria-hidden="true"
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-fixed-dim"
-              />
+              <TickCircle aria-hidden color="#c8f589" size={18} className="shrink-0 mt-0.5" />
               <span className="font-body-sm text-body-sm leading-relaxed text-on-primary/80">
                 {proof}
               </span>

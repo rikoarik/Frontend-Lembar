@@ -115,7 +115,7 @@ export function TopBar({
 
   return (
     <header
-      className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[#D4DDD2] bg-[#FAF9F5]/95 px-4 backdrop-blur md:px-6"
+      className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#D4DDD2] bg-white px-4 backdrop-blur md:px-6"
       role="banner"
     >
       <div className="flex min-w-0 items-center gap-3">
@@ -134,10 +134,10 @@ export function TopBar({
           <Link
             href="/app"
             aria-label={t('brand')}
-            className="inline-flex items-center gap-2 text-[16px] font-semibold tracking-[-0.02em] text-[#0F172A]"
+            className="inline-flex items-center gap-2 text-[20px] font-semibold tracking-[-0.035em] text-[#11553d]"
           >
             <Logo variant="mark" alt="" width={30} height={30} />
-            <span className="hidden whitespace-nowrap font-bold sm:inline">{t('brand')}</span>
+            <span className="hidden whitespace-nowrap font-bold md:inline">{t('brand')}</span>
           </Link>
 
           {onToggleCollapse ? (
@@ -163,12 +163,14 @@ export function TopBar({
       </div>
 
       <div className="flex items-center gap-2">
-        <LocaleSwitcher className="hidden lg:inline-flex items-center gap-2 text-sm" />
-        <RoleSwitcher />
+        <div className="hidden md:flex items-center gap-3">
+          <LocaleSwitcher compact />
+          <RoleSwitcher />
+        </div>
         {quota ? (
           <Link
             href="/app/pengaturan/langganan"
-            className="hidden h-9 items-center gap-2 rounded-lg border border-[#D4DDD2] bg-white px-3 text-[12px] font-medium text-[#0F172A] hover:bg-[#E8EDE4] sm:inline-flex"
+            className="hidden h-9 items-center gap-2 rounded-lg border border-[#D4DDD2] bg-white px-3 text-[12px] font-medium text-[#0F172A] hover:bg-[#E8EDE4] xl:inline-flex"
             aria-label={t('plan.quotaAria', { label: quota.label })}
           >
             <span
@@ -196,7 +198,7 @@ export function TopBar({
         {entitlement ? (
           <Link
             href="/app/pengaturan/langganan"
-            className="hidden h-9 max-w-[180px] items-center gap-1.5 rounded-lg border border-[#D4DDD2] bg-white px-2.5 text-[12px] font-medium text-[#0F172A] hover:bg-[#E8EDE4] md:inline-flex md:max-w-[220px]"
+            className="hidden h-9 max-w-[180px] items-center gap-1.5 rounded-lg border border-[#D4DDD2] bg-white px-2.5 text-[12px] font-medium text-[#0F172A] hover:bg-[#E8EDE4] lg:inline-flex lg:max-w-[220px]"
           >
             <span
               aria-hidden="true"
@@ -209,9 +211,9 @@ export function TopBar({
         ) : null}
         <button
           type="button"
-          onClick={onOpenMobileNav}
+          onClick={onOpenSwitcher}
           aria-label={t('nav.workspaceMenu', { name: workspaceName })}
-          className="inline-flex h-9 max-w-[160px] items-center gap-1.5 rounded-lg border border-[#D4DDD2] bg-white px-2.5 text-[12px] font-medium text-[#0F172A] hover:bg-[#E8EDE4] md:hidden"
+          className="inline-flex h-9 max-w-[36vw] items-center gap-1.5 rounded-lg border border-[#D4DDD2] bg-white px-2.5 text-[12px] font-medium text-[#0F172A] hover:bg-[#E8EDE4] md:hidden"
         >
           <span aria-hidden="true" className="material-symbols-outlined text-[16px] text-[#65736B]">
             person

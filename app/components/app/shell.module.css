@@ -1,0 +1,90 @@
+@font-face {
+  font-family: Forma;
+  src: url('/forma/inter-tight.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.shell {
+  font:
+    480 15px/1.5 Forma,
+    var(--font-inter),
+    sans-serif;
+  color: #15372d;
+  background: #f6f8f4;
+  --color-paper: #f5f8f4;
+  --color-ink: #132f27;
+  --color-line: #d7e2d8;
+}
+.shell :is(button, a):focus-visible {
+  outline: 2px solid #247159;
+  outline-offset: 2px;
+}
+.shell main > div {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.shell main h1 {
+  font-family: Forma, sans-serif;
+  font-weight: 670;
+  font-size: clamp(28px, 2.45vw, 38px);
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+  color: #133c30;
+}
+.shell main :is(input:not([type='radio'], [type='checkbox']), textarea) {
+  border-radius: 10px;
+}
+.shell main form fieldset label {
+  font-family: inherit;
+  font-size: 14px;
+}
+.shell main form :is(section, aside) {
+  border-radius: 15px;
+}
+.shell [data-dropdown='workspace'] {
+  color: #0b513d;
+  background: #f3f8f3;
+  border-color: #d8e5db;
+}
+.shell > header h1 {
+  font-size: 16px;
+  color: #284d3f;
+}
+.shell nav a {
+  transition:
+    background 0.17s,
+    color 0.17s;
+}
+@media (max-width: 767px) {
+  .shell > header {
+    height: 58px;
+  }
+  .shell > header h1 {
+    font-size: 15px;
+  }
+}
+
+.shell main :is(section, article, aside):global(.bg-brand-surface-raised) {
+  border-radius: 16px;
+  border-color: #d8e3da;
+}
+.shell main :is(section, article, aside):global(.bg-brand-surface-raised) > header {
+  padding: 17px 20px;
+  border-color: #e1ebe3;
+}
+.shell main :is(section, article, aside):global(.bg-brand-surface-raised) > header h2 {
+  font: 650 18px/1.3 Forma;
+  letter-spacing: -0.02em;
+}
+.shell main :is(section, article, aside):global(.bg-brand-surface-raised) > header + div {
+  padding: 18px 20px;
+}
+.shell main label input[type='radio'] {
+  accent-color: #0f563f;
+}
+@media (max-width: 520px) {
+  .shell main :is(section, article, aside):global(.bg-brand-surface-raised) > header,
+  .shell main :is(section, article, aside):global(.bg-brand-surface-raised) > header + div {
+    padding: 14px;
+  }
+}

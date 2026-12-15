@@ -1,5 +1,6 @@
 'use client';
 
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -154,17 +155,17 @@ export function HistoryView({
           </label>
           <label className="flex w-full flex-col gap-1 md:w-56">
             <span className="text-label-semibold">{t('history.statusLabel')}</span>
-            <select
+            <Dropdown
               value={lifecycle}
-              onChange={(event) => setLifecycle(event.target.value as AssessmentLifecycle | 'all')}
-              className="min-h-[var(--control-md)] rounded-md border border-brand-line px-3"
-            >
-              <option value="all">{t('history.all')}</option>
-              <option value="draft">{t('lifecycle.draft')}</option>
-              <option value="review">{t('lifecycle.review')}</option>
-              <option value="final">{t('lifecycle.final')}</option>
-              <option value="generating">{t('lifecycle.generating')}</option>
-            </select>
+              onValueChange={(next) => setLifecycle(next as AssessmentLifecycle | 'all')}
+              options={[
+                { value: 'all', label: t('history.all') },
+                { value: 'draft', label: t('lifecycle.draft') },
+                { value: 'review', label: t('lifecycle.review') },
+                { value: 'final', label: t('lifecycle.final') },
+                { value: 'generating', label: t('lifecycle.generating') },
+              ]}
+            />
           </label>
         </div>
       </Panel>

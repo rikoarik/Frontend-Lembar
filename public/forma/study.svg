@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 234" fill="none">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#9fdabe" opacity=".5"/></pattern><linearGradient id="page" x2="0.6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f3f1dc"/></linearGradient></defs>
+<path fill="url(#dots)" d="M0 0h360v234H0z"/>
+<g transform="rotate(-13 170 128)"><rect x="61" y="32" width="188" height="236" rx="10" fill="#62ad83"/><rect x="56" y="30" width="188" height="236" rx="10" fill="#a5d794"/><path d="M74 30v220" stroke="#428361" stroke-width="3"/></g>
+<g transform="rotate(9 176 136)">
+<rect x="97" y="23" width="181" height="227" rx="6" fill="#acc7ac"/>
+<rect x="93" y="19" width="181" height="229" rx="6" fill="url(#page)"/>
+<path stroke="#7cab8b" d="M119 38v200" opacity=".5"/>
+<g stroke="#205642" stroke-linecap="round" stroke-width="5"><path d="M133 52h68"/><path d="M132 69h113" stroke="#a9bca9" stroke-width="3"/></g>
+<path fill="#e3f462" opacity=".88" d="M143 14l77-5-1 21-73 3z"/>
+<g transform="translate(137 87)"><circle cx="29" cy="30" r="29" fill="#cae9cd"/><path d="M29 30V1a29 29 0 1 1-29 29z" fill="#419d78"/><path d="M29 1v58M0 30h58" stroke="white" stroke-width="2"/><g stroke="#185641" stroke-linecap="round" stroke-width="3"><path d="M80 23h26m-19-14c9-6 12 4 4 5 11 2 1 11-4 4m10 13v13m-10-13-4 8h16"/></g></g>
+<g stroke="#a7bfab" stroke-width="3" stroke-linecap="round"><path d="M135 168h80m-80 15h98m-98 15h64m-64 16h84"/></g>
+</g>
+<g transform="rotate(31 281 159)"><path fill="#f4d69b" d="M272 63h17v130l-8 26-9-26z"/><path fill="#fbc440" d="M272 63h17v130h-17z"/><path fill="#f79529" d="M283 65h6v128h-6z"/><rect x="272" y="47" width="17" height="23" rx="5" fill="#f9997b"/><rect x="272" y="62" width="17" height="13" fill="#ccd3bd"/><path d="M278 210h6l-3 9z" fill="#17352a"/></g>
+<g stroke="#d9f674" stroke-linecap="round" stroke-width="4"><path d="M20 75l15 5M35 51l13 13M64 40v12"/></g>
+<g transform="rotate(-10 78 167)"><rect x="29" y="133" width="95" height="81" rx="3" fill="#d8f875"/><path d="M51 169l16 16 34-33" stroke="#14664a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

@@ -526,7 +526,7 @@
   }
   .fc-desktop,
   .fc-tools > a:not(.fc-btn),
-  .fc-tools > .fc-lang {
+  .fc-topbar .fc-tools > .fc-lang {
     display: none;
   }
   .fc-topbar {
@@ -822,10 +822,9 @@
   margin-bottom: 19px;
   font-size: 15px;
 }
-.fc-lab select,
+.fc-lab button[data-dropdown],
 .fc-lab textarea,
 .fc-sub input[type='search'] {
-  display: block;
   border: 1px solid #aabdb2;
   border-radius: 9px;
   width: 100%;
@@ -1118,7 +1117,7 @@
 .fc-form form h2 {
   font: 650 27px/1.2 Forma;
 }
-.fc-form :is(input:not([type='checkbox']), select, textarea) {
+.fc-form :is(input:not([type='checkbox']), button[data-dropdown], textarea) {
   background-color: var(--cream);
   border: 1px solid #aabdb2;
   min-height: 46px;
@@ -1257,5 +1256,11 @@
   }
   .fc-print-stack > div + div {
     width: 70%;
+  }
+}
+
+@media (max-width: 700px) {
+  .forma:has([data-dropdown][aria-expanded='true']) [data-chat-launcher] {
+    visibility: hidden;
   }
 }

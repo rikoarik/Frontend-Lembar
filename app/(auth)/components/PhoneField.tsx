@@ -1,4 +1,4 @@
-import { ArrowDown2 } from 'iconsax-react';
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 
@@ -111,27 +111,19 @@ export default function PhoneField({
         {t('labels.phone')}
       </label>
       <div className="relative">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 flex w-[6.5rem] items-center gap-1.5 px-3 text-secondary"
-        >
-          <span className="text-[16px] leading-none">{country.flag}</span>
-          <span className="font-caption text-caption font-medium">{country.dial}</span>
-          <ArrowDown2 size={12} variant="Linear" color="currentColor" />
-        </div>
-        <select
+        <Dropdown
+          variant="country"
           id={selectId}
           aria-label={t('labels.selectCountry')}
           value={country.code}
-          onChange={(event) => handleCountryChange(event.target.value)}
-          className="absolute inset-y-0 left-0 z-10 w-[6.5rem] cursor-pointer opacity-0"
-        >
-          {DIAL_COUNTRIES.map((entry) => (
-            <option key={entry.code} value={entry.code}>
-              {entry.flag} {t(`countries.${entry.code}`)} ({entry.dial})
-            </option>
-          ))}
-        </select>
+          display={country.flag + ' ' + country.dial}
+          options={DIAL_COUNTRIES.map((entry) => ({
+            value: entry.code,
+            search: t(`countries.${entry.code}`),
+            label: entry.flag + ' ' + t(`countries.${entry.code}`) + ' (' + entry.dial + ')',
+          }))}
+          onValueChange={handleCountryChange}
+        />
         <input
           id={inputId}
           type="tel"
@@ -143,7 +135,7 @@ export default function PhoneField({
           placeholder={country.sample}
           aria-invalid={error ? true : undefined}
           aria-describedby={errorId}
-          className="h-11 w-full rounded-md border border-border-subtle bg-paper pl-[6.5rem] pr-3 font-body-default text-body-default text-ink placeholder:text-secondary/70 transition-colors focus-visible:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/30"
+          className="h-11 w-full rounded-md border border-border-subtle bg-paper pl-[7.2rem] pr-3 font-body-default text-body-default text-ink placeholder:text-secondary/70 transition-colors focus-visible:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/30"
         />
       </div>
       {error ? (

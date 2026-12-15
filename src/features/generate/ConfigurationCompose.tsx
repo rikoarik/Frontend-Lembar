@@ -1,4 +1,5 @@
 'use client';
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import { recordMarketing } from '@/src/lib/marketing/metrics';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -101,6 +102,12 @@ export default function ConfigurationCompose() {
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const started = useRef(false);
+  const markStarted = useCallback(() => {
+    if (!started.current) {
+      recordMarketing('assessment_config_started');
+      started.current = true;
+    }
+  }, []);
   const announcementTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const LABELS = useMemo(() => buildLabels(t), [t]);
@@ -544,7 +551,6 @@ export default function ConfigurationCompose() {
   const errorClass = 'text-body-sm text-brand-danger';
   const labelClass = 'text-label-semibold text-brand-ink';
   const helpClass = 'text-body-sm text-brand-ink-muted';
-  const selectClass = `${fieldClass} appearance-none`;
   const radioGroupClass = 'flex flex-wrap gap-3';
 
   return (
@@ -660,12 +666,7 @@ export default function ConfigurationCompose() {
 
       <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
         <form
-          onChangeCapture={() => {
-            if (!started.current) {
-              recordMarketing('assessment_config_started');
-              started.current = true;
-            }
-          }}
+          onChangeCapture={markStarted}
           onSubmit={onSubmitForm}
           className="min-w-0"
           noValidate
@@ -723,20 +724,22 @@ export default function ConfigurationCompose() {
                       <label htmlFor="compose-curriculumVersionId" className={labelClass}>
                         {LABELS.curriculumVersionId} <span className="text-brand-danger">*</span>
                       </label>
-                      <select
+                      <Dropdown
                         id="compose-curriculumVersionId"
                         value={values.curriculumVersionId}
-                        onChange={(e) => update('curriculumVersionId', e.target.value)}
-                        className={selectClass}
+                        onValueChange={(next) => {
+                          markStarted();
+                          update('curriculumVersionId', next);
+                        }}
                         aria-invalid={localErrors.curriculumVersionId ? true : undefined}
-                      >
-                        <option value="">{t('select.curriculum')}</option>
-                        {curriculumOptions.map((c) => (
-                          <option key={c.id} value={c.id}>
-                            {c.label}
-                          </option>
-                        ))}
-                      </select>
+                        options={[
+                          { value: '', label: t('select.curriculum') },
+                          ...curriculumOptions.map((item) => ({
+                            value: item.id,
+                            label: item.label,
+                          })),
+                        ]}
+                      />
                       {localErrors.curriculumVersionId ? (
                         <p className={errorClass} role="alert">
                           {localErrors.curriculumVersionId}
@@ -757,24 +760,27 @@ export default function ConfigurationCompose() {
                         </div>
                       ) : (
                         <>
-                          <select
+                          <Dropdown
                             id="compose-gradeId"
                             value={values.gradeId}
-                            onChange={(e) => update('gradeId', e.target.value)}
-                            className={selectClass}
+                            onValueChange={(next) => {
+                              markStarted();
+                              update('gradeId', next);
+                            }}
                             disabled={loading.gradeId}
                             aria-invalid={localErrors.gradeId ? true : undefined}
-                          >
-                            <option value="">
-                              {loading.gradeId ? t('select.loadingGrades') : t('select.grade')}
-                            </option>
-                            {!loading.gradeId &&
-                              grades.map((g) => (
-                                <option key={g.id} value={g.id}>
-                                  {g.label}
-                                </option>
-                              ))}
-                          </select>
+                            options={[
+                              {
+                                value: '',
+                                label: loading.gradeId
+                                  ? t('select.loadingGrades')
+                                  : t('select.grade'),
+                              },
+                              ...(loading.gradeId
+                                ? []
+                                : grades.map((item) => ({ value: item.id, label: item.label }))),
+                            ]}
+                          />
                           {localErrors.gradeId ? (
                             <p className={errorClass} role="alert">
                               {localErrors.gradeId}
@@ -788,27 +794,27 @@ export default function ConfigurationCompose() {
                       <label htmlFor="compose-subjectId" className={labelClass}>
                         {LABELS.subjectId} <span className="text-brand-danger">*</span>
                       </label>
-                      <select
+                      <Dropdown
                         id="compose-subjectId"
                         value={values.subjectId}
-                        onChange={(e) => update('subjectId', e.target.value)}
-                        className={selectClass}
+                        onValueChange={(next) => {
+                          markStarted();
+                          update('subjectId', next);
+                        }}
                         disabled={!values.gradeId || loading.subjectId}
                         aria-invalid={localErrors.subjectId ? true : undefined}
-                      >
-                        <option value="">
-                          {loading.subjectId
-                            ? t('select.loadingMaterials')
-                            : values.gradeId
-                              ? t('select.subject')
-                              : t('select.gradeFirst')}
-                        </option>
-                        {subjects.map((s) => (
-                          <option key={s.id} value={s.id}>
-                            {s.label}
-                          </option>
-                        ))}
-                      </select>
+                        options={[
+                          {
+                            value: '',
+                            label: loading.subjectId
+                              ? t('select.loadingMaterials')
+                              : values.gradeId
+                                ? t('select.subject')
+                                : t('select.gradeFirst'),
+                          },
+                          ...subjects.map((item) => ({ value: item.id, label: item.label })),
+                        ]}
+                      />
                       {localErrors.subjectId ? (
                         <p className={errorClass} role="alert">
                           {localErrors.subjectId}
@@ -896,19 +902,16 @@ export default function ConfigurationCompose() {
                   <label htmlFor="compose-assessmentType" className={labelClass}>
                     {LABELS.assessmentType} <span className="text-brand-danger">*</span>
                   </label>
-                  <select
+                  <Dropdown
                     id="compose-assessmentType"
                     value={values.assessmentType}
-                    onChange={(e) => update('assessmentType', e.target.value as AssessmentType)}
-                    className={selectClass}
+                    onValueChange={(next) => {
+                      markStarted();
+                      update('assessmentType', next as AssessmentType);
+                    }}
                     aria-invalid={localErrors.assessmentType ? true : undefined}
-                  >
-                    {assessmentTypeOptions.map((a) => (
-                      <option key={a.value} value={a.value}>
-                        {a.label}
-                      </option>
-                    ))}
-                  </select>
+                    options={assessmentTypeOptions}
+                  />
                   {localErrors.assessmentType ? (
                     <p className={errorClass} role="alert">
                       {localErrors.assessmentType}
@@ -940,19 +943,16 @@ export default function ConfigurationCompose() {
                   <label htmlFor="compose-difficulty" className={labelClass}>
                     {LABELS.difficulty} <span className="text-brand-danger">*</span>
                   </label>
-                  <select
+                  <Dropdown
                     id="compose-difficulty"
                     value={values.difficulty}
-                    onChange={(e) => update('difficulty', e.target.value as Difficulty)}
-                    className={selectClass}
+                    onValueChange={(next) => {
+                      markStarted();
+                      update('difficulty', next as Difficulty);
+                    }}
                     aria-invalid={localErrors.difficulty ? true : undefined}
-                  >
-                    {difficultyOptions.map((d) => (
-                      <option key={d.value} value={d.value}>
-                        {d.label}
-                      </option>
-                    ))}
-                  </select>
+                    options={difficultyOptions}
+                  />
                   {localErrors.difficulty ? (
                     <p className={errorClass} role="alert">
                       {localErrors.difficulty}
@@ -1109,20 +1109,15 @@ export default function ConfigurationCompose() {
                         <label htmlFor="compose-imageStyle" className={labelClass}>
                           {LABELS.imageStyle}
                         </label>
-                        <select
+                        <Dropdown
                           id="compose-imageStyle"
                           value={values.imageStyle}
-                          onChange={(event) =>
-                            update('imageStyle', event.target.value as ImageStyle)
-                          }
-                          className={selectClass}
-                        >
-                          {imageStyleOptions.map((style) => (
-                            <option key={style.value} value={style.value}>
-                              {style.label}
-                            </option>
-                          ))}
-                        </select>
+                          onValueChange={(next) => {
+                            markStarted();
+                            update('imageStyle', next as ImageStyle);
+                          }}
+                          options={imageStyleOptions}
+                        />
                       </div>
                     </div>
                   ) : null}

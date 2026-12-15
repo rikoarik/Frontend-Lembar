@@ -24,19 +24,20 @@ export function RoleSwitcher() {
   if (availableRoles.length < 2) return null;
 
   return (
-    <div className="flex items-center gap-1 rounded-full border border-[#eee6da] bg-[#fbf8f2]/90 p-0.5 shadow-sm">
+    <div className="flex items-center gap-1 rounded-full border border-[#dae6de] bg-[#f4f8f4]/90 p-0.5 shadow-sm">
       {availableRoles.map((role) => {
         const isActive = role === activeRole;
         return (
           <form key={role} action="/v1/me/roles" method="post">
             <button
               type="submit"
+              aria-pressed={isActive}
               name="role"
               value={role}
-              className={`px-2.5 py-1 text-[11px] font-semibold rounded-full transition-all ${
+              className={`px-2.5 py-1.5 text-xs font-semibold rounded-full transition-all ${
                 isActive
-                  ? 'bg-[#171717] text-white shadow-sm'
-                  : 'text-[#57534e] hover:text-[#171717] hover:bg-[#f0ebe3]'
+                  ? 'bg-[#104b3b] text-white shadow-sm'
+                  : 'text-[#57534e] hover:text-[#104b3b] hover:bg-[#e3efe6]'
               }`}
             >
               {t(roleLabelKey(role))}

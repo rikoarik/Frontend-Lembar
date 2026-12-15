@@ -141,35 +141,37 @@ export default function RegisterPage() {
             tone={submit.error?.code === 'DUPLICATE_RESOURCE' ? 'alert' : 'idle'}
             message={submit.statusMessage}
           />
-          <FormField
-            label={t('labels.username')}
-            error={localErrors.username ?? fieldError(t, submit.fieldErrors, 'username')}
-          >
-            {(control) => (
-              <input
-                {...control}
-                type="text"
-                autoComplete="username"
-                value={username}
-                onChange={(event) => setUsername(event.target.value)}
-              />
-            )}
-          </FormField>
-          <FormField
-            label={t('labels.email')}
-            error={localErrors.email ?? fieldError(t, submit.fieldErrors, 'email')}
-          >
-            {(control) => (
-              <input
-                {...control}
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-              />
-            )}
-          </FormField>
+          <div className="grid gap-3.5 sm:grid-cols-[.86fr_1.14fr]">
+            <FormField
+              label={t('labels.username')}
+              error={localErrors.username ?? fieldError(t, submit.fieldErrors, 'username')}
+            >
+              {(control) => (
+                <input
+                  {...control}
+                  type="text"
+                  autoComplete="username"
+                  value={username}
+                  onChange={(event) => setUsername(event.target.value)}
+                />
+              )}
+            </FormField>
+            <FormField
+              label={t('labels.email')}
+              error={localErrors.email ?? fieldError(t, submit.fieldErrors, 'email')}
+            >
+              {(control) => (
+                <input
+                  {...control}
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                />
+              )}
+            </FormField>
+          </div>
           <PhoneField
             value={phone}
             onChange={setPhone}
@@ -210,7 +212,7 @@ export default function RegisterPage() {
             busyLabel={t('register.submitBusy')}
             busy={submit.busy}
           />
-          <p className="font-body-sm text-body-sm text-secondary">
+          <p className="text-center font-body-sm text-body-sm text-secondary">
             {t('register.hasAccount')}{' '}
             <Link
               href={plan ? '/masuk?paket=' + plan : '/masuk'}

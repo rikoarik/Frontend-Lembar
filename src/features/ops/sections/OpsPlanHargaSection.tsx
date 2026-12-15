@@ -3,6 +3,7 @@
  * Uses existing adminService request() pattern and BFF proxy at /v1/admin/[...slug].
  */
 
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/app/components/ui';
 import { AdminPageHeader } from '@/src/features/admin/AdminChrome';
@@ -265,17 +266,21 @@ function PlanEditor({
           >
             Periode tagihan
           </label>
-          <select
+          <Dropdown
             id={`${plan.key}-billingPeriod`}
-            className="rounded-xl border border-[#e2ddd6] bg-white px-3 py-2 text-body-sm text-[#171717] focus:outline-none focus:ring-2 focus:ring-[#851925]/25"
             value={edit.billingPeriod}
-            onChange={(e) =>
-              setEdit((prev) => ({ ...prev, billingPeriod: e.target.value as '' | 'monthly' }))
+            onValueChange={(next) =>
+              setEdit((prev) => ({ ...prev, billingPeriod: next as '' | 'monthly' }))
             }
-          >
-            <option value="">{plan.key === 'free' ? 'Tidak ada tagihan' : 'Pilih periode'}</option>
-            {plan.key !== 'free' && <option value="monthly">Bulanan</option>}
-          </select>
+            options={
+              plan.key === 'free'
+                ? [{ value: '', label: 'Tidak ada tagihan' }]
+                : [
+                    { value: '', label: 'Pilih periode' },
+                    { value: 'monthly', label: 'Bulanan' },
+                  ]
+            }
+          />
           <p className="text-[11px] text-[#6d665d]">
             {plan.key === 'free'
               ? 'Free wajib tanpa periode tagihan.'

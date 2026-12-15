@@ -13,7 +13,7 @@
     "greeting": {
       "fallbackName": "Teacher",
       "hello": "Hello, {name}",
-      "subtitle": "Continue a draft, review generated results, or create a new worksheet from your material.",
+      "subtitle": "Start a worksheet or pick up where you left off.",
       "emptyTitle": "Hello, {name}. Ready to create your first worksheet?",
       "emptyDescription": "Start from material or a topic, then review the draft before finalizing it in {workspace}."
     },
@@ -25,34 +25,36 @@
       "viewTemplates": "View templates"
     },
     "quickActions": {
-      "title": "Quick actions",
+      "title": "Where to start",
       "scope": "Subscriber workspace",
       "generate": {
         "title": "Create worksheet",
-        "description": "Generate draft questions from material or a topic."
+        "description": "Draft questions from a lesson or PDF."
       },
       "history": {
         "title": "View history",
-        "description": "Continue a draft, review, or final worksheet."
+        "description": "Open an earlier worksheet."
       },
       "bank": {
         "title": "Question bank",
-        "description": "Reuse items you have used before."
+        "description": "Reuse questions from your collection."
       },
       "template": {
         "title": "Templates",
-        "description": "Start from a ready-made structure."
+        "description": "Pick a worksheet format."
       }
     },
     "metrics": {
-      "assessmentsTotal": "Total assessments",
+      "assessmentsTotal": "Total worksheets",
       "assessmentsTotalHint": "All worksheets in the active workspace",
       "sourcesReady": "Sources ready",
       "sourcesReadyHint": "{count} sources in the active workspace",
       "inReview": "Needs review",
       "inReviewHint": "Ready to check before finalizing",
       "final": "Final",
-      "finalHint": "Ready to print or download"
+      "finalHint": "Ready to print or download",
+      "draft": "Drafts",
+      "progress": "Worksheet status"
     },
     "status": {
       "title": "Workspace status",
@@ -60,8 +62,14 @@
       "type": "Type",
       "typeSchool": "School",
       "typePersonal": "Personal",
-      "role": "Active role",
+      "role": "Role",
       "activeSpace": "Active space"
+    },
+    "roles": {
+      "teacher": "Teacher",
+      "school_admin": "School admin",
+      "subscriber": "Subscriber",
+      "superadmin": "Superadmin"
     }
   }
 }

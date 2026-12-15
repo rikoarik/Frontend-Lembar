@@ -40,6 +40,7 @@ export default function MarketingNavbar({
       }
     };
     const outside = (e: Event) => {
+      if (e.target instanceof Element && e.target.closest('[data-dropdown-popup]')) return;
       if (!root.current?.contains(e.target as Node)) close();
     };
     document.addEventListener('keydown', key);
@@ -111,8 +112,8 @@ export default function MarketingNavbar({
             ),
           )}
         </nav>
-        <div className="fc-tools">
-          <LocaleSwitcher compact className="fc-lang" />
+        <div className="fc-tools" onFocus={() => set('')}>
+          <LocaleSwitcher compact onPick={close} className="fc-lang" />
           {login}
           {primary}
           <button
@@ -132,10 +133,10 @@ export default function MarketingNavbar({
         </div>
       </div>
       {mobile && (
-        <nav onChange={close} className="fc-mobile" id="fc-mobile" aria-label={nav('ariaMobile')}>
+        <nav className="fc-mobile" id="fc-mobile" aria-label={nav('ariaMobile')}>
           <div>
             {login}
-            <LocaleSwitcher compact className="fc-lang" />
+            <LocaleSwitcher compact onPick={close} className="fc-lang" />
           </div>
           <Link onClick={close} href="/contoh-soal">
             {t('examples')}

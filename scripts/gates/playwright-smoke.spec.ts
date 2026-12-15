@@ -100,10 +100,11 @@ test('home switches to English on desktop and mobile', async ({ page }) => {
   const menu = page.getByRole('button', { name: 'Buka menu navigasi' });
   if (await menu.isVisible()) {
     await menu.click();
-    await page.locator('#fc-mobile select').selectOption('en');
+    await page.locator('#fc-mobile [role=combobox]').click();
   } else {
-    await page.getByRole('combobox', { name: 'Bahasa', exact: true }).selectOption('en');
+    await page.getByRole('combobox', { name: 'Bahasa', exact: true }).click();
   }
+  await page.getByRole('option', { name: 'English' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Create quizzes with ease.');
   await expect(page.getByRole('heading', { name: 'Simple fractions' })).toBeVisible();
   await expect(page.getByText('1. How many parts are shaded?')).toBeVisible();

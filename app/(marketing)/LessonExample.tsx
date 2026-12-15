@@ -1,4 +1,5 @@
 'use client';
+import { Dropdown } from '@/app/components/ui/Dropdown';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
@@ -128,30 +129,26 @@ export function Lab({ mode, initialTopic = 0 }: { mode: Mode; initialTopic?: num
           <>
             <label>
               {t('subject')}
-              <select value={topic} onChange={(e) => changeTopic(Number(e.target.value))}>
-                {subjects.map((k, i) => (
-                  <option key={k} value={i}>
-                    {t(k)} · {t('topic' + i)}
-                  </option>
-                ))}
-              </select>
+              <Dropdown
+                value={topic}
+                onValueChange={(next) => changeTopic(Number(next))}
+                options={subjects.map((k, i) => ({
+                  value: String(i),
+                  label: t(k) + ' · ' + t('topic' + i),
+                }))}
+              />
             </label>
             {!isTest && (
               <label>
                 {t('type')}
-                <select
+                <Dropdown
                   value={format}
-                  onChange={(e) => {
-                    setFormat(e.target.value as typeof format);
+                  onValueChange={(next) => {
+                    setFormat(next as typeof format);
                     edit(false);
                   }}
-                >
-                  {formats.map((f) => (
-                    <option value={f} key={f}>
-                      {t(f)}
-                    </option>
-                  ))}
-                </select>
+                  options={formats.map((f) => ({ value: f, label: t(f) }))}
+                />
               </label>
             )}
             <p>{t(isTest ? 'onlineDesc' : editable ? 'editNote' : 'filter')}</p>

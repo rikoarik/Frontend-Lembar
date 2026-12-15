@@ -93,8 +93,7 @@ describe('app shell follows the active locale', () => {
     );
 
     expect(screen.getByRole('button', { name: 'Profile menu Budi' })).toBeInTheDocument();
-    // aria-labelledby wins over aria-label for the accessible name.
-    expect(screen.getByRole('button', { name: 'Workspace Personal' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Workspace Personal' })).toBeInTheDocument();
   });
 
   it('keeps both locale catalogs structurally in sync for the shell namespaces', () => {

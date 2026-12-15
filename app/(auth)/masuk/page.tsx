@@ -118,7 +118,6 @@ export default function LoginPage() {
             value={identifier}
             onChange={setIdentifier}
             error={localErrors.identifier ?? fieldError(t, submit.fieldErrors, 'identifier')}
-            autoFocus
             required
           />
           <PasswordField

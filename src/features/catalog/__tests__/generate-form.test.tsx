@@ -1,3 +1,4 @@
+import { pickDropdown } from '@/src/test/pickDropdown';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -79,24 +80,24 @@ function Wrapper({ children }: { children: React.ReactNode }) {
 
 async function waitForGrades() {
   await waitFor(() => {
-    const select = screen.getByLabelText(/Kelas/i) as HTMLSelectElement;
-    expect(select.options.length).toBeGreaterThan(1);
+    const select = screen.getByLabelText(/Kelas/i) as HTMLButtonElement;
+    expect(Number(select.getAttribute('data-option-count'))).toBeGreaterThan(1);
   });
 }
 
 async function waitForSubjects() {
   await waitFor(() => {
-    const select = screen.getByLabelText(/Mata Pelajaran/i) as HTMLSelectElement;
-    expect(select.options.length).toBeGreaterThan(1);
+    const select = screen.getByLabelText(/Mata Pelajaran/i) as HTMLButtonElement;
+    expect(Number(select.getAttribute('data-option-count'))).toBeGreaterThan(1);
   });
 }
 
 type User = ReturnType<typeof userEvent.setup>;
 
 async function pickSelect(user: User, label: string, optionLabel: string) {
-  const select = screen.getByLabelText(new RegExp(label, 'i')) as HTMLSelectElement;
-  await user.selectOptions(select, optionLabel);
-  expect(select).toHaveDisplayValue(optionLabel);
+  const select = screen.getByLabelText(new RegExp(label, 'i')) as HTMLButtonElement;
+  await pickDropdown(user, select, optionLabel);
+  expect(select).toHaveTextContent(optionLabel);
 }
 
 // ── Tests ──
@@ -120,11 +121,15 @@ describe('GenerateForm — dependency-reset', () => {
 
     await pickSelect(user, 'Kelas', 'Kelas 7');
 
-    await waitFor(() => {
-      expect(screen.getByRole('option', { name: 'Matematika' })).toHaveValue('s-8');
-    });
+    await waitForSubjects();
+    await user.click(screen.getByLabelText(/Mata Pelajaran/i));
+    expect(await screen.findByRole('option', { name: 'Matematika' })).toHaveAttribute(
+      'data-value',
+      's-8',
+    );
+    await user.keyboard('{Escape}');
 
-    const subjectSelect = screen.getByLabelText(/Mata Pelajaran/i) as HTMLSelectElement;
+    const subjectSelect = screen.getByLabelText(/Mata Pelajaran/i) as HTMLButtonElement;
     expect(subjectSelect).toHaveValue('');
     expect(screen.queryByText('Bilangan Cacah sampai 10.000')).not.toBeInTheDocument();
   });
@@ -174,6 +179,7 @@ describe('GenerateForm — long-content', () => {
     await pickSelect(user, 'Kelas', 'Kelas 4');
     await waitForSubjects();
 
+    await user.click(screen.getByLabelText(/Mata Pelajaran/i));
     const longLabel =
       'Ilmu Pengetahuan Alam dan Sosial (IPAS) — yang memiliki judul sangat panjang sehingga perlu ditangani secara khusus';
     expect(screen.getByText(longLabel)).toBeInTheDocument();
