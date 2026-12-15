@@ -35,17 +35,14 @@ export default async function HargaPage() {
         }}
       />
       <ProductPage>
-        <section className={section.pricing}>
-          <div className={styles.wrap}>
-            <div className={styles.copy + ' ' + section.priceCopy}>
-              <h1>
-                <span>{t('title')}</span> <span>{t('accent')}</span>
-              </h1>
-              <p className={styles.lead}>{t('description')}</p>
-            </div>
-            <PlanCatalog plans={plans} />
+        <PlanCatalog plans={plans}>
+          <div className={styles.copy + ' ' + section.priceCopy}>
+            <h1>
+              <span>{t('title')}</span> <span>{t('accent')}</span>
+            </h1>
+            <p className={styles.lead}>{t('description')}</p>
           </div>
-        </section>
+        </PlanCatalog>
         <section className={styles.faq}>
           <div className={styles.wrap}>
             <div>

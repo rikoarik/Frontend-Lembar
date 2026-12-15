@@ -61,7 +61,7 @@ async function renderWithLayout(Page: () => Promise<React.ReactElement>) {
 }
 
 describe('marketing routes — baseline', () => {
-  it('home page renders hero, editable sample, sign-in, registration and brand mark', async () => {
+  it('home page renders hero, lesson example, sign-in, registration and brand mark', async () => {
     await renderWithLayout(HomePage);
 
     const hero = await screen.findByRole('heading', {
@@ -70,14 +70,11 @@ describe('marketing routes — baseline', () => {
     });
     expect(hero).toBeInTheDocument();
 
-    expect(screen.getByRole('link', { name: 'Coba demo' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Lihat contoh' })).toHaveAttribute(
       'href',
       '#contoh-hasil',
     );
-    expect(screen.getByText('Apa peran padi dalam rantai makanan?')).toBeVisible();
-    expect(screen.getAllByRole('radio')).toHaveLength(2);
-    expect(screen.getByRole('combobox', { name: 'Contoh materi' })).toHaveValue('science');
-    expect(screen.getByRole('button', { name: 'Pratinjau' })).toBeEnabled();
+    expect(screen.getByRole('heading', { name: 'Satu materi, dua jenis soal.' })).toBeVisible();
 
     const header = screen.getByRole('banner');
     expect(within(header).getByRole('link', { name: 'Masuk' })).toBeInTheDocument();
@@ -124,55 +121,21 @@ describe('marketing routes — baseline', () => {
   });
 });
 
-it('lets a teacher edit a sample, checks blank drafts and hides the key from students', async () => {
-  const { default: userEvent } = await import('@testing-library/user-event');
-  const user = userEvent.setup();
+it('pairs one fractions lesson with two related questions', async () => {
   render(await HomePage());
-  const demo = within(screen.getByRole('region', { name: 'Coba buat soal.' }));
-  await user.selectOptions(demo.getByLabelText('Mata pelajaran'), 'math');
-  await user.click(demo.getByRole('button', { name: 'Buat draf soal' }));
-  await user.click(demo.getByRole('button', { name: 'Edit soal' }));
-  const editor = demo.getByRole('textbox');
-  expect(editor).toHaveValue('Pecahan mana yang senilai dengan setengah?');
-  expect(demo.getByText(/Kunci/)).toBeVisible();
-  await user.clear(editor);
-  const preview = demo.getByRole('button', { name: 'Pratinjau' });
-  expect(preview).toBeDisabled();
-  await user.type(editor, 'Manakah yang sama dengan 1/2?');
-  await user.click(preview);
-  expect(demo.getByText('1. Manakah yang sama dengan 1/2?')).toBeVisible();
-  expect(demo.queryByText(/Kunci/)).toBeNull();
-  expect(demo.getByRole('button', { name: 'Cetak soal' })).toBeEnabled();
-  await user.click(demo.getByRole('button', { name: 'Kembali' }));
-  await user.selectOptions(demo.getByLabelText('Contoh materi'), 'language');
-  await user.click(demo.getByRole('button', { name: 'Buat draf soal' }));
-  expect(demo.getAllByRole('listitem')).toHaveLength(3);
-  await user.selectOptions(demo.getByLabelText('Mata pelajaran'), 'math');
-  await user.click(demo.getByRole('button', { name: 'Buat draf soal' }));
-  await user.click(demo.getByRole('button', { name: 'Edit soal' }));
-  expect(demo.getByRole('textbox')).toHaveValue('Manakah yang sama dengan 1/2?');
-  await user.click(demo.getByRole('button', { name: 'Atur ulang' }));
-  expect(demo.getByRole('textbox')).toHaveValue('Pecahan mana yang senilai dengan setengah?');
+  const example = within(screen.getByRole('region', { name: 'Satu materi, dua jenis soal.' }));
+  expect(example.getByText('Matematika · Kelas 4')).toBeVisible();
+  expect(example.getByText('Pecahan senilai')).toBeVisible();
+  expect(example.getByText('Pecahan mana yang senilai dengan ½?')).toBeVisible();
+  expect(example.getByText('Mengapa ½ dan 2/4 punya nilai yang sama?')).toBeVisible();
+  expect(example.getByText('Kunci jawaban').closest('li')).toHaveTextContent('2/4');
 });
 
-it('cycles sample questions and keeps the written answer out of print', async () => {
-  const { default: userEvent } = await import('@testing-library/user-event');
-  const user = userEvent.setup();
-  render(await HomePage());
-  const demo = within(screen.getByRole('region', { name: 'Coba buat soal.' }));
-  await user.click(demo.getByRole('button', { name: 'Soal sebelumnya' }));
-  expect(demo.getByText(/05 \/ 05/)).toBeVisible();
-  await user.click(demo.getByRole('button', { name: 'Soal berikutnya' }));
-  expect(demo.getByText(/01 \/ 05/)).toBeVisible();
-  await user.selectOptions(demo.getByLabelText('Kelas'), 'math');
-  expect(demo.getByLabelText('Contoh materi')).toHaveDisplayValue('Pecahan.pdf');
-  await user.click(demo.getByLabelText('Esai'));
-  await user.click(demo.getByRole('button', { name: 'Buat draf soal' }));
-  expect(demo.getByText(/2\/4 senilai/)).toBeVisible();
-  expect(demo.queryAllByRole('listitem')).toHaveLength(0);
-  await user.click(demo.getByRole('button', { name: 'Pratinjau' }));
-  expect(demo.queryByText(/2\/4 senilai/)).toBeNull();
-  expect(demo.getByText(/3. Berapa seperempat/)).toBeVisible();
+it('keeps worksheet tools out of the public example', async () => {
+  const { container } = render(await HomePage());
+  const example = container.querySelector('#contoh-hasil')!;
+  expect(example.querySelector('button, input, select, textarea, form')).toBeNull();
+  expect(example).not.toHaveTextContent(/Pratinjau|Cetak soal|Edit soal|Buat draf/);
 });
 
 it('updates the example bank when a teacher selects another grade', async () => {

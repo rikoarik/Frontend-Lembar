@@ -7,6 +7,26 @@ import styles from './home.module.css';
 export function ProductPage({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    // Reserve only the persistent bar, not the expanded navigation menu.
+    const nav = document.querySelector('header.' + styles.navbar + ' > div');
+    const footer = document.querySelector('footer.' + styles.footer);
+    if (!nav || !footer || !window.ResizeObserver) return;
+    const html = document.documentElement;
+    const measure = () => {
+      html.style.setProperty('--nav-height', nav.getBoundingClientRect().height + 'px');
+      html.style.setProperty('--footer-height', footer.getBoundingClientRect().height + 'px');
+    };
+    measure();
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(nav);
+    sizes.observe(footer);
+    return () => {
+      sizes.disconnect();
+      html.style.removeProperty('--nav-height');
+      html.style.removeProperty('--footer-height');
+    };
+  }, []);
+  useEffect(() => {
     if (!root.current || !('IntersectionObserver' in window)) return;
     // Enhance visible content. A missing script or observer never hides a section.
     const observer = new IntersectionObserver(
