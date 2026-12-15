@@ -46,10 +46,14 @@ export function Dropdown({
   const button = useRef<HTMLButtonElement>(null);
   const popup = useRef<HTMLDivElement>(null);
   const buffer = useRef({ time: 0, query: '' });
+  const [host, setHost] = useState<Element | null>(null);
+  function preparePopup(trigger: HTMLButtonElement) {
+    setHost(trigger.closest('dialog[open], [role=dialog][aria-modal=true]') ?? document.body);
+  }
   const [cursor, move] = useState<number | null>(null);
   const selected = options.findIndex((item) => item.value === String(value));
   const active = Math.min(cursor ?? Math.max(0, selected), options.length - 1);
-  const open = cursor !== null && !disabled && options.length > 0;
+  const open = !!host && cursor !== null && !disabled && options.length > 0;
   function close() {
     move(null);
     buffer.current.query = '';
@@ -132,6 +136,7 @@ export function Dropdown({
       }
       return;
     }
+    if (!open) preparePopup(e.currentTarget);
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       if (open) commit(active);
@@ -181,7 +186,13 @@ export function Dropdown({
         data-option-count={options.length}
         data-dropdown={variant}
         data-placeholder={value === ''}
-        onClick={() => (open ? close() : move(Math.max(0, selected)))}
+        onClick={(e) => {
+          if (open) close();
+          else {
+            preparePopup(e.currentTarget);
+            move(Math.max(0, selected));
+          }
+        }}
         onKeyDown={keydown}
       >
         <span className={styles.value}>{display ?? (options[selected] ?? options[0])?.label}</span>
@@ -221,7 +232,7 @@ export function Dropdown({
               </div>
             ))}
           </div>,
-          button.current?.closest('dialog[open], [role=dialog][aria-modal=true]') ?? document.body,
+          host,
         )}
     </>
   );
