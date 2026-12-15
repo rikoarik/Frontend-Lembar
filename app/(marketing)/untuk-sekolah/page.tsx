@@ -1,40 +1,32 @@
 import { ArrowRight, ArrowDown, Folder2, DocumentText, People } from 'iconsax-react';
 import Image from 'next/image';
-import { ProductPage, Artwork } from '../ProductPage';
+import { ProductPage } from '../ProductPage';
 import QuestionBank from './QuestionBank';
 import styles from '../home.module.css';
 import section from '../sections.module.css';
 import { publicBrandCopy } from '@/src/lib/marketing/brandCopy';
 import Link from 'next/link';
-import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { siteUrl } from '@/src/lib/marketing/marketingMetadata';
+import { getTranslations, getLocale } from 'next-intl/server';
 import { fetchMarketingPage } from '@/src/lib/marketing/fetchMarketingPage';
 import { BlockRenderer, CtaList } from '@/app/components/marketing/BlockRenderer';
 
 import JsonLd from '@/app/components/marketing/JsonLd';
-
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('marketing.school.meta');
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: { canonical: '/untuk-sekolah' },
-  };
-}
 
 export default async function UntukSekolahPage() {
   const [cmsDoc, t] = await Promise.all([
     fetchMarketingPage('untuk-sekolah'),
     getTranslations('marketing.school'),
   ]);
+  const s = await getTranslations('marketing.site');
   const sekolahSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    '@id': 'https://app.lembar.web.id/untuk-sekolah#webpage',
-    url: 'https://app.lembar.web.id/untuk-sekolah',
+    '@id': `${siteUrl}/untuk-sekolah#webpage`,
+    url: `${siteUrl}/untuk-sekolah`,
     name: t('schemaName'),
     description: t('schemaDescription'),
-    inLanguage: 'id',
+    inLanguage: await getLocale(),
   };
   const blocks = cmsDoc?.blocks ?? [];
   const hero = blocks.find((block) => block.type === 'hero');
@@ -47,7 +39,7 @@ export default async function UntukSekolahPage() {
       <ProductPage>
         <section className={styles.intro} data-block-type="hero" data-block-id={hero?.id}>
           <div className={styles.wrap}>
-            <Artwork className={section.schoolArt}>
+            <div className={section.schoolArt}>
               <Image
                 alt=""
                 src="/forma/school.webp"
@@ -57,9 +49,9 @@ export default async function UntukSekolahPage() {
                 loading="eager"
                 unoptimized
               />
-            </Artwork>
+            </div>
             <div className={styles.copy}>
-              <h1 className={hero?.heading ? styles.custom : section.schoolTitle}>
+              <h1 className={section.schoolTitle}>
                 {hero?.heading ? (
                   publicBrandCopy(hero.heading)
                 ) : (
@@ -75,7 +67,7 @@ export default async function UntukSekolahPage() {
                 {hero?.ctas?.some((cta) => cta.enabled) ? (
                   <CtaList ctas={hero.ctas} />
                 ) : (
-                  <Link className={styles.primary} href="/kontak">
+                  <Link className={styles.primary} href="/kontak#sekolah">
                     {t('heroCta')}
                     {arrow}
                   </Link>
@@ -124,13 +116,35 @@ export default async function UntukSekolahPage() {
             </ol>
           </div>
         </section>
+        <section className="fc-wrap fc-columns fc-section">
+          <div>
+            <h2>{s('roleTitle')}</h2>
+            <div className="fc-info">
+              <details>
+                <summary>{s('schoolQuestion')}</summary>
+                <p>{s('schoolAnswer')}</p>
+              </details>
+            </div>
+            <Link href="/keamanan-data" className="fc-link">
+              {s('security')} {arrow}
+            </Link>
+          </div>
+          <div className="fc-info">
+            {[0, 1, 2].map((i) => (
+              <details key={i}>
+                <summary>{s('role' + i)}</summary>
+                <p>{s('roleInfo' + i)}</p>
+              </details>
+            ))}
+          </div>
+        </section>
         {closing.length ? (
           <BlockRenderer blocks={closing} />
         ) : (
           <section className={styles.final}>
             <div className={styles.wrap}>
               <h2 data-reveal>{t('finalTitle')}</h2>
-              <Link className={styles.primary} href="/kontak">
+              <Link className={styles.primary} href="/kontak#sekolah">
                 {t('finalCta')}
                 {arrow}
               </Link>

@@ -1,0 +1,75 @@
+@font-face {
+  font-family: Forma;
+  src: url('/forma/inter-tight.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.account {
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-family: Forma, var(--font-inter), sans-serif;
+}
+.account aside {
+  background: var(--color-home-pine);
+  padding: 38px clamp(30px, 4vw, 80px);
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 0;
+  overflow: auto;
+}
+.account aside > div:first-of-type {
+  padding: 46px 0;
+  gap: 20px;
+}
+.account aside > div:first-of-type:after {
+  content: '';
+  margin-top: 20px;
+  display: block;
+  background: var(--color-surface) url(/forma/life.svg) center/88% auto no-repeat;
+  width: min(90%, 430px);
+  aspect-ratio: 2.8;
+  transform: rotate(-4deg);
+  border-radius: 6px;
+  box-shadow:
+    4px 6px var(--color-moss),
+    7px 10px var(--color-home-lime);
+}
+.account aside h2 {
+  font: 650 clamp(34px, 3.75vw, 68px) / 1.07 Forma;
+  letter-spacing: -0.04em;
+}
+.account aside a {
+  font-size: 23px;
+  letter-spacing: -0.03em;
+}
+.account aside p,
+.account aside li {
+  color: var(--color-home-mint);
+}
+.account main {
+  padding-block: 30px;
+  max-width: 560px;
+}
+.account main > section {
+  margin-block: auto;
+}
+.account main h1 {
+  font: 660 clamp(31px, 3vw, 41px) / 1.07 Forma;
+  letter-spacing: -0.04em;
+  color: var(--color-accent);
+}
+.account main :is(input, button) {
+  border-radius: 9px;
+}
+.account main > div:last-child {
+  margin-top: 0;
+}
+.account main input {
+  background-color: white;
+}
+@media (max-height: 700px) {
+  .account aside > div:first-of-type:after {
+    display: none;
+  }
+}

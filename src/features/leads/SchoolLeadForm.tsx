@@ -1,7 +1,8 @@
 'use client';
+import { recordMarketing } from '@/src/lib/marketing/metrics';
 
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { leadsService } from '@/src/services/leads/leadsService';
 import { useLeadSubmit } from './state/useLeadSubmit';
 import {
@@ -72,7 +73,9 @@ export default function SchoolLeadForm() {
   const t = useTranslations('leads');
   const [form, setForm] = useState<LeadFormInput>(initialForm);
   const [localErrors, setLocalErrors] = useState<Partial<Record<FieldKey, string>>>({});
+  const started = useRef(false);
   const submit = useLeadSubmit({
+    onSuccess: () => recordMarketing('lead_accepted'),
     submit: (input, idempotencyKey) => leadsService.submitSchoolLead(input, idempotencyKey),
   });
 
@@ -136,6 +139,12 @@ export default function SchoolLeadForm() {
 
   return (
     <form
+      onChangeCapture={() => {
+        if (!started.current) {
+          recordMarketing('lead_start');
+          started.current = true;
+        }
+      }}
       onSubmit={onSubmit}
       className="flex flex-col gap-unit-5 rounded-2xl border border-border-strong bg-paper p-unit-6 sm:p-unit-8"
       noValidate

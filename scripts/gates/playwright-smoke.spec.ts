@@ -3,15 +3,15 @@ import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test } from 'playwright/test';
 
-const SCREENSHOTS_DIR = resolve(__dirname, '../../docs/frontend/screenshots');
+const SCREENSHOTS_DIR = resolve(__dirname, '../../test-results/marketing-screenshots');
 mkdirSync(SCREENSHOTS_DIR, { recursive: true });
 
 const ROUTES = [
   {
     name: 'home',
     path: '/',
-    heading: /Dari PDF jadi soal\./i,
-    cta: /Buat soal gratis/i,
+    heading: /Buat soal lebih mudah\./i,
+    cta: /Buat soal pertama/i,
   },
   {
     name: 'untuk-sekolah',
@@ -49,22 +49,15 @@ for (const route of ROUTES) {
 
     const sections = page.locator('main > div > section');
     await expect(sections.first()).toBeVisible();
-    await expect
-      .poll(() =>
-        sections.evaluateAll((nodes) => {
-          const nav = document.querySelector('header')!.getBoundingClientRect().height;
-          const footer = document.querySelector('footer')!.getBoundingClientRect().height;
-          return Math.max(
-            ...nodes.map((node, i) => {
-              const total =
-                nav + node.getBoundingClientRect().height + (i === nodes.length - 1 ? footer : 0);
-              return Math.abs(total - window.innerHeight);
-            }),
-          );
-        }),
-      )
-      .toBeLessThanOrEqual(1);
-
+    // Sections expand naturally with copy, user zoom and open controls.
+    const overlaps = await sections.evaluateAll((nodes) =>
+      nodes.some(
+        (node, i) =>
+          i > 0 &&
+          node.getBoundingClientRect().top + 1 < nodes[i - 1].getBoundingClientRect().bottom,
+      ),
+    );
+    expect(overlaps).toBe(false);
     const accessibility = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
@@ -85,56 +78,50 @@ for (const route of ROUTES) {
   });
 }
 
-test('home shows a complete lesson in one screen without worksheet controls', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' });
-  await page.getByRole('link', { name: 'Lihat contoh' }).click();
-  const example = page.getByRole('region', { name: 'Satu materi, dua jenis soal.' });
-  await expect(
-    example.getByRole('heading', { name: 'Pecahan senilai', exact: true }),
-  ).toBeVisible();
-  await expect(example.locator('button,select,input,textarea')).toHaveCount(0);
-  await expect
-    .poll(() =>
-      example.evaluate((node) => {
-        const rect = node.getBoundingClientRect();
-        const header = document.querySelector('header')!.getBoundingClientRect();
-        return Math.max(
-          Math.abs(rect.top - header.bottom),
-          Math.abs(rect.bottom - window.innerHeight),
-        );
-      }),
-    )
-    .toBeLessThanOrEqual(1);
+test('demo keeps revisions and separates the student sheet from the key', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Lihat contoh', exact: true }).click();
+  const lab = page.locator('#contoh-hasil');
+  await lab.getByRole('button', { name: 'Perjelas pertanyaan' }).click();
+  await lab.getByRole('button', { name: 'Edit soal' }).click();
+  await lab.getByRole('textbox').fill('Tuliskan pecahan untuk bagian berwarna.');
+  await lab.getByRole('button', { name: 'Simpan perubahan' }).click();
+  await lab.getByRole('button', { name: /Lembar siswa/ }).click();
+  await expect(lab.getByText(/Tuliskan pecahan untuk/)).toBeVisible();
+  await expect(lab.locator('.fc-solution')).toHaveCount(0);
+  await lab.getByRole('button', { name: /Kunci guru/ }).click();
+  await expect(lab.locator('.fc-solution')).toContainText('⅜');
+  const download = page.waitForEvent('download');
+  await lab.getByRole('link', { name: 'Unduh contoh PDF' }).click();
+  expect((await download).suggestedFilename()).toBe('sample-id.pdf');
 });
-
 test('home switches to English on desktop and mobile', async ({ page }) => {
   await page.goto('/');
   const menu = page.getByRole('button', { name: 'Buka menu navigasi' });
   if (await menu.isVisible()) {
     await menu.click();
-    await page.getByRole('button', { name: 'English' }).click();
+    await page.locator('#fc-mobile select').selectOption('en');
   } else {
     await page.getByRole('combobox', { name: 'Bahasa', exact: true }).selectOption('en');
   }
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('From PDF to quiz.');
-  await expect(page.getByRole('heading', { name: 'Equivalent fractions' })).toBeVisible();
-  await expect(page.getByText('Which fraction is equal to ½?')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Create quizzes with ease.');
+  await expect(page.getByRole('heading', { name: 'Simple fractions' })).toBeVisible();
+  await expect(page.getByText('1. How many parts are shaded?')).toBeVisible();
 });
-
 test('school bank changes grade and keeps contact accessible with reduced motion', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/untuk-sekolah');
   await page.getByRole('link', { name: 'Lihat contoh' }).click();
-  const grade = page.getByRole('button', { name: 'Kelas 9' });
+  const grade = page.getByRole('button', { name: 'Kelas 6' });
   await grade.focus();
   await page.keyboard.press('Enter');
   await expect(grade).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('94 soal')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Hubungi tim Forma' })).toHaveAttribute(
     'href',
-    '/kontak',
+    '/kontak#sekolah',
   );
   await expect(page.locator('main img').first()).toHaveCSS('animation-name', 'none');
 });

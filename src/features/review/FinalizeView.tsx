@@ -1,4 +1,5 @@
 'use client';
+import { recordMarketing } from '@/src/lib/marketing/metrics';
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
@@ -63,6 +64,7 @@ export function FinalizeView({ assessmentId }: { assessmentId: string }) {
       await load();
       return;
     }
+    recordMarketing('assessment_finalized');
     router.push(`/app/output/${assessmentId}`);
   };
 

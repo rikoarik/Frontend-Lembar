@@ -1,4 +1,6 @@
 'use client';
+import { PlanNotice, usePlanQuery } from '../components/PlanNotice';
+import { afterAuth } from '@/src/lib/marketing/planChoice';
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -29,6 +31,7 @@ const fieldError = (
 
 export default function LoginPage() {
   const t = useTranslations('auth');
+  const plan = usePlanQuery();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [localErrors, setLocalErrors] = useState<Partial<Record<FieldKey, string>>>({});
@@ -51,7 +54,8 @@ export default function LoginPage() {
       } | null;
       const next = new URLSearchParams(window.location.search).get('next');
       const safeNext = next?.startsWith('/') && !next.startsWith('//') ? next : null;
-      window.location.href = safeNext || payload?.homePath || '/app';
+      window.location.href =
+        safeNext || afterAuth(payload?.homePath || '/app', window.location.search);
     },
   });
 
@@ -87,13 +91,17 @@ export default function LoginPage() {
         foot={
           <>
             {t('login.noAccount')}{' '}
-            <Link href="/daftar" className="text-burgundy hover:underline">
+            <Link
+              href={plan ? '/daftar?paket=' + plan : '/daftar'}
+              className="text-burgundy underline underline-offset-2"
+            >
               {t('login.registerLink')}
             </Link>
           </>
         }
       >
         <div className="flex flex-col gap-5">
+          <PlanNotice />
           {process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED !== 'false' && (
             <>
               <GoogleAuthButton intent="masuk" />
@@ -121,7 +129,7 @@ export default function LoginPage() {
           <div className="flex justify-end">
             <Link
               href="/lupa-sandi"
-              className="font-body-sm text-body-sm text-burgundy hover:underline"
+              className="font-body-sm text-body-sm text-burgundy underline underline-offset-2"
             >
               {t('login.forgotPassword')}
             </Link>

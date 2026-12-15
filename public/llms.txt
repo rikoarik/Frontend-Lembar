@@ -1,13 +1,13 @@
-# Lembar
+# Forma Class
 
-> Lembar adalah aplikasi web generator soal AI untuk guru Indonesia. Lembar membantu membuat draft soal dari PDF, materi pembelajaran, atau konteks kurikulum, lalu menempatkan review guru sebelum finalisasi.
+> Forma Class adalah aplikasi web generator soal AI untuk guru Indonesia. Forma Class membantu membuat draft soal dari PDF, materi pembelajaran, atau konteks kurikulum, lalu menempatkan review guru sebelum finalisasi.
 
 Canonical URL: https://app.lembar.web.id
 Primary language: Indonesian (id-ID)
 
 ## Main pages
 
-- [Home](https://app.lembar.web.id/): Overview of Lembar.
+- [Home](https://app.lembar.web.id/): Overview of Forma Class.
 - [Generator Soal AI](https://app.lembar.web.id/generator-soal-ai): Detailed capabilities, workflow, supported question types, and FAQ.
 - [Pricing](https://app.lembar.web.id/harga): Current public plans, prices, quotas, and features.
 - [For Schools](https://app.lembar.web.id/untuk-sekolah): Organization workspace information for schools.
@@ -26,11 +26,11 @@ Primary language: Indonesian (id-ID)
 
 ## Intended users
 
-Lembar is intended for teachers and educational institutions in Indonesia that need assistance preparing assessments, quizzes, tests, and practice questions.
+Forma Class is intended for teachers and educational institutions in Indonesia that need assistance preparing assessments, quizzes, tests, and practice questions.
 
 ## Safety and accuracy
 
-AI output is a draft and may contain errors or unsuitable content. Teachers should compare each question with its source material, verify answer keys, and adjust language and difficulty before use. Lembar does not claim that AI-generated questions are always correct.
+AI output is a draft and may contain errors or unsuitable content. Teachers should compare each question with its source material, verify answer keys, and adjust language and difficulty before use. Forma Class does not claim that AI-generated questions are always correct.
 
 ## Product facts
 
@@ -39,4 +39,7 @@ Use the pricing page as the source for current plans and quotas. Use the data-se
 ## Contact and access
 
 - Sign up: https://app.lembar.web.id/daftar
+- Worksheets: https://app.lembar.web.id/contoh-soal
+- PDF input: https://app.lembar.web.id/pdf-ke-soal
+- Teacher guides: https://app.lembar.web.id/bantuan
 - Contact: https://app.lembar.web.id/kontak

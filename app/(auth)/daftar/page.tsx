@@ -1,4 +1,7 @@
 'use client';
+import { recordMarketing } from '@/src/lib/marketing/metrics';
+import { PlanNotice, usePlanQuery } from '../components/PlanNotice';
+import { afterAuth } from '@/src/lib/marketing/planChoice';
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -35,6 +38,7 @@ const fieldError = (
 export default function RegisterPage() {
   const router = useRouter();
   const t = useTranslations('auth');
+  const plan = usePlanQuery();
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -50,7 +54,8 @@ export default function RegisterPage() {
   }>({
     submit: (input, idempotencyKey) => authService.register(input, idempotencyKey),
     onSuccess: () => {
-      router.replace('/app');
+      recordMarketing('signup_success');
+      router.replace(afterAuth('/app', window.location.search));
     },
   });
 
@@ -104,8 +109,8 @@ export default function RegisterPage() {
             <Link
               target="_blank"
               rel="noopener noreferrer"
-              href="/legal/syarat"
-              className="text-burgundy hover:underline"
+              href="/syarat"
+              className="text-burgundy underline underline-offset-2"
             >
               {t('register.termsLink')}
             </Link>{' '}
@@ -113,8 +118,8 @@ export default function RegisterPage() {
             <Link
               target="_blank"
               rel="noopener noreferrer"
-              href="/legal/privasi"
-              className="text-burgundy hover:underline"
+              href="/privasi"
+              className="text-burgundy underline underline-offset-2"
             >
               {t('register.privacyLink')}
             </Link>
@@ -123,6 +128,7 @@ export default function RegisterPage() {
         }
       >
         <div className="flex flex-col gap-5">
+          <PlanNotice />
           {process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED !== 'false' && (
             <>
               <GoogleAuthButton intent="daftar" />
@@ -206,7 +212,10 @@ export default function RegisterPage() {
           />
           <p className="font-body-sm text-body-sm text-secondary">
             {t('register.hasAccount')}{' '}
-            <Link href="/masuk" className="text-burgundy hover:underline">
+            <Link
+              href={plan ? '/masuk?paket=' + plan : '/masuk'}
+              className="text-burgundy underline underline-offset-2"
+            >
               {t('register.signInLink')}
             </Link>
             .

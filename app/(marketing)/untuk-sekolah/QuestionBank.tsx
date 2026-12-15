@@ -30,7 +30,7 @@ export default function QuestionBank() {
             aria-pressed={selected === index}
             onClick={() => setSelected(index)}
           >
-            {t('grade', { grade: index + 7 })}
+            {t('grade', { grade: index + 4 })}
           </button>
         ))}
       </div>

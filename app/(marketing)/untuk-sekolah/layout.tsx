@@ -8,7 +8,7 @@ import { marketingMetadata } from '@/src/lib/marketing/marketingMetadata';
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('marketing.school.meta');
   return marketingMetadata('untuk-sekolah', {
-    title: t('title'),
+    title: t('title') + ' · Forma Class',
     description: t('description'),
     canonical: '/untuk-sekolah',
   });

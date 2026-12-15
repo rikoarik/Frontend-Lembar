@@ -5,7 +5,8 @@ import type { ReactNode } from 'react';
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('auth');
   return {
-    title: t('login.metaTitle'),
+    title: { absolute: t('login.metaTitle') },
+    robots: { index: false, follow: false },
     description: t('login.metaDescription'),
   };
 }

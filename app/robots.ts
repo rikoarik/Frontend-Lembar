@@ -17,7 +17,8 @@ const PRIVATE_PATHS = [
   '/app',
   '/workspace',
   '/generate',
-  '/review',
+  '/review$',
+  '/review/',
   '/final',
   // Preview and draft surfaces
   '/preview',
@@ -26,7 +27,12 @@ const PRIVATE_PATHS = [
   '/api',
   '/v1',
   '/ops',
-  '/_next',
+  '/school',
+  '/attempt',
+  '/bagikan',
+  '/live-status',
+  '/auth/callback',
+  '/_next/data/',
 ];
 
 const SEARCH_AND_AI_CRAWLERS = [

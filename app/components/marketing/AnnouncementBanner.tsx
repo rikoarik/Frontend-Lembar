@@ -1,8 +1,5 @@
 'use client';
 
-import { isProductPage } from '@/src/lib/marketing/navigation';
-
-import { usePathname } from 'next/navigation';
 import { CloseCircle, Notification } from 'iconsax-react';
 
 import { useEffect, useRef, useState } from 'react';
@@ -95,8 +92,7 @@ export default function AnnouncementBanner() {
     window.localStorage.setItem(DISMISSED_KEY, String(announcement.revision));
   };
 
-  const pathname = usePathname();
-  if (!isVisible || (announcement.fallback && isProductPage(pathname))) return null;
+  if (!isVisible || announcement.fallback) return null;
 
   return (
     <aside

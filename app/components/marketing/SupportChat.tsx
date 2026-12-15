@@ -30,6 +30,12 @@ export default function SupportChat() {
     window.requestAnimationFrame(() => launcherRef.current?.focus());
   }, []);
 
+  useEffect(() => {
+    const openChat = () => setOpen(true);
+    window.addEventListener('forma:help', openChat);
+    return () => window.removeEventListener('forma:help', openChat);
+  }, []);
+
   // Detect mobile
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 640);

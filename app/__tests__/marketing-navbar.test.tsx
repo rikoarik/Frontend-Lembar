@@ -40,7 +40,7 @@ describe('MarketingNavbar mobile menu', () => {
     expect(mobileNav).toHaveTextContent('Untuk Sekolah');
     expect(mobileNav).toHaveTextContent('Harga');
     expect(mobileNav).toHaveTextContent('Masuk');
-    expect(mobileNav).toHaveTextContent('Coba Gratis');
+    expect(mobileNav).toHaveTextContent('Mulai sekarang');
   });
 
   it('closes mobile menu with Escape', async () => {

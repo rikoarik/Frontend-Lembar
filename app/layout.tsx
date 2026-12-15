@@ -36,7 +36,7 @@ export const metadata = {
     siteName: 'Forma Class',
     images: [
       {
-        url: '/og-image.svg',
+        url: '/forma/cover-id.png',
         width: 1200,
         height: 630,
         alt: 'Forma Class — workspace asesmen untuk guru',
@@ -49,7 +49,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Forma Class',
     description: 'Workspace asesmen untuk guru. Buat draft, tinjau, dan finalkan lembar soal.',
-    images: ['/og-image.svg'],
+    images: ['/forma/cover-id.png'],
   },
 };
 

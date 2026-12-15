@@ -1,4 +1,5 @@
 'use client';
+import { chosenPlan } from '@/src/lib/marketing/planChoice';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -101,7 +102,10 @@ export default function PlanUsageSettingsPage() {
         // value is read, because the flag is baked into the server bundle and
         // is not visible to this client component.
         const rows = Array.isArray(json.data) ? json.data : [];
-        setCatalog(rows.filter(planPricePublishable));
+        const published = rows.filter(planPricePublishable);
+        setCatalog(published);
+        const selected = chosenPlan(window.location.search);
+        if (selected && published.some((row) => row.key === selected)) setUpgradePlan(selected);
       })
       .catch(() => {
         // Without a catalog the price slot stays neutral instead of showing a stale number.

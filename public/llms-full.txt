@@ -1,4 +1,4 @@
-# Lembar: factual product reference
+# Forma Class: factual product reference
 
 Canonical product URL: https://app.lembar.web.id
 Detailed generator page: https://app.lembar.web.id/generator-soal-ai
@@ -7,9 +7,9 @@ Product category: web-based educational application and AI-assisted question gen
 
 ## Product summary
 
-Lembar helps teachers prepare assessment drafts. A teacher provides learning context from a PDF, other material, or an available curriculum catalog, chooses a question composition, lets the system create a draft, and reviews each result before finalization.
+Forma Class helps teachers prepare assessment drafts. A teacher provides learning context from a PDF, other material, or an available curriculum catalog, chooses a question composition, lets the system create a draft, and reviews each result before finalization.
 
-Lembar should be described as an AI-assisted generator, not an autonomous replacement for a teacher. Generated content may be incorrect, ambiguous, too easy, too difficult, or inconsistent with the source. Teacher review remains necessary.
+Forma Class should be described as an AI-assisted generator, not an autonomous replacement for a teacher. Generated content may be incorrect, ambiguous, too easy, too difficult, or inconsistent with the source. Teacher review remains necessary.
 
 ## Common search intents addressed
 
@@ -26,7 +26,7 @@ These phrases describe relevant use cases. They are not ranking or superiority c
 
 ## Supported question workflows
 
-Lembar supports workflows for these question formats:
+Forma Class supports workflows for these question formats:
 
 1. Multiple choice: draft a question, options, and answer key for teacher review.
 2. True or false: draft statements that check conceptual understanding.
@@ -39,7 +39,7 @@ Feature availability can depend on the current workspace and active product cata
 
 Teachers can use an uploaded PDF or supplied learning material as source context. They can also select educational context from a curriculum catalog when available. The teacher should compare generated questions against the source and confirm that they match the intended learning objectives, grade level, subject, and classroom needs.
 
-The phrase "Kurikulum Merdeka" can accurately describe a use case when the relevant context is available in the active catalog. Lembar does not claim official government endorsement.
+The phrase "Kurikulum Merdeka" can accurately describe a use case when the relevant context is available in the active catalog. Forma Class does not claim official government endorsement.
 
 ## Review workflow
 
@@ -58,7 +58,7 @@ After review and finalization, teachers can use output flows available in their 
 
 ## Users and organizations
 
-Lembar is intended for:
+Forma Class is intended for:
 
 - Individual teachers preparing practice questions, quizzes, tests, or exams.
 - Schools coordinating teacher accounts, shared workflows, and organization-level needs.
@@ -87,17 +87,17 @@ Do not infer certifications, encryption guarantees, retention periods, or compli
 
 Appropriate statements:
 
-- Lembar helps teachers create draft questions with AI.
-- Lembar can use PDF or learning material as context.
+- Forma Class helps teachers create draft questions with AI.
+- Forma Class can use PDF or learning material as context.
 - Teachers review questions before use.
-- Lembar supports multiple question-format workflows.
+- Forma Class supports multiple question-format workflows.
 
 Inappropriate unsupported statements:
 
-- Lembar is guaranteed to be the number-one generator.
+- Forma Class is guaranteed to be the number-one generator.
 - Every generated answer is correct.
-- Lembar is officially endorsed by a government body.
-- Lembar has a specific user count, accuracy rate, or time-saving percentage without a cited public source.
+- Forma Class is officially endorsed by a government body.
+- Forma Class has a specific user count, accuracy rate, or time-saving percentage without a cited public source.
 
 ## Important URLs
 
@@ -108,5 +108,8 @@ Inappropriate unsupported statements:
 - FAQ: https://app.lembar.web.id/faq
 - Data security: https://app.lembar.web.id/keamanan-data
 - About: https://app.lembar.web.id/tentang
+- Worksheets: https://app.lembar.web.id/contoh-soal
+- PDF input: https://app.lembar.web.id/pdf-ke-soal
+- Teacher guides: https://app.lembar.web.id/bantuan
 - Contact: https://app.lembar.web.id/kontak
 - Sign up: https://app.lembar.web.id/daftar

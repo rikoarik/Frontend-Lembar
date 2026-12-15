@@ -1,4 +1,5 @@
 'use client';
+import { rememberGooglePlan } from '@/src/lib/marketing/planChoice';
 
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -48,6 +49,7 @@ export default function GoogleAuthButton({ intent }: GoogleAuthButtonProps) {
         setBusy(false);
         return;
       }
+      rememberGooglePlan();
       window.location.href = payload.url as string;
     } catch {
       setMessage(t('google.network'));

@@ -1,4 +1,5 @@
 'use client';
+import { googleDestination } from '@/src/lib/marketing/planChoice';
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
@@ -74,7 +75,7 @@ export default function GoogleAuthCallbackPage() {
           return;
         }
 
-        const homePath = payload?.data?.homePath || '/app';
+        const homePath = googleDestination(payload?.data?.homePath || '/app');
         setResult({ requestKey, status: { kind: 'success', homePath } });
         window.location.href = homePath;
       } catch {

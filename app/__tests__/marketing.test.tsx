@@ -66,7 +66,7 @@ describe('marketing routes — baseline', () => {
 
     const hero = await screen.findByRole('heading', {
       level: 1,
-      name: /Dari PDF jadi soal/i,
+      name: /Buat soal lebih mudah/i,
     });
     expect(hero).toBeInTheDocument();
 
@@ -74,17 +74,19 @@ describe('marketing routes — baseline', () => {
       'href',
       '#contoh-hasil',
     );
-    expect(screen.getByRole('heading', { name: 'Satu materi, dua jenis soal.' })).toBeVisible();
+    expect(
+      screen.getByRole('heading', { name: 'Dari bahan ajar sampai ke meja siswa.' }),
+    ).toBeVisible();
 
     const header = screen.getByRole('banner');
     expect(within(header).getByRole('link', { name: 'Masuk' })).toBeInTheDocument();
-    expect(within(header).getByRole('link', { name: 'Coba Gratis' })).toBeInTheDocument();
+    expect(within(header).getByRole('link', { name: 'Mulai sekarang' })).toBeInTheDocument();
 
     const logoLink = within(header).getByRole('link', { name: /Forma Class — beranda/i });
     const logo = logoLink.querySelector('img');
     expect(logo).toBeInTheDocument();
     expect(logo).toHaveAttribute('alt', '');
-    expect(logo).toHaveAttribute('src', '/forma/mark-inverse.svg');
+    expect(logo).toHaveAttribute('src', '/forma/mark.svg');
   });
 
   it('untuk-sekolah page renders pilot h1 and lead CTA', async () => {
@@ -101,7 +103,7 @@ describe('marketing routes — baseline', () => {
     expect(screen.getAllByRole('link', { name: 'Konsultasi sekolah' }).length).toBeGreaterThan(0);
   });
 
-  it('harga page renders plans, transparency note, billing FAQ, popular badge', async () => {
+  it('harga page renders plans, transparency note, billing FAQ without unsupported popularity claims', async () => {
     await renderWithLayout(PricingPage);
 
     expect(
@@ -117,35 +119,48 @@ describe('marketing routes — baseline', () => {
     expect(screen.getByRole('heading', { name: 'Sekolah & Institusi' })).toBeInTheDocument();
 
     expect(screen.getByRole('heading', { name: 'Pertanyaan umum' })).toBeInTheDocument();
-    expect(screen.getByText('Populer')).toBeInTheDocument();
+    expect(screen.queryByText('Populer')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Mulai Pro' })).toHaveAttribute(
+      'href',
+      '/daftar?paket=pro',
+    );
   });
 });
 
-it('pairs one fractions lesson with two related questions', async () => {
+it('lets a teacher revise a sample and separates the student sheet from the key', async () => {
+  const { default: userEvent } = await import('@testing-library/user-event');
+  const user = userEvent.setup();
   render(await HomePage());
-  const example = within(screen.getByRole('region', { name: 'Satu materi, dua jenis soal.' }));
-  expect(example.getByText('Matematika · Kelas 4')).toBeVisible();
-  expect(example.getByText('Pecahan senilai')).toBeVisible();
-  expect(example.getByText('Pecahan mana yang senilai dengan ½?')).toBeVisible();
-  expect(example.getByText('Mengapa ½ dan 2/4 punya nilai yang sama?')).toBeVisible();
-  expect(example.getByText('Kunci jawaban').closest('li')).toHaveTextContent('2/4');
+  const lab = within(screen.getByRole('region', { name: 'Dari bahan ajar sampai ke meja siswa.' }));
+  await user.click(lab.getByRole('button', { name: 'Perjelas pertanyaan' }));
+  expect(lab.getByText(/Pecahan manakah/)).toBeVisible();
+  await user.click(lab.getByRole('button', { name: /Lembar siswa/ }));
+  expect(lab.queryByText(/Tiga dari delapan/)).toBeNull();
+  await user.click(lab.getByRole('button', { name: /Kunci guru/ }));
+  expect(lab.getByText(/Tiga dari delapan/)).toBeVisible();
+  expect(lab.getByRole('link', { name: 'Unduh contoh PDF' })).toHaveAttribute(
+    'href',
+    '/forma/sample-id.pdf',
+  );
 });
-
-it('keeps worksheet tools out of the public example', async () => {
-  const { container } = render(await HomePage());
-  const example = container.querySelector('#contoh-hasil')!;
-  expect(example.querySelector('button, input, select, textarea, form')).toBeNull();
-  expect(example).not.toHaveTextContent(/Pratinjau|Cetak soal|Edit soal|Buat draf/);
+it('shows material and answers without requiring an upload', async () => {
+  const { default: userEvent } = await import('@testing-library/user-event');
+  const user = userEvent.setup();
+  render(await HomePage());
+  const stages = within(screen.getByRole('group', { name: 'Tahap pembuatan soal' }));
+  await user.click(stages.getByRole('button', { name: 'Materi' }));
+  expect(screen.getByText(/Kupu-kupu mengalami metamorfosis/)).toBeVisible();
+  await user.click(stages.getByRole('button', { name: 'Kunci' }));
+  expect(screen.getByText(/Ulat berubah menjadi kepompong/)).toBeVisible();
 });
-
 it('updates the example bank when a teacher selects another grade', async () => {
   const { default: userEvent } = await import('@testing-library/user-event');
   const user = userEvent.setup();
   render(await SchoolPage());
   expect(screen.getByText('86 soal')).toBeVisible();
-  await user.click(screen.getByRole('button', { name: 'Kelas 9' }));
+  await user.click(screen.getByRole('button', { name: 'Kelas 6' }));
   expect(screen.getByText('94 soal')).toBeVisible();
-  expect(screen.getByRole('button', { name: 'Kelas 9' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: 'Kelas 6' })).toHaveAttribute('aria-pressed', 'true');
 });
 
 it('compares only published rows and switches real billing periods', async () => {

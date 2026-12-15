@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
+import { getLocale } from 'next-intl/server';
 import { fetchMarketingPage, type MarketingSlug } from './fetchMarketingPage';
 import { publicBrandCopy } from './brandCopy';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://app.lembar.web.id';
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://app.lembar.web.id').replace(
+  /\/$/,
+  '',
+);
 
 type MarketingMetadataFallback = {
   title: string;
@@ -22,27 +26,45 @@ export async function marketingMetadata(
   const title = publicBrandCopy(page?.seo.title || fallback.title);
   const description = publicBrandCopy(page?.seo.description || fallback.description);
   const noIndex = page?.seo.noIndex ?? false;
+  return {
+    ...(await publicMetadata({ ...fallback, title, description })),
+    robots: { index: !noIndex, follow: !noIndex },
+  };
+}
 
+export async function publicMetadata({
+  title,
+  description,
+  canonical,
+  socialTitle = title,
+  ogDescription = description,
+  twitterDescription = ogDescription,
+}: MarketingMetadataFallback & {
+  socialTitle?: string;
+  ogDescription?: string;
+  twitterDescription?: string;
+}): Promise<Metadata> {
+  const english = (await getLocale()) === 'en';
+  const image = english ? '/forma/cover-en.png' : '/forma/cover-id.png';
   return {
     metadataBase: new URL(siteUrl),
     title,
     description,
-    alternates: { canonical: fallback.canonical },
+    alternates: { canonical },
     openGraph: {
-      title,
-      description,
-      url: fallback.canonical,
+      title: socialTitle,
+      description: ogDescription,
+      url: canonical,
       siteName: 'Forma Class',
-      locale: 'id_ID',
+      locale: english ? 'en_US' : 'id_ID',
       type: 'website',
-      images: ['/og-image.svg'],
+      images: [{ url: image, width: 1200, height: 630, alt: 'Forma Class' }],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
-      description,
-      images: ['/og-image.svg'],
+      title: socialTitle,
+      description: twitterDescription,
+      images: [image],
     },
-    robots: { index: !noIndex, follow: !noIndex },
   };
 }

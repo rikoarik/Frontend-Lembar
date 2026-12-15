@@ -1,4 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
+import { setTestLocale } from '../../test/locale-state';
+import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import MarketingSubPageLayout from '@/app/components/marketing/MarketingSubPageLayout';
 
@@ -77,10 +78,12 @@ async function mountSubPage(Page: () => Promise<React.ReactElement>) {
 }
 
 describe('marketing routes render English copy', () => {
+  beforeEach(() => setTestLocale('en'));
+  afterEach(() => setTestLocale('id'));
   it('/privasi', async () => {
     await mountSubPage(PrivasiPage);
     expect(screen.getByRole('heading', { level: 1, name: 'Privacy Policy' })).toBeInTheDocument();
-    expect(screen.getByText(/Data we collect/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Data we collect/i })).toBeInTheDocument();
     expect(screen.getByText(/Last updated: 18 July 2026/)).toBeInTheDocument();
   });
 
@@ -89,7 +92,7 @@ describe('marketing routes render English copy', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Terms & Conditions' }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Content ownership/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Content ownership/i })).toBeInTheDocument();
   });
 
   it('/untuk-sekolah', async () => {
@@ -120,7 +123,7 @@ describe('marketing routes render English copy', () => {
   it('/tentang', async () => {
     await mountSubPage(TentangPage);
     expect(screen.getByText(/Teachers should not/i)).toBeInTheDocument();
-    expect(screen.getByText(/Active teachers/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Active teachers/i)).not.toBeInTheDocument();
   });
 
   it('/kontak', async () => {
@@ -132,6 +135,6 @@ describe('marketing routes render English copy', () => {
   it('/ (home)', async () => {
     const { container } = render(await HomePage());
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(container.textContent).toContain('From PDF to quiz.');
+    expect(container.textContent).toContain('Create quizzes with ease.');
   });
 });

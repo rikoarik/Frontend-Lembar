@@ -1,4 +1,5 @@
 'use client';
+import { recordMarketing } from '@/src/lib/marketing/metrics';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -99,6 +100,7 @@ export default function ConfigurationCompose() {
   const [submitted, setSubmitted] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [announcement, setAnnouncement] = useState('');
+  const started = useRef(false);
   const announcementTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const LABELS = useMemo(() => buildLabels(t), [t]);
@@ -658,6 +660,12 @@ export default function ConfigurationCompose() {
 
       <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
         <form
+          onChangeCapture={() => {
+            if (!started.current) {
+              recordMarketing('assessment_config_started');
+              started.current = true;
+            }
+          }}
           onSubmit={onSubmitForm}
           className="min-w-0"
           noValidate

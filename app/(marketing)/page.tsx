@@ -1,17 +1,19 @@
-import { Artwork, ProductPage } from './ProductPage';
+import { ProductPage } from './ProductPage';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, getLocale } from 'next-intl/server';
 import { fetchMarketingPage } from '@/src/lib/marketing/fetchMarketingPage';
 import { BlockRenderer, CtaList } from '@/app/components/marketing/BlockRenderer';
 import { getMarketingSession } from '@/src/lib/api/marketingSession';
 import JsonLd from '@/app/components/marketing/JsonLd';
 import { publicBrandCopy } from '@/src/lib/marketing/brandCopy';
-import Image from 'next/image';
-import { ArrowRight, ArrowDown, Add } from 'iconsax-react';
-import { LessonExample } from './LessonExample';
+import { Worksheet } from './Worksheet';
+import { menu } from '@/src/lib/marketing/menu';
+import QuestionBank from './untuk-sekolah/QuestionBank';
+import { ArrowRight, Add, Book1, TickCircle, DocumentText } from 'iconsax-react';
+import { LessonExample, SampleDownload } from './LessonExample';
 import styles from './home.module.css';
-import { marketingMetadata } from '@/src/lib/marketing/marketingMetadata';
+import { marketingMetadata, siteUrl } from '@/src/lib/marketing/marketingMetadata';
 import { fetchPublicPlans } from '@/src/lib/api/plans';
 import { getLocaleFormat } from '@/src/i18n/formatServer';
 
@@ -25,6 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     ...metadata,
+    title: { absolute: typeof metadata.title === 'string' ? metadata.title : t('title') },
     keywords: [
       'Forma Class',
       'generator soal',
@@ -43,41 +46,41 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const HOME_SCHEMA = (description: string, pageName: string) => [
+const HOME_SCHEMA = (description: string, pageName: string, inLanguage: string) => [
   {
     '@type': 'Organization',
-    '@id': 'https://app.lembar.web.id/#organization',
+    '@id': `${siteUrl}/#organization`,
     name: 'Forma Class',
-    url: 'https://app.lembar.web.id',
-    logo: 'https://app.lembar.web.id/forma/mark.svg',
+    url: siteUrl,
+    logo: `${siteUrl}/forma/mark.svg`,
   },
   {
     '@type': 'WebSite',
-    '@id': 'https://app.lembar.web.id/#website',
+    '@id': `${siteUrl}/#website`,
     name: 'Forma Class',
-    url: 'https://app.lembar.web.id',
-    inLanguage: 'id-ID',
-    publisher: { '@id': 'https://app.lembar.web.id/#organization' },
+    url: siteUrl,
+    inLanguage,
+    publisher: { '@id': `${siteUrl}/#organization` },
   },
   {
     '@type': 'SoftwareApplication',
-    '@id': 'https://app.lembar.web.id/#software',
+    '@id': `${siteUrl}/#software`,
     name: 'Forma Class',
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web',
-    url: 'https://app.lembar.web.id',
+    url: siteUrl,
     description,
-    inLanguage: 'id-ID',
-    publisher: { '@id': 'https://app.lembar.web.id/#organization' },
+    inLanguage,
+    publisher: { '@id': `${siteUrl}/#organization` },
   },
   {
     '@type': 'WebPage',
-    '@id': 'https://app.lembar.web.id/#webpage',
-    url: 'https://app.lembar.web.id',
+    '@id': `${siteUrl}/#webpage`,
+    url: siteUrl,
     name: pageName,
-    inLanguage: 'id-ID',
-    isPartOf: { '@id': 'https://app.lembar.web.id/#website' },
-    about: { '@id': 'https://app.lembar.web.id/#software' },
+    inLanguage,
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${siteUrl}/#software` },
   },
 ];
 
@@ -89,10 +92,11 @@ export default async function LandingPage() {
     getTranslations('pricing.landing'),
     getTranslations('marketing.home'),
   ]);
+  const tSite = await getTranslations('marketing.site');
   const { number } = await getLocaleFormat();
   const primaryHref = session?.homePath ?? '/daftar';
   const primaryLabel = session ? th('primaryCtaSession') : th('primaryCta');
-  const homeSchema = HOME_SCHEMA(th('schemaDescription'), th('schemaPageName'));
+  const homeSchema = HOME_SCHEMA(th('schemaDescription'), th('schemaPageName'), await getLocale());
   const blocks = (cmsDoc?.blocks ?? [])
     .filter((block) => block.type !== 'pricing')
     .map((block) => ({
@@ -124,72 +128,122 @@ export default async function LandingPage() {
       <JsonLd schema={homeSchema} />
       <ProductPage>
         <section
-          className={styles.intro}
+          className="fc-hero"
           data-block-type="hero"
           data-block-id={hero?.id}
           data-theme={hero?.theme}
         >
-          <div className={styles.wrap}>
-            <Artwork>
-              <Image
-                src="/forma/folder.webp"
-                alt=""
-                width={1254}
-                height={1254}
-                loading="eager"
-                fetchPriority="high"
-                unoptimized
-              />
-            </Artwork>
-            <div className={styles.copy}>
-              {customHero && hero.eyebrow && <p>{publicBrandCopy(hero.eyebrow)}</p>}
-              <h1 className={customHero && hero.heading ? styles.custom : styles.productTitle}>
+          <div className="fc-wrap">
+            <div>
+              <p className="fc-kicker">
+                <Book1 color="currentColor" size={20} aria-hidden />
+                {customHero && hero.eyebrow ? publicBrandCopy(hero.eyebrow) : tSite('eyebrow')}
+              </p>
+              <h1>
                 {customHero && hero.heading ? (
                   publicBrandCopy(hero.heading)
                 ) : (
                   <>
-                    <span>{th('title')}</span> <span>{th('accent')}</span>
+                    {th('title')}
+                    <br /> {th('line')} <em>{th('accent')}</em>
                   </>
                 )}
               </h1>
-              <p className={styles.lead}>
+              <p className="fc-lead">
                 {customHero && hero.body ? publicBrandCopy(hero.body) : th('body')}
               </p>
-              <div className={styles.actions}>
+              <div className="fc-actions">
                 {heroActions.length ? (
                   <CtaList ctas={heroActions} />
                 ) : (
-                  <Link href={primaryHref} className={styles.primary}>
-                    {primaryLabel} {arrow}
+                  <Link href={primaryHref} className="fc-btn" data-tracking="home-start">
+                    {primaryLabel}
+                    {arrow}
                   </Link>
                 )}
                 {!heroActions.some((cta) => cta.href === '#contoh-hasil') && (
-                  <a href="#contoh-hasil" className={styles.secondary}>
-                    {th('secondaryCta')} <ArrowDown color="currentColor" size={19} aria-hidden />
+                  <a href="#contoh-hasil" className="fc-alt" data-tracking="home-example">
+                    <DocumentText color="currentColor" size={19} aria-hidden />
+                    {th('secondaryCta')}
                   </a>
                 )}
               </div>
+              <div className="fc-checks">
+                {[1, 2, 3].map((i) => (
+                  <span key={i}>
+                    <TickCircle color="currentColor" size={17} aria-hidden />
+                    {tSite('tag' + i)}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <Worksheet />
+          </div>
+        </section>
+        <LessonExample title={th('howTitle')} />
+        <section className="fc-wrap fc-section fc-columns">
+          <div>
+            <h2 data-reveal>{tSite('featureTitle')}</h2>
+            <p className="fc-lead">{tSite('featureText')}</p>
+          </div>
+          <div className="fc-list">
+            {Object.entries(menu.products).map(([k, url], i) => (
+              <Link key={k} href={url}>
+                <small>0{i + 1}</small>
+                {tSite(k)}
+                {arrow}
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="fc-output">
+          <div className="fc-wrap fc-section fc-columns">
+            <div className="fc-print-stack" data-reveal>
+              <div>
+                <strong>{tSite('step2')}</strong>
+                <span>{tSite('name')} ____________________</span>
+                <b>1. {tSite('q0')}</b>
+                <div className="fc-fraction" role="img" aria-label={tSite('diagram')}>
+                  {Array.from({ length: 8 }, (_, i) => (
+                    <span key={i} />
+                  ))}
+                </div>
+                <span>A. ¼　 B. ⅜　 C. ⅝　 D. ¾</span>
+              </div>
+              <div>
+                <strong>{tSite('step3')}</strong>
+                <b>1. B · ⅜</b>
+                <span>{tSite('why0')}</span>
+              </div>
+            </div>
+            <div>
+              <span className="fc-kicker">{tSite('paperLabel')}</span>
+              <h2>{tSite('outputTitle')}</h2>
+              <p className="fc-lead">{tSite('outputLead')}</p>
+              <div className="fc-actions">
+                <Link className="fc-btn" href="/ujian-online">
+                  {tSite('examLabel')}
+                  {arrow}
+                </Link>
+                <SampleDownload />
+              </div>
+              <small>{tSite('demoCaption')}</small>
             </div>
           </div>
         </section>
-        <LessonExample title={th('howTitle')} copy={th} />
-        <section className={styles.sharing}>
-          <div className={styles.wrap}>
-            <Image
-              data-reveal="paper"
-              src="/forma/worksheet.webp"
-              width={1122}
-              height={1402}
-              alt=""
-              unoptimized
-            />
+        <section className="fc-school">
+          <div className="fc-wrap fc-section fc-columns">
             <div>
-              <h2 data-reveal>{th('shareTitle')}</h2>
-              <p>{th('shareText')}</p>
-              <Link href="/generator-soal-ai" className={styles.textLink}>
-                {th('shareLink')} {arrow}
-              </Link>
+              <div className="fc-kicker">{tSite('school')}</div>
+              <h2 data-reveal>{tSite('schoolTitle')}</h2>
+              <p className="fc-lead">{tSite('schoolText')}</p>
+              <div className="fc-actions">
+                <Link className="fc-btn" href="/untuk-sekolah">
+                  {tSite('read')} {arrow}
+                </Link>
+              </div>
             </div>
+            <QuestionBank />
           </div>
         </section>
         <BlockRenderer blocks={contentBlocks} />
@@ -259,7 +313,7 @@ export default async function LandingPage() {
             </div>
           </div>
         </section>
-        {!hasBlock('faq') && !hasBlock('trust') && (
+        {!hasBlock('faq') && (
           <section className={styles.faq}>
             <div className={styles.wrap}>
               <div>

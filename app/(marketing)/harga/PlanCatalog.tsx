@@ -10,11 +10,14 @@ import section from '../sections.module.css';
 
 export default function PlanCatalog({
   plans,
+  homePath = null,
   children,
 }: {
   plans: PublicPlan[];
+  homePath?: string | null;
   children?: ReactNode;
 }) {
+  const nav = useTranslations('marketing.nav');
   const t = useTranslations('pricing');
   const { number } = useFormatter();
   const [period, setPeriod] = useState<'monthly' | 'yearly'>('monthly');
@@ -67,26 +70,36 @@ export default function PlanCatalog({
               >
                 <div className={section.cardTop}>
                   <h2>{name(plan)}</h2>
-                  {plan.key === 'pro' && <span>{t('popular')}</span>}
                 </div>
                 {standard(plan) && <p>{t('plans.' + plan.key + '.subtitle')}</p>}
                 <div className={section.amount}>
                   {price(plan)} <small>{periodText(plan)}</small>
                 </div>
                 <ul>
-                  {[
-                    quota(plan),
-                    ...plan.features,
-                    ...(plan.priceAmount === 0 ? [t('noCard')] : []),
-                  ].map((feature, i) => (
+                  {[quota(plan), ...plan.features].map((feature, i) => (
                     <li key={i}>
                       <TickCircle color="currentColor" size={18} aria-hidden />
                       {feature}
                     </li>
                   ))}
                 </ul>
-                <Link className={styles.primary} href="/daftar">
-                  {standard(plan) ? t('plans.' + plan.key + '.cta') : t('cta.register')}
+                <Link
+                  className={styles.primary}
+                  href={
+                    homePath && homePath !== '/app'
+                      ? homePath
+                      : plan.priceAmount > 0 && ['pro', 'plus'].includes(plan.key)
+                        ? (homePath ? '/app/pengaturan/langganan' : '/daftar') +
+                          '?paket=' +
+                          plan.key
+                        : (homePath ?? '/daftar')
+                  }
+                >
+                  {homePath && (homePath !== '/app' || !plan.priceAmount)
+                    ? nav('openWorkspace')
+                    : standard(plan)
+                      ? t('plans.' + plan.key + '.cta')
+                      : t('cta.register')}
                   {arrow}
                 </Link>
               </article>
@@ -96,8 +109,8 @@ export default function PlanCatalog({
                 <Book1 size={28} color="currentColor" aria-hidden />
                 <h2>{t('individual')}</h2>
                 <p>{t('individualBody')}</p>
-                <Link href="/daftar" className={styles.primary}>
-                  {t('plans.free.cta')}
+                <Link href={homePath ?? '/daftar'} className={styles.primary}>
+                  {homePath ? nav('openWorkspace') : t('cta.register')}
                   {arrow}
                 </Link>
               </article>
@@ -110,7 +123,7 @@ export default function PlanCatalog({
                 {t('school.more')}
                 {arrow}
               </Link>
-              <Link href="/kontak" className={styles.primary}>
+              <Link href="/kontak#sekolah" className={styles.primary}>
                 {t('school.cta')}
                 {arrow}
               </Link>

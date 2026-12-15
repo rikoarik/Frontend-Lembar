@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 
 const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const evidenceDir = resolve('.figma-evidence');
+const evidenceDir = resolve('test-results/marketing-screenshots');
 mkdirSync(evidenceDir, { recursive: true });
 
 const routes = [
@@ -13,25 +13,25 @@ const routes = [
     name: 'home',
     path: '/',
     file: 'landing-local-desktop.png',
-    heading: 'Dari materi menjadi lembar ujian yang siap ditinjau.',
-    proofTitles: ['Pilih materi', 'Tinjau draft', 'Gunakan hasil'],
-    finalButtons: ['Buat lembar gratis'],
-    activeNavLabel: 'Produk',
+    heading: 'Buat soal lebih mudah.',
+    proofTitles: ['Materi', 'Soal', 'Kunci'],
+    finalButtons: ['Buat soal pertama'],
+    activeNavLabel: 'Forma Class',
   },
   {
     name: 'school',
     path: '/untuk-sekolah',
     file: 'untuk-sekolah-local-desktop.png',
-    heading: 'Workspace Organisasi untuk Institusi Sekolah',
-    finalButtons: ['Diskusikan kebutuhan sekolah'],
+    heading: 'Satu ruang untuk semua guru.',
+    finalButtons: ['Hubungi tim Forma'],
     activeNavLabel: 'Untuk Sekolah',
   },
   {
     name: 'pricing',
     path: '/harga',
     file: 'harga-local-desktop.png',
-    heading: 'Pilih paket yang sesuai untuk kebutuhan mengajar Anda.',
-    finalButtons: ['Daftar Sekarang'],
+    heading: 'Paket untuk guru dan sekolah.',
+    finalButtons: ['Daftar sekarang'],
     activeNavLabel: 'Harga',
   },
 ];
@@ -88,20 +88,20 @@ async function smokeViewport(browser, viewport, routeList) {
     for (const route of routeList) {
       await page.goto(`${appUrl}${route.path}`, { waitUntil: 'networkidle' });
 
-      const result = await page.evaluate((expected) => {
+      const result = await page.evaluate(() => {
         const html = document.documentElement;
         const body = document.body;
-        const logo = document.querySelector('.nav__mark');
-        const proofTitles = Array.from(document.querySelectorAll('.proof__title')).map((node) =>
+        const logo = document.querySelector('header .fc-logo img');
+        const proofTitles = Array.from(document.querySelectorAll('.fc-tabs button')).map((node) =>
           node.textContent.trim(),
         );
-        const trust = document.querySelector('.trust__inner');
+        const trust = document.querySelector('.fc-checks');
         const finalButtons = Array.from(
-          document.querySelectorAll('.final-cta a, .pricing-final a, .school-final a'),
+          document.querySelectorAll('main > div > section:last-child a'),
         ).map((node) => node.textContent.trim());
-        const activeLink = document.querySelector('.nav__link--active');
+        const activeLink = document.querySelector('header [aria-current=page]');
         return {
-          wordmark: document.querySelector('.nav__wordmark')?.textContent?.trim(),
+          wordmark: document.querySelector('header .fc-logo')?.textContent?.trim(),
           heading: document.querySelector('h1')?.textContent?.trim(),
           lang: html.lang,
           innerWidth: window.innerWidth,
@@ -111,11 +111,11 @@ async function smokeViewport(browser, viewport, routeList) {
           logoNaturalWidth: logo?.naturalWidth ?? 0,
           proofTitles,
           trustPresent: Boolean(trust),
-          trustBg: trust ? getComputedStyle(trust).backgroundColor : null,
+
           finalButtons,
           activeNavLabel: activeLink?.textContent?.trim(),
         };
-      }, route.heading);
+      });
 
       const screenshotPath = resolve(evidenceDir, route.file);
       await page.screenshot({ path: screenshotPath, fullPage: true });
@@ -130,8 +130,8 @@ async function smokeViewport(browser, viewport, routeList) {
       };
       console.log(JSON.stringify(report));
 
-      if (result.wordmark !== 'lembar') throw new Error(`${route.name}: wordmark missing`);
-      if (result.heading !== route.heading)
+      if (result.wordmark !== 'Forma Class') throw new Error(`${route.name}: wordmark missing`);
+      if (!result.heading.startsWith(route.heading))
         throw new Error(`${route.name}: heading mismatch (${result.heading})`);
       if (result.lang !== 'id') throw new Error(`${route.name}: html lang must be id`);
       if (result.innerWidth !== viewport.width)
@@ -153,9 +153,8 @@ async function smokeViewport(browser, viewport, routeList) {
       }
       if (route.name === 'home') {
         if (!result.trustPresent) throw new Error('home: trust block missing');
-        if (!result.trustBg || !/rgb\(23, *23, *23\)|rgba\(23, *23, *23/.test(result.trustBg)) {
-          throw new Error(`home: trust background must be ink #171717, got ${result.trustBg}`);
-        }
+        if ((await page.locator('#contoh-hasil .fc-steps button').count()) !== 4)
+          throw new Error('home: demo stages missing');
       }
       for (const expected of route.finalButtons) {
         if (!result.finalButtons.some((label) => label.includes(expected)))
