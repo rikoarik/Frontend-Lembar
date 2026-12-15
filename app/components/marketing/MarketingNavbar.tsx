@@ -1,5 +1,7 @@
 'use client';
 
+import { isProductPage } from '@/src/lib/marketing/navigation';
+
 import { HambergerMenu, CloseCircle, ProfileCircle, ArrowRight } from 'iconsax-react';
 
 import Link from 'next/link';
@@ -26,7 +28,7 @@ export default function MarketingNavbar({
   const t = useTranslations('marketing.nav');
   const tCta = useTranslations('marketing.cta');
   const pathname = usePathname() ?? '/';
-  const home = pathname === '/';
+  const productPage = isProductPage(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -67,9 +69,14 @@ export default function MarketingNavbar({
     <header
       aria-label={t('ariaLabel')}
       style={{ position: 'sticky', top: 0, zIndex: 50 }}
-      className={home ? styles.navbar : 'w-full border-b border-brand-line bg-brand-paper'}
+      className={productPage ? styles.navbar : 'w-full border-b border-brand-line bg-brand-paper'}
     >
       <div className="mx-auto flex min-h-control-lg max-w-[1240px] w-[calc(100%-32px)] md:w-[88%] items-center justify-between gap-2 py-unit-3 lg:gap-unit-4 lg:py-unit-4">
+        {productPage && (
+          <a href="#main" className={styles.skip}>
+            {t('skip')}
+          </a>
+        )}
         <Link
           href="/"
           aria-label={t('ariaHome')}
@@ -77,7 +84,7 @@ export default function MarketingNavbar({
           onClick={closeMobile}
         >
           <Logo
-            tone={home ? 'inverse' : 'default'}
+            tone={productPage ? 'inverse' : 'default'}
             variant="mark"
             alt=""
             width={30}
@@ -112,7 +119,7 @@ export default function MarketingNavbar({
 
         <div className="flex shrink-0 items-center gap-unit-2">
           <LocaleSwitcher
-            compact={home}
+            compact={productPage}
             className="hidden lg:inline-flex items-center gap-2 text-sm"
           />
           {session ? (
@@ -145,7 +152,7 @@ export default function MarketingNavbar({
                 onClick={closeMobile}
               >
                 {tCta(tryFreeCta.labelKey)}
-                {home && (
+                {productPage && (
                   <ArrowRight
                     className={styles.diagonal}
                     color="currentColor"
@@ -185,7 +192,7 @@ export default function MarketingNavbar({
             overscrollBehavior: 'contain',
           }}
           className={
-            home
+            productPage
               ? 'border-t border-brand-line bg-white lg:hidden'
               : 'border-t border-brand-line bg-inherit lg:hidden'
           }

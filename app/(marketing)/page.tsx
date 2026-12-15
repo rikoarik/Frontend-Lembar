@@ -1,3 +1,4 @@
+import { Artwork, ProductPage } from './ProductPage';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
@@ -121,7 +122,7 @@ export default async function LandingPage() {
   return (
     <>
       <JsonLd schema={homeSchema} />
-      <div className={styles.home}>
+      <ProductPage>
         <section
           className={styles.intro}
           data-block-type="hero"
@@ -129,24 +130,25 @@ export default async function LandingPage() {
           data-theme={hero?.theme}
         >
           <div className={styles.wrap}>
-            <Image
-              className={styles.scene}
-              src="/forma/folder.webp"
-              alt=""
-              width={1254}
-              height={1254}
-              loading="eager"
-              fetchPriority="high"
-              unoptimized
-            />
+            <Artwork>
+              <Image
+                src="/forma/folder.webp"
+                alt=""
+                width={1254}
+                height={1254}
+                loading="eager"
+                fetchPriority="high"
+                unoptimized
+              />
+            </Artwork>
             <div className={styles.copy}>
               {customHero && hero.eyebrow && <p>{publicBrandCopy(hero.eyebrow)}</p>}
-              <h1 className={customHero && hero.heading ? styles.custom : undefined}>
+              <h1 className={customHero && hero.heading ? styles.custom : styles.productTitle}>
                 {customHero && hero.heading ? (
                   publicBrandCopy(hero.heading)
                 ) : (
                   <>
-                    {th('title')} <span>{th('accent')}</span>
+                    <span>{th('title')}</span> <span>{th('accent')}</span>
                   </>
                 )}
               </h1>
@@ -173,9 +175,16 @@ export default async function LandingPage() {
         <LessonDemo title={hasBlock('workflow') ? th('demo.title') : th('howTitle')} />
         <section className={styles.sharing}>
           <div className={styles.wrap}>
-            <Image src="/forma/worksheet.webp" width={1122} height={1402} alt="" unoptimized />
+            <Image
+              data-reveal="paper"
+              src="/forma/worksheet.webp"
+              width={1122}
+              height={1402}
+              alt=""
+              unoptimized
+            />
             <div>
-              <h2>{th('shareTitle')}</h2>
+              <h2 data-reveal>{th('shareTitle')}</h2>
               <p>{th('shareText')}</p>
               <Link href="/generator-soal-ai" className={styles.textLink}>
                 {th('shareLink')} {arrow}
@@ -187,7 +196,7 @@ export default async function LandingPage() {
         <section className={styles.plans} id="paket">
           <div className={styles.wrap}>
             <div>
-              <h2>{plans.length ? t('title') : th('plansTitle')}</h2>
+              <h2 data-reveal>{plans.length ? t('title') : th('plansTitle')}</h2>
             </div>
             <div>
               {plans.length ? (
@@ -242,7 +251,7 @@ export default async function LandingPage() {
           <section className={styles.faq}>
             <div className={styles.wrap}>
               <div>
-                <h2>{th('whyTitle')}</h2>
+                <h2 data-reveal>{th('whyTitle')}</h2>
                 <Link href="/faq" className={styles.textLink}>
                   {th('more')} {arrow}
                 </Link>
@@ -266,7 +275,7 @@ export default async function LandingPage() {
         ) : (
           <section className={styles.final}>
             <div className={styles.wrap}>
-              <h2>{th('finalTitle')}</h2>
+              <h2 data-reveal>{th('finalTitle')}</h2>
               <Link href={primaryHref} className={styles.primary}>
                 {session ? th('finalCtaSession') : th('finalCta')}
                 {arrow}
@@ -274,7 +283,7 @@ export default async function LandingPage() {
             </div>
           </section>
         )}
-      </div>
+      </ProductPage>
     </>
   );
 }

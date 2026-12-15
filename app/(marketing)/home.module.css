@@ -14,9 +14,9 @@
   --white: var(--color-surface-raised);
   --ink: var(--color-home-ink);
   --rule: var(--color-home-border);
-  --width: min(93%, 1280px);
+  --width: min(86%, 1120px);
   --display: 'Inter Tight', var(--font-inter), sans-serif;
-  --space: clamp(52px, 6vw, 90px);
+  --space: clamp(52px, 6vw, 80px);
   font: 450 1rem/1.45 var(--display);
 }
 .home {
@@ -40,17 +40,17 @@
   --color-focus: var(--lime);
 }
 .navbar > div:first-child {
-  min-height: clamp(72px, 6.6vw, 92px);
+  min-height: 68px;
   padding-block: 12px;
 }
 .navbar > div:first-child > a span,
 .footer > div > div:first-child > div:first-child > div span {
-  font: 810 clamp(21px, 2.45vw, 34px) / 1 var(--display);
+  font: 765 22px / 1 var(--display);
   letter-spacing: -0.018em;
   color: inherit;
 }
 .navbar > div:first-child > a img {
-  width: clamp(34px, 4vw, 54px);
+  width: 34px;
 }
 .navbar > div:first-child :is(a, button) {
   color: inherit;
@@ -59,8 +59,8 @@
 }
 .navbar > div:first-child nav a,
 .navbar > div:first-child > div > a {
-  font: 580 clamp(16px, 1.5vw, 20px) / 1.2 var(--display);
-  padding-inline: clamp(14px, 1.65vw, 26px);
+  font: 530 15px / 1.2 var(--display);
+  padding-inline: 17px;
 }
 .navbar > div:first-child nav a:hover,
 .navbar > div:first-child > div > a:hover,
@@ -68,9 +68,7 @@
 .footer a:hover {
   color: var(--lime);
 }
-.navbar > div:first-child nav a > span[aria-hidden] {
-  display: none;
-}
+
 .navbar > div:first-child > div > a:last-of-type,
 .primary,
 .actions > div > a:first-child {
@@ -99,29 +97,50 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: min(51.6vw, 710px);
-  padding-block: clamp(44px, 5.3vw, 78px) clamp(48px, 6.4vw, 90px);
+  min-height: clamp(425px, 41vw, 534px);
+  padding-block: 60px 76px;
+}
+
+.intro {
+  overflow: clip;
 }
 .scene {
   position: absolute;
-  right: -1%;
-  width: 58%;
-  height: min(96.5%, 52vw, 718px);
-  object-fit: fill;
-  bottom: 3%;
+  right: 1%;
+  width: 46%;
+  height: 91%;
+  grid-template-rows: minmax(0, 1fr);
+  display: grid;
+  align-items: center;
   pointer-events: none;
-  filter: drop-shadow(0 24px 18px rgb(0 0 0 / 23%));
-  animation: arrive 0.72s var(--ease-out) both;
 }
-@keyframes arrive {
-  from {
-    transform: translateY(18px) rotate(3deg);
-    opacity: 0.55;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
+.scene img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  filter: drop-shadow(0 18px 16px rgb(0 0 0 / 18%));
+}
+.scene > div {
+  height: 100%;
+  min-height: 0;
+}
+.navbar > div:first-child nav a[aria-current='page'] {
+  color: var(--lime);
+}
+.navbar > div:first-child nav a > span[aria-hidden] {
+  display: block;
+  background: var(--lime);
+  height: 2px;
+  bottom: 1px;
+  left: 17px;
+  right: 17px;
+}
+.navbar > div:first-child label select {
+  font-size: 14px;
+}
+.navbar > div:first-child > div > a:last-of-type {
+  border-radius: 8px;
 }
 .copy {
   width: 49%;
@@ -129,37 +148,37 @@
 }
 .copy h1,
 .home h2 {
-  font: 780 clamp(2.5rem, 5.75vw, 5rem) / 0.99 var(--display);
+  font: 730 clamp(2rem, 3.6vw, 2.85rem) / 0.99 var(--display);
   letter-spacing: -0.021em;
   text-wrap: balance;
 }
 .copy h1 {
-  font-size: min(10.8vw, 149px);
-  line-height: 0.91;
+  font-size: clamp(60px, 7vw, 88px);
+  line-height: 0.99;
   letter-spacing: -0.024em;
   margin-left: -0.018em;
 }
-.copy h1 span {
+.copy h1 span:last-child {
   display: block;
   color: var(--lime);
 }
-:global(html[lang='en']) .copy h1:not(.custom) {
-  font-size: min(9.6vw, 132px);
+:global(html[lang='en']) .copy h1.productTitle {
+  font-size: min(6.6vw, 84px);
 }
 .copy h1.custom {
-  font-size: min(6.1vw, 84px);
+  font-size: min(5vw, 64px);
   line-height: 1.03;
 }
 .lead,
 .sharing p {
-  font-size: clamp(17px, 2.05vw, 28px);
-  line-height: 1.32;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.52;
   letter-spacing: -0.008em;
   text-wrap: pretty;
 }
 .lead {
-  max-width: 77%;
-  margin-top: min(2.6vw, 36px);
+  max-width: min(100%, 39ch);
+  margin-top: 22px;
 }
 .actions,
 .links,
@@ -171,8 +190,8 @@
   gap: 12px;
 }
 .actions {
-  gap: min(2.8vw, 38px);
-  margin-top: min(3vw, 40px);
+  gap: 26px;
+  margin-top: 28px;
 }
 .actions > div {
   margin: 0;
@@ -200,8 +219,8 @@
 .primary,
 .secondary,
 .actions > div > a {
-  min-height: clamp(48px, 4.85vw, 66px);
-  font-size: clamp(16px, 1.86vw, 25px);
+  min-height: 48px;
+  font-size: 1rem;
 }
 .primary,
 .actions > div > a {
@@ -224,15 +243,15 @@
   scroll-margin-top: 92px;
 }
 .studio .wrap {
-  padding-block: clamp(40px, 4vw, 62px);
+  padding-block: var(--space);
 }
 .workspace {
-  margin-top: clamp(28px, 3.3vw, 46px);
+  margin-top: 36px;
   display: grid;
   grid-template-columns: minmax(0, 41.5fr) minmax(0, 55.5fr);
   gap: 3%;
   align-items: start;
-  font-size: clamp(16px, 1.55vw, 21px);
+  font-size: 1rem;
 }
 .topics {
   border-right: 1px solid var(--rule);
@@ -246,8 +265,8 @@
 .fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(15px, 1.8vw, 24px) 4%;
-  margin: 10px 0 clamp(21px, 2.35vw, 32px);
+  gap: 16px 4%;
+  margin: 10px 0 22px;
 }
 .field,
 .toggle {
@@ -267,7 +286,7 @@
 }
 .field select {
   min-width: 0;
-  min-height: clamp(46px, 4.2vw, 56px);
+  min-height: 46px;
   padding: 8px 34px 8px 14px;
   text-overflow: ellipsis;
   cursor: pointer;
@@ -278,9 +297,10 @@
 }
 .field:first-child select {
   padding-left: 56px;
-  min-height: clamp(52px, 4.7vw, 64px);
+  min-height: 52px;
 }
 .field span {
+  z-index: 2;
   position: absolute;
   left: 16px;
   pointer-events: none;
@@ -307,7 +327,7 @@
   display: grid;
   place-items: center;
   flex: 1;
-  min-height: clamp(44px, 4vw, 54px);
+  min-height: 44px;
   border-radius: 7px;
 }
 .toggle label:has(:checked) {
@@ -321,11 +341,11 @@
   background: var(--color-home-button);
   color: var(--white);
   width: 100%;
-  margin-top: clamp(24px, 2.7vw, 36px);
+  margin-top: 24px;
   border-radius: 8px;
-  height: clamp(50px, 4.65vw, 64px);
+  height: 48px;
   font-weight: 650;
-  font-size: 1.08em;
+  font-size: 1em;
 }
 .generate:hover {
   background: var(--pine);
@@ -361,8 +381,8 @@
   margin-right: 6px;
 }
 .sheetHead button {
-  min-height: 38px;
-  width: 38px;
+  min-height: 44px;
+  width: 44px;
   border: 1px solid var(--rule);
   border-radius: 6px;
 }
@@ -377,7 +397,7 @@
 }
 .question {
   font-weight: 740;
-  font-size: 1.33em;
+  font-size: 1.25em;
   letter-spacing: -0.015em;
   line-height: 1.22;
 }
@@ -458,8 +478,8 @@
 .sharing img {
   position: absolute;
   top: -18px;
-  left: -1%;
-  width: 52%;
+  left: 2%;
+  width: 44%;
   filter: drop-shadow(-10px 15px 15px rgb(0 30 20 / 20%));
 }
 .sharing .wrap div {
@@ -467,7 +487,7 @@
   padding-block: var(--space);
 }
 .sharing h2 {
-  font-size: clamp(2.6rem, 5.25vw, 73px);
+  font-size: clamp(2rem, 3.6vw, 46px);
 }
 .sharing p {
   margin: 1em 0 0.8em;
@@ -475,7 +495,7 @@
 }
 .textLink,
 .prices a {
-  font-size: clamp(17px, 1.55vw, 22px);
+  font-size: 1rem;
   font-weight: 640;
   color: var(--pine);
   text-align: left;
@@ -494,12 +514,12 @@
 }
 .plans h2,
 .faq h2 {
-  font-size: clamp(2.5rem, 4.75vw, 66px);
+  font-size: clamp(2rem, 3.45vw, 44px);
   text-wrap: initial;
 }
 .plans p,
 .faq p {
-  font-size: clamp(17px, 1.65vw, 23px);
+  font-size: 1.1rem;
   color: var(--color-ink-muted);
   max-width: 48ch;
 }
@@ -516,7 +536,7 @@
 }
 .prices h3,
 .prices p {
-  font-size: clamp(21px, 2vw, 30px);
+  font-size: 1.4rem;
   font-weight: 690;
   color: var(--ink);
 }
@@ -544,7 +564,7 @@
   gap: 16px;
   cursor: pointer;
   padding: 1.1em 0;
-  font-size: clamp(18px, 1.85vw, 26px);
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.018em;
@@ -564,7 +584,7 @@
 }
 .faq p {
   margin: 0 4% 24px 0;
-  font-size: clamp(16px, 1.4vw, 20px);
+  font-size: 1rem;
 }
 .final .wrap {
   display: flex;
@@ -586,7 +606,7 @@
 .footer :is(span, p, a) {
   color: var(--white);
   font-family: var(--display);
-  font-size: 1rem;
+  font-size: 0.91rem;
 }
 .footer a,
 .footer p,
@@ -602,13 +622,16 @@
     font-size: 15px;
   }
   .intro .wrap {
-    min-height: 56vw;
+    min-height: 420px;
+    padding-block: 48px;
   }
-  .scene {
-    height: min(96.5%, 56vw);
+  .navbar,
+  .home,
+  .footer {
+    --width: 91%;
   }
   .lead {
-    max-width: 83%;
+    max-width: 94%;
   }
   .actions {
     gap: 20px;
@@ -662,13 +685,13 @@
     font-size: 20px;
   }
   .navbar > div:first-child > div > a {
-    height: 39px;
+    height: 44px;
     padding-inline: 12px;
     font-size: 14px;
     border-radius: 7px;
   }
   .navbar > div:first-child > div button {
-    width: 36px;
+    width: 44px;
   }
   .intro .wrap {
     flex-direction: column;
@@ -680,30 +703,31 @@
     width: 100%;
   }
   .copy h1 {
-    font-size: min(19.2vw, 110px);
+    font-size: min(14vw, 60px);
     line-height: 0.93;
   }
-  :global(html[lang='en']) .copy h1:not(.custom) {
-    font-size: min(17.75vw, 100px);
+  :global(html[lang='en']) .copy h1.productTitle {
+    font-size: min(13.5vw, 58px);
   }
   .copy h1.custom {
-    font-size: 12vw;
+    font-size: min(10vw, 54px);
   }
   .lead {
     margin: 20px auto 0;
     max-width: min(100%, 36ch);
-    font-size: clamp(16px, 4.4vw, 20px);
+    font-size: 1rem;
     text-wrap: balance;
   }
   .actions {
     justify-content: center;
     margin-top: 23px;
-    gap: 24px;
+    gap: 6px 20px;
   }
   .scene {
     position: relative;
     order: 2;
-    width: min(98%, 440px);
+    aspect-ratio: 1;
+    width: min(73%, 310px);
     height: auto;
     right: auto;
     bottom: auto;
@@ -752,11 +776,11 @@
   .sharing img {
     position: static;
     order: 1;
-    width: min(94%, 390px);
-    margin: 0 auto max(-70%, -290px);
+    width: min(88%, 345px);
+    margin: 0 auto max(-56%, -204px);
   }
   .home h2 {
-    font-size: clamp(2.17rem, 9.9vw, 3.65rem);
+    font-size: clamp(1.9rem, 8.4vw, 2.35rem);
     text-wrap: initial;
   }
   .sharing h2 {
@@ -802,7 +826,7 @@
     display: none;
   }
   .actions {
-    gap: 14px;
+    gap: 4px 14px;
   }
   .primary,
   .secondary {
@@ -839,5 +863,209 @@
   }
   .item li {
     border: none;
+  }
+}
+
+.copy h1 > span {
+  display: block;
+}
+.copy h1 {
+  letter-spacing: -0.033em;
+  font-weight: 755;
+}
+.copy h1.custom {
+  letter-spacing: -0.025em;
+}
+.navbar > div:first-child a.skip {
+  position: absolute;
+  left: 1rem;
+  top: -200px;
+  padding: 12px;
+  background: var(--pine);
+  color: var(--white);
+  z-index: 2;
+}
+.navbar > div:first-child a.skip:focus {
+  top: 10px;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .home {
+    --enter: cubic-bezier(0.22, 1, 0.36, 1);
+    --travel: 0.58s var(--enter);
+  }
+  .copy h1 span,
+  .copy h1.custom {
+    animation: lineIn 0.7s var(--enter) both;
+  }
+  .copy h1 span + span {
+    animation-delay: 0.095s;
+  }
+  .lead,
+  .actions {
+    animation: rise var(--travel) both;
+    animation-delay: 0.16s;
+  }
+  .actions {
+    animation-delay: 0.24s;
+  }
+  .scene img {
+    animation:
+      unpack 1.15s var(--enter) both,
+      settle 3.6s ease-in-out 1.15s;
+  }
+  .home [data-arrived] {
+    animation: rise var(--travel) both;
+  }
+  .home [data-reveal='paper'][data-arrived] {
+    animation: paperIn 0.82s var(--enter) both;
+  }
+  .item li,
+  .faq details[open] p {
+    animation: rise 0.38s var(--enter) both;
+  }
+  .item li:nth-child(2) {
+    animation-delay: 45ms;
+  }
+  .item li:nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .item li:nth-child(4) {
+    animation-delay: 135ms;
+  }
+  .item .correct svg {
+    animation: stamp 0.42s var(--enter) 0.25s both;
+  }
+  .sheet:not([data-sample-worksheet]) .item {
+    animation: slide 0.38s var(--enter);
+  }
+  .sheet[data-sample-worksheet] .item {
+    animation: rise var(--travel);
+  }
+  .primary,
+  .generate,
+  .home a svg,
+  .home button svg,
+  .diagonal,
+  .home .field select {
+    transition:
+      transform 0.32s var(--enter, ease-out),
+      background-color 0.22s,
+      color 0.22s,
+      border-color 0.22s;
+  }
+  .home .primary:hover,
+  .home .generate:hover {
+    transform: translateY(-2px);
+  }
+  .home .primary:hover svg,
+  .navbar a:hover .diagonal {
+    transform: translate(2px, -2px) rotate(-45deg);
+  }
+  .secondary:hover svg {
+    transform: translateY(4px);
+  }
+  .home :is(.generate, .textLink):hover svg {
+    transform: translateX(4px);
+  }
+  .home :is(button, .primary):active {
+    transform: scale(0.97);
+  }
+  .field select:hover {
+    border-color: var(--pine);
+  }
+  .toggle {
+    isolation: isolate;
+  }
+  .toggle:before {
+    content: '';
+    position: absolute;
+    inset: 0 50% 0 0;
+    background: var(--mint);
+    border-radius: 7px;
+    z-index: -1;
+    transition: transform 0.32s var(--enter);
+  }
+  .toggle:has(label:last-child :checked):before {
+    transform: translateX(100%);
+  }
+  .toggle label:has(:checked) {
+    background: none;
+  }
+}
+@keyframes lineIn {
+  from {
+    opacity: 0.3;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-25% -15%);
+    transform: none;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0.35;
+    transform: translateX(15px);
+  }
+}
+@keyframes paperIn {
+  from {
+    opacity: 0.35;
+    transform: translateY(58px) rotate(4deg);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-22deg) scale(1.85);
+  }
+}
+@keyframes unpack {
+  from {
+    opacity: 0.3;
+    transform: translate(8%, 13%) rotate(12deg) scale(0.85);
+  }
+  65% {
+    transform: translate(-1%, -2%) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes settle {
+  50% {
+    transform: translateY(-12px) rotate(-1.5deg);
+  }
+}
+
+@media (max-width: 1023px) {
+  .actions {
+    row-gap: 6px;
+  }
+  .actions a {
+    font-size: 0.9375rem;
+  }
+}
+@media (max-width: 374px) {
+  .actions a {
+    font-size: 0.875rem;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  :global(html):has(.home) {
+    scroll-behavior: smooth;
   }
 }

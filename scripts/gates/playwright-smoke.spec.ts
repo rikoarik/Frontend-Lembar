@@ -16,13 +16,13 @@ const ROUTES = [
   {
     name: 'untuk-sekolah',
     path: '/untuk-sekolah',
-    heading: /Workspace Organisasi untuk Institusi Sekolah/i,
-    cta: /Diskusikan kebutuhan sekolah/i,
+    heading: /Satu ruang untuk semua guru\./i,
+    cta: /Konsultasi sekolah/i,
   },
   {
     name: 'harga',
     path: '/harga',
-    heading: /Pilih paket yang sesuai dengan cara Anda mengajar\./i,
+    heading: /Paket untuk guru dan sekolah\./i,
     cta: /Daftar Sekarang/i,
   },
 ] as const;
@@ -105,5 +105,35 @@ test('home switches to English on desktop and mobile', async ({ page }) => {
   await page.getByRole('button', { name: 'Edit question' }).click();
   await expect(page.getByRole('textbox', { name: 'Edit question' })).toHaveValue(
     'What role does rice play in a food chain?',
+  );
+});
+
+test('school bank changes grade and keeps contact accessible with reduced motion', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/untuk-sekolah');
+  await page.getByRole('link', { name: 'Lihat contoh' }).click();
+  const grade = page.getByRole('button', { name: 'Kelas 9' });
+  await grade.focus();
+  await page.keyboard.press('Enter');
+  await expect(grade).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('94 soal')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Hubungi tim Forma' })).toHaveAttribute(
+    'href',
+    '/kontak',
+  );
+  await expect(page.locator('main img').first()).toHaveCSS('animation-name', 'none');
+});
+
+test('pricing FAQ opens with a keyboard and routes to signup', async ({ page }) => {
+  await page.goto('/harga');
+  const billing = page.getByText('Apakah ada biaya tersembunyi?');
+  await billing.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText(/Detail harga dan metode pembayaran/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Daftar sekarang' }).first()).toHaveAttribute(
+    'href',
+    '/daftar',
   );
 });

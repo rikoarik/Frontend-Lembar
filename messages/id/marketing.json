@@ -1,14 +1,14 @@
 {
   "pricing": {
     "badge": "Paket harga",
-    "title": "Pilih paket yang sesuai dengan cara Anda mengajar.",
-    "description": "Mulai dengan Gratis, tingkatkan saat kuota bertambah, atau diskusikan kebutuhan sekolah bersama tim kami.",
-    "catalogUnavailableTitle": "Katalog harga sedang tidak tersedia",
-    "catalogUnavailableBody": "Kami tidak menampilkan harga atau kuota fallback. Coba lagi nanti atau hubungi tim untuk informasi paket yang sudah diverifikasi.",
+    "title": "Paket untuk guru",
+    "description": "Mulai sendiri atau gunakan ruang kerja bersama guru lain.",
+    "catalogUnavailableTitle": "Harga belum bisa dimuat.",
+    "catalogUnavailableBody": "Coba lagi atau hubungi kami untuk informasi paket.",
     "plans": {
       "free": {
         "name": "Gratis",
-        "subtitle": "Untuk mencoba fitur dasar kami.",
+        "subtitle": "Untuk mencoba membuat soal pertama.",
         "cta": "Mulai Gratis"
       },
       "plus": {
@@ -18,7 +18,7 @@
       },
       "pro": {
         "name": "Pro",
-        "subtitle": "Untuk guru yang membuat soal setiap minggu: kuota lebih besar, hasil lebih cepat ditinjau.",
+        "subtitle": "Untuk latihan dan ulangan rutin.",
         "cta": "Mulai Pro"
       }
     },
@@ -58,8 +58,9 @@
       "subtitle": "Untuk tim sekolah dan institusi pendidikan.",
       "headline": "Mari bicara",
       "price": "Penawaran disesuaikan kebutuhan.",
-      "body": "Kapasitas, dukungan, dan ketentuan layanan dikonfirmasi sesuai kebutuhan institusi sebelum penawaran dibuat.",
-      "cta": "Hubungi tim sekolah"
+      "body": "Gunakan bank soal dan format ujian bersama. Hubungi kami untuk penawaran sesuai jumlah guru dan kebutuhan sekolah.",
+      "cta": "Hubungi tim sekolah",
+      "more": "Untuk sekolah"
     },
     "faq": {
       "title": "Pertanyaan umum",
@@ -67,11 +68,11 @@
       "quotaAnswer": "Kuota terpakai setiap kali Anda membuat draft soal. Batas tiap paket mengikuti katalog aktif yang ditampilkan di halaman ini.",
       "billingQuestion": "Apakah ada biaya tersembunyi?",
       "billingAnswer": "Detail harga dan metode pembayaran mengikuti informasi yang ditampilkan pada saat transaksi. Periksa ringkasan sebelum melanjutkan pembayaran.",
-      "upgradeQuestion": "Bagaimana cara upgrade ke Plus?",
-      "upgradeAnswer": "Masuk ke akun Anda → Pengaturan → Paket & Kuota, lalu pilih paket untuk melakukan pembayaran."
+      "upgradeQuestion": "Bagaimana cara berganti paket?",
+      "upgradeAnswer": "Masuk ke akun Anda, buka Pengaturan, lalu pilih Paket & Kuota untuk melihat pilihan yang tersedia."
     },
     "cta": {
-      "title": "Siap untuk mulai merancang asesmen lebih baik?",
+      "title": "Siap membuat soal?",
       "register": "Daftar sekarang",
       "contact": "Jadwalkan demo"
     },
@@ -82,7 +83,21 @@
     "schema": {
       "webPageName": "Harga Forma Class — paket untuk guru dan sekolah",
       "webPageDescription": "Katalog paket Forma Class untuk guru dan kebutuhan institusi."
-    }
+    },
+    "accent": "dan sekolah.",
+    "retry": "Coba lagi",
+    "individual": "Guru",
+    "individualBody": "Siapkan latihan dari materi sendiri, periksa kunci jawaban, lalu bagikan ke kelas.",
+    "compare": "Bandingkan paket.",
+    "period": "Periode pembayaran",
+    "monthly": "Bulanan",
+    "yearly": "Tahunan",
+    "priceLabel": "Harga",
+    "quotaLabel": "Kuota bulanan",
+    "featureLabel": "Fitur",
+    "perYear": "per tahun",
+    "unlisted": "Tidak tercantum",
+    "included": "Termasuk"
   },
   "marketing": {
     "nav": {
@@ -97,7 +112,8 @@
       },
       "openMenu": "Buka menu navigasi",
       "closeMenu": "Tutup menu navigasi",
-      "openWorkspace": "Buka workspace"
+      "openWorkspace": "Buka workspace",
+      "skip": "Lewati ke konten"
     },
     "cta": {
       "login": "Masuk",
@@ -178,7 +194,7 @@
       "primaryCtaSession": "Buka workspace",
       "secondaryCta": "Coba demo",
       "howTitle": "Coba buat soal.",
-      "whyTitle": "Pertanyaan guru.",
+      "whyTitle": "Pertanyaan umum.",
       "benefits": {
         "0": {
           "title": "Bisakah saya memakai materi sendiri?",
@@ -230,11 +246,11 @@
       },
       "schoolLink": "Untuk sekolah",
       "accent": "jadi soal.",
-      "shareTitle": "Siap cetak atau dibagikan.",
+      "shareTitle": "Cetak atau bagikan.",
       "shareText": "Unduh PDF untuk latihan di kelas atau bagikan tautan ujian ke siswa.",
       "shareLink": "Lihat cara membuat soal",
-      "plansTitle": "Paket untuk guru dan sekolah.",
-      "plansText": "Mulai dengan akun gratis. Untuk satu sekolah, pilih paket dengan ruang kerja bersama.",
+      "plansTitle": "Mengajar sendiri atau bersama tim?",
+      "plansText": "Pilih akun guru untuk kelas Anda atau ruang kerja bersama untuk satu sekolah.",
       "samples": {
         "science": {
           "file": "Ekosistem.pdf",
@@ -493,85 +509,58 @@
         "title": "Untuk sekolah — workspace asesmen terkelola",
         "description": "Workspace organisasi Forma Class untuk sekolah: manajemen akun guru, bank soal internal, template bersama, dan audit trail. Program pilot untuk institusi pendidikan."
       },
-      "heroTitle": "Workspace Organisasi untuk Institusi Sekolah",
-      "heroBody": "Sentralisasi pembuatan soal, manajemen akun guru, dan berbagi kuota AI dalam satu dasbor yang aman. Memastikan kualitas standar asesmen di seluruh departemen.",
-      "heroCta": "Diskusikan kebutuhan sekolah",
-      "mockup": {
-        "dashboard": "Dashboard Sekolah",
-        "schoolName": "SMA Nusantara Raya",
-        "activeTeachers": "Aktif: 42 Guru",
-        "quotaLabel": "Kuota AI Terpakai",
-        "quotaValue": "6,500 / 10,000 unit",
-        "bankLabel": "Total Bank Soal",
-        "bankValue": "1,248",
-        "bankUnit": "soal",
-        "activityTitle": "Aktivitas Terkini",
-        "activity1": "Bu Rina (Matematika) mengekspor 40 soal",
-        "activity1Time": "2 menit lalu",
-        "activity2": "Pak Budi menambahkan Template UAS Ganjil",
-        "activity2Time": "1 jam lalu"
-      },
-      "featuresEyebrow": "Fitur Enterprise",
-      "featuresTitle": "Kendali Penuh di Tangan Pendidik",
+      "heroTitle": "Satu ruang",
+      "heroBody": "Kumpulkan soal dari tiap guru, gunakan format ujian yang sama, dan pantau kuota sekolah di satu tempat.",
+      "heroCta": "Konsultasi sekolah",
+      "featuresTitle": "Lihat isi bank soal.",
       "features": {
         "0": {
-          "title": "Manajemen Akun & Kuota",
-          "body": "Tambahkan atau hapus akses guru dengan mudah. Alokasikan kuota AI sesuai kebutuhan mata pelajaran."
+          "title": "Bank soal bersama",
+          "body": "Guru bisa memakai kembali soal yang sudah disimpan oleh tim."
         },
         "1": {
-          "title": "Bank Soal Internal",
-          "body": "Simpan aset intelektual sekolah dalam repositori pribadi yang terenkripsi dan hanya dapat diakses staf internal."
+          "title": "Format ujian",
+          "body": "Gunakan kop dan tata letak sekolah untuk setiap lembar ujian."
         },
         "2": {
-          "title": "Template Bersama",
-          "body": "Samakan format header, font, dan branding ujian untuk seluruh kelas guna menjaga kredibilitas sekolah."
-        },
-        "3": {
-          "title": "Audit Trail",
-          "body": "Pantau log aktivitas pembuatan dan ekspor soal secara transparan untuk meminimalisir kebocoran data."
+          "title": "Akun dan kuota",
+          "body": "Atur akses guru dan cek pemakaian kuota sekolah."
         }
       },
-      "insight": {
-        "badge": "Visual Insight",
-        "title": "Pantau Progress Asesmen Secara Real-time",
-        "fileName": "dashboard_kelas_10.xlsx",
-        "statTotalLabel": "Total Soal",
-        "statTotalValue": "60",
-        "statTotalUnit": "Butir",
-        "statAverageLabel": "Rata-rata Progress",
-        "statAverageValue": "73%",
-        "barMatematikaLabel": "MTK",
-        "barMatematikaTooltip": "85% • 17/20 Soal",
-        "barInggrisLabel": "ING",
-        "barInggrisTooltip": "42% • 8/20 Soal",
-        "barFisikaLabel": "FIS",
-        "barFisikaTooltip": "92% • 18/20 Soal",
-        "teacherName": "Pak Budi (Fisika)",
-        "teacherAction": "Mengekspor 18 Soal ke PDF",
-        "securityTitle": "Keamanan Data Prioritas Utama",
-        "securityBody": "Enkripsi tingkat bank untuk setiap butir soal yang dibuat. Data sekolah Anda tetap menjadi milik sekolah Anda.",
-        "securityBadge": "ISO 27001 Certified Infrastructure"
-      },
-      "pilotTitle": "Program Sekolah (Pilot)",
+      "pilotTitle": "Coba di satu kelas dulu.",
       "pilotSteps": {
         "0": {
-          "title": "Konsultasi Kebutuhan",
-          "body": "Tim kami akan membantu memetakan kebutuhan jumlah guru dan volume asesmen bulanan sekolah Anda."
+          "title": "Ceritakan kebutuhan kelas",
+          "body": "Tentukan jumlah guru, mata pelajaran, dan jenis ujian yang akan dicoba."
         },
         "1": {
-          "title": "Onboarding & Pelatihan",
-          "body": "Sesi workshop eksklusif untuk guru agar mahir menggunakan asisten AI Forma Class dalam hitungan menit."
+          "title": "Siapkan ruang kerja",
+          "body": "Undang guru dan siapkan format soal yang biasa dipakai sekolah."
         },
         "2": {
-          "title": "Implementasi Bertahap",
-          "body": "Mulai dengan satu departemen atau jenjang kelas sebelum diperluas ke seluruh institusi."
+          "title": "Evaluasi bersama",
+          "body": "Tinjau hasil uji coba sebelum mengajak kelas atau guru lain."
         }
       },
-      "finalTitle": "Siap untuk digitalisasi asesmen sekolah?",
-      "finalBody": "Bergabunglah dengan puluhan institusi yang telah meningkatkan efisiensi guru hingga 70%.",
-      "finalCta": "Diskusikan kebutuhan sekolah",
+      "finalTitle": "Bahas kebutuhan sekolah Anda.",
+      "finalCta": "Hubungi tim Forma",
       "schemaName": "Forma Class untuk sekolah — workspace organisasi guru",
-      "schemaDescription": "Sentralisasi pembuatan soal dan manajemen akun guru dalam satu dasbor sekolah."
+      "schemaDescription": "Sentralisasi pembuatan soal dan manajemen akun guru dalam satu dasbor sekolah.",
+      "heroEnd": "untuk semua guru.",
+      "demo": "Contoh bank soal",
+      "grade": "Kelas {grade}",
+      "grades": "Pilih kelas",
+      "count": "{count} soal",
+      "view": "Lihat contoh",
+      "pilotBody": "Program uji coba sekolah dimulai dari kebutuhan guru di kelas.",
+      "bankHint": "Pilih kelas untuk melihat jumlah soal per mata pelajaran.",
+      "progress": "Jumlah soal per mata pelajaran",
+      "subjects": {
+        "0": "Matematika",
+        "1": "IPA",
+        "2": "Bahasa Indonesia",
+        "3": "Bahasa Inggris"
+      }
     },
     "help": {
       "title": "Mulai dari sini.",

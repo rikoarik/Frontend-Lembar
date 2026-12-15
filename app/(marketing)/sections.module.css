@@ -1,0 +1,422 @@
+.schoolArt.schoolArt {
+  width: 47%;
+  right: 0;
+}
+h1.schoolTitle.schoolTitle {
+  font-size: clamp(2.4rem, 4.85vw, 4rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.schoolDemo,
+.pilot > div {
+  display: grid;
+  grid-template-columns: 0.87fr 1.13fr;
+  gap: 8%;
+  padding-block: var(--space);
+  align-items: center;
+  scroll-margin-top: 68px;
+}
+.schoolDemo p,
+.pilot p,
+.cards p {
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.schoolDemo h2 + p,
+.pilot h2 + p {
+  margin-top: 15px;
+  max-width: 37ch;
+}
+.feature {
+  display: flex;
+  gap: 15px;
+  margin-top: 24px;
+}
+.feature svg {
+  flex-shrink: 0;
+  color: var(--pine);
+}
+.feature h3,
+.pilot h3 {
+  font-size: 1.145rem;
+  font-weight: 670;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 5px;
+}
+.feature p {
+  font-size: 0.975rem;
+}
+.bank {
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgb(0 56 43 / 6%);
+  padding: clamp(20px, 3vw, 36px);
+  min-width: 0;
+}
+.bankTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 680;
+  font-size: 1.15rem;
+}
+.segments {
+  display: flex;
+  max-width: 100%;
+  gap: 4px;
+  background: var(--mint);
+  padding: 4px;
+  border-radius: 10px;
+  margin-top: 25px;
+}
+.segments button {
+  flex: 1;
+  border-radius: 7px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--pine);
+}
+.segments button[aria-pressed='true'] {
+  background: var(--pine);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.segments button:not([aria-pressed='true']):hover {
+  background: var(--white);
+}
+.bank .total {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-block: 20px 14px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.bank ul {
+  display: grid;
+  gap: 19px;
+}
+.bank li {
+  display: grid;
+  grid-template-columns: 8.4em 1fr 2em;
+  gap: 14px;
+  align-items: center;
+  font-size: 0.96rem;
+}
+.bank li strong {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.track,
+.track div {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--mint);
+}
+.track div {
+  background: var(--color-home-button);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-out);
+}
+.pilot {
+  background: var(--mint);
+}
+.pilot > div {
+  align-items: start;
+}
+.pilot li {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+}
+.pilot li + li {
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  margin-top: 24px;
+}
+.pilot li span {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--pine);
+  font-variant-numeric: tabular-nums;
+}
+.pricing {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(44px, 4.5vw, 68px) var(--space);
+}
+.pricing:before {
+  content: '';
+  background: var(--pine);
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(330px, 29vw, 392px);
+  z-index: -1;
+}
+.priceCopy.priceCopy {
+  width: 100%;
+  text-align: center;
+  color: var(--white);
+  margin-bottom: 40px;
+}
+.priceCopy.priceCopy h1:first-child {
+  font-size: clamp(2.8rem, 5vw, 4.15rem);
+  line-height: 1.04;
+  margin: auto;
+  letter-spacing: -0.035em;
+}
+.priceCopy.priceCopy h1 span {
+  display: inline-block;
+}
+.priceCopy.priceCopy p {
+  margin: 18px auto 0;
+  max-width: 54ch;
+  font-size: 1.075rem;
+}
+.pricing .segments {
+  width: 278px;
+  margin: 0 auto 28px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 16px;
+}
+.cards article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  padding: clamp(19px, 2vw, 30px);
+  box-shadow: 0 6px 18px rgb(0 30 15 / 4%);
+}
+.cards article > svg {
+  color: var(--pine);
+  margin-bottom: 18px;
+}
+.cards article h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+}
+.cards article p {
+  margin-block: 12px 20px;
+  max-width: 42ch;
+}
+.cards .schoolPlan {
+  background: var(--mint);
+}
+.cards .schoolPlan a:first-of-type {
+  font-size: 0.98rem;
+  margin: -12px 0 14px;
+}
+.cards .highlight {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+.cards .highlight p {
+  color: var(--pine);
+}
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cardTop span {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--pine);
+  border-left: 1px solid currentColor;
+  padding-left: 12px;
+}
+.amount {
+  font-size: clamp(1.45rem, 2.25vw, 2.1rem);
+  font-weight: 710;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.amount small {
+  display: block;
+  font-size: 0.925rem;
+  letter-spacing: normal;
+  font-weight: 500;
+  margin-top: 6px;
+}
+.cards ul {
+  width: 100%;
+  margin: 24px 0 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 12px;
+  font-size: 0.96rem;
+}
+.cards li {
+  display: flex;
+  gap: 10px;
+}
+.cards li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--pine);
+}
+.cards article a:last-child {
+  background: var(--pine);
+  color: var(--white);
+  width: 100%;
+  margin-top: auto;
+  font-size: 0.98rem;
+  min-height: 46px;
+  font-weight: 630;
+}
+.cards article a:last-child:hover {
+  background: var(--color-sage);
+}
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
+  margin-top: 22px;
+}
+.notice button {
+  color: var(--pine);
+  font-weight: 650;
+  flex-shrink: 0;
+}
+.comparison {
+  margin-top: var(--space);
+}
+.comparison > div {
+  overflow: auto;
+  margin-top: 28px;
+}
+.comparison table {
+  width: 100%;
+  text-align: left;
+}
+.comparison :is(th, td) {
+  border-bottom: 1px solid var(--color-line);
+  padding: 16px 14px;
+  min-width: 142px;
+}
+.comparison th {
+  font-weight: 620;
+}
+.comparison th:first-child {
+  padding-left: 0;
+}
+.comparison td svg {
+  color: var(--color-success);
+}
+@media (min-width: 768px) and (max-width: 1120px) {
+  .schoolDemo,
+  .pilot > div {
+    gap: 5%;
+  }
+  .bank li {
+    grid-template-columns: 7.4em 1fr 1.6em;
+    gap: 8px;
+  }
+  .schoolArt.schoolArt {
+    width: 46%;
+  }
+  .cards:has(> article:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  h1.schoolTitle.schoolTitle {
+    font-size: clamp(2rem, 10vw, 3.2rem);
+  }
+  .schoolArt.schoolArt {
+    aspect-ratio: 1.5;
+    width: min(92%, 385px);
+    margin: 14px auto;
+  }
+  .schoolDemo,
+  .pilot > div {
+    grid-template-columns: 100%;
+    gap: 34px;
+  }
+  .bank li {
+    font-size: 0.87rem;
+    grid-template-columns: 7.25em 1fr 1.4em;
+    gap: 8px;
+  }
+  .bank {
+    padding: 18px;
+  }
+  .bank .total {
+    font-size: 1.65rem;
+  }
+  .segments button {
+    font-size: 0.87rem;
+  }
+  .pilot li {
+    gap: 16px;
+  }
+  .priceCopy.priceCopy h1:first-child {
+    font-size: clamp(2.3rem, 9vw, 3.1rem);
+  }
+  .priceCopy.priceCopy p {
+    font-size: 1rem;
+  }
+  .priceCopy.priceCopy {
+    margin-bottom: 28px;
+  }
+  .notice {
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+  .cards {
+    grid-template-columns: 100%;
+  }
+  .cards article {
+    padding: 24px;
+  }
+  .pricing:before {
+    height: 345px;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cards article {
+    animation: openPlan 0.57s var(--enter) both;
+  }
+  .cards article:nth-child(2) {
+    animation-delay: 65ms;
+  }
+  .cards article:nth-child(3) {
+    animation-delay: 130ms;
+  }
+  .cards article:nth-child(4) {
+    animation-delay: 195ms;
+  }
+  .bank[data-arrived] .track {
+    animation: draw 0.85s var(--enter) 0.18s both;
+    transform-origin: left;
+  }
+}
+@keyframes openPlan {
+  from {
+    opacity: 0.25;
+    transform: translateY(24px);
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}

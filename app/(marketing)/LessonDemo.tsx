@@ -27,6 +27,7 @@ function Demo({ title }: { title: string }) {
   const [draft, setDraft] = useState({ source, format, index: 0, offset: 0 });
   const [mode, setMode] = useState<'review' | 'edit' | 'preview'>('review');
   const [edits, setEdits] = useState<Record<string, string>>({});
+  const pdf = useRef<HTMLSpanElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const preview = mode === 'preview';
   const base = 'samples.' + draft.source;
@@ -63,20 +64,65 @@ function Demo({ title }: { title: string }) {
     const offset = same ? (draft.offset + draft.index + 1) % questions.length : 0;
     setDraft({ source, format, index: 0, offset });
     setMode('review');
-    sheet.current?.focus();
+    const page = sheet.current;
+    if (!page) return;
+    page.focus({ preventScroll: true });
+    if (
+      !pdf.current ||
+      !page.animate ||
+      !window.matchMedia ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      page.scrollIntoView?.({ block: 'nearest' });
+      return;
+    }
+    const start = pdf.current.getBoundingClientRect();
+    const end = page.getBoundingClientRect();
+    const travel = 'cubic-bezier(.22,1,.36,1)';
+    if (start.top > 0 && end.top < window.innerHeight - 110 && end.left > start.right) {
+      const dx = end.left - start.left + 35;
+      const dy = end.top - start.top + 30;
+      pdf.current.animate(
+        [
+          { transform: 'none' },
+          {
+            transform:
+              'translate(' + dx * 0.5 + 'px,' + (dy * 0.5 - 48) + 'px) rotate(-12deg) scale(1.35)',
+            offset: 0.46,
+          },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.6)', opacity: 0 },
+        ],
+        { duration: 480, easing: 'ease-in-out' },
+      );
+    } else {
+      page.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    page.animate(
+      [
+        { transform: 'translateY(10px) rotate(1.5deg)', opacity: 0.58 },
+        { transform: 'none', opacity: 1 },
+      ],
+      { duration: 520, easing: travel },
+    );
   }
 
   return (
     <section className={styles.studio} id="contoh-hasil" aria-labelledby="demo-heading">
       <div className={styles.wrap}>
-        <h2 id="demo-heading">{title}</h2>
+        <h2 data-reveal id="demo-heading">
+          {title}
+        </h2>
         <div className={styles.workspace}>
           <div className={styles.topics}>
             <label htmlFor="sample-file">{t('demo.choose')}</label>
             <div className={styles.fields}>
               {(['file', 'grade', 'subject'] as const).map((field) => (
                 <div key={field} className={styles.field}>
-                  {field === 'file' && <span aria-hidden>PDF</span>}
+                  {field === 'file' && (
+                    <span ref={pdf} aria-hidden>
+                      PDF
+                    </span>
+                  )}
                   <select
                     id={'sample-' + field}
                     aria-label={t('demo.' + (field === 'file' ? 'choose' : field))}
@@ -116,6 +162,7 @@ function Demo({ title }: { title: string }) {
           </div>
           <div
             className={styles.sheet}
+            data-reveal="paper"
             data-sample-worksheet={preview || undefined}
             tabIndex={-1}
             ref={sheet}

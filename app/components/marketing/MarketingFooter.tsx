@@ -1,5 +1,7 @@
 'use client';
 
+import { isProductPage } from '@/src/lib/marketing/navigation';
+
 import { usePathname } from 'next/navigation';
 import styles from '@/app/(marketing)/home.module.css';
 import Logo from './Logo';
@@ -56,12 +58,14 @@ function FooterColumn({
 
 export default function MarketingFooter() {
   const t = useTranslations('marketing.footer');
-  const home = usePathname() === '/';
+  const productPage = isProductPage(usePathname());
 
   return (
     <footer
       className={
-        home ? styles.footer : 'w-full bg-white border-t border-brand-line pt-12 pb-12 md:pt-16'
+        productPage
+          ? styles.footer
+          : 'w-full bg-white border-t border-brand-line pt-12 pb-12 md:pt-16'
       }
     >
       <div className="w-[90%] md:w-[88%] max-w-[1160px] mx-auto">
@@ -70,7 +74,7 @@ export default function MarketingFooter() {
           <div className="col-span-full md:col-span-6 flex flex-col gap-unit-4">
             <div className="flex items-center gap-2">
               <Logo
-                tone={home ? 'inverse' : 'default'}
+                tone={productPage ? 'inverse' : 'default'}
                 variant="mark"
                 alt=""
                 width={36}

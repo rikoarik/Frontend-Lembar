@@ -96,14 +96,12 @@ describe('marketing routes — baseline', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /Workspace Organisasi untuk Institusi Sekolah/i,
+        name: /Satu ruang untuk semua guru\./i,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Program Sekolah (Pilot)')).toBeInTheDocument();
-    expect(screen.getByText('Konsultasi Kebutuhan')).toBeInTheDocument();
-    expect(
-      screen.getAllByRole('link', { name: 'Diskusikan kebutuhan sekolah' }).length,
-    ).toBeGreaterThan(0);
+    expect(screen.getByText('Coba di satu kelas dulu.')).toBeInTheDocument();
+    expect(screen.getByText('Ceritakan kebutuhan kelas')).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Konsultasi sekolah' }).length).toBeGreaterThan(0);
   });
 
   it('harga page renders plans, transparency note, billing FAQ, popular badge', async () => {
@@ -112,13 +110,13 @@ describe('marketing routes — baseline', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: /Pilih paket yang sesuai dengan cara Anda mengajar\./i,
+        name: /Paket untuk guru dan sekolah\./i,
       }),
     ).toBeInTheDocument();
 
     expect(screen.getByRole('heading', { name: 'Gratis' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Pro' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Plus' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Plus' })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Sekolah & Institusi' })).toBeInTheDocument();
 
     expect(screen.getByRole('heading', { name: 'Pertanyaan umum' })).toBeInTheDocument();
@@ -175,4 +173,55 @@ it('cycles sample questions and keeps the written answer out of print', async ()
   await user.click(demo.getByRole('button', { name: 'Pratinjau' }));
   expect(demo.queryByText(/2\/4 senilai/)).toBeNull();
   expect(demo.getByText(/3. Berapa seperempat/)).toBeVisible();
+});
+
+it('updates the example bank when a teacher selects another grade', async () => {
+  const { default: userEvent } = await import('@testing-library/user-event');
+  const user = userEvent.setup();
+  render(await SchoolPage());
+  expect(screen.getByText('86 soal')).toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Kelas 9' }));
+  expect(screen.getByText('94 soal')).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Kelas 9' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+it('compares only published rows and switches real billing periods', async () => {
+  const { default: userEvent } = await import('@testing-library/user-event');
+  const { default: Catalog } = await import('../(marketing)/harga/PlanCatalog');
+  const user = userEvent.setup();
+  const free = {
+    key: 'free',
+    displayName: 'Free',
+    priceAmount: 0,
+    currency: 'IDR',
+    billingPeriod: null,
+    tokenMonthlyLimit: 1000,
+    features: ['A'],
+  };
+  const month = {
+    ...free,
+    key: 'pro',
+    priceAmount: 100000,
+    billingPeriod: 'monthly' as const,
+    features: ['B'],
+  };
+  const year = {
+    ...month,
+    key: 'plus',
+    priceAmount: 900000,
+    billingPeriod: 'yearly' as const,
+    features: ['C'],
+  };
+  const view = render(<Catalog plans={[]} />);
+  expect(screen.getByText('Harga belum bisa dimuat.')).toBeVisible();
+  expect(screen.queryByRole('table')).toBeNull();
+  view.rerender(<Catalog plans={[free, month]} />);
+  expect(screen.queryByRole('button', { name: 'Tahunan' })).toBeNull();
+  view.rerender(<Catalog plans={[free, month, year]} />);
+  expect(screen.getByRole('columnheader', { name: 'Pro' })).toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Tahunan' }));
+  expect(screen.queryByRole('columnheader', { name: 'Pro' })).toBeNull();
+  expect(screen.getByRole('columnheader', { name: 'Plus' })).toBeVisible();
+  expect(screen.getByRole('columnheader', { name: 'Gratis' })).toBeVisible();
+  expect(screen.getByText('per tahun')).toBeVisible();
 });
