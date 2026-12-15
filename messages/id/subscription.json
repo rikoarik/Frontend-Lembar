@@ -54,7 +54,7 @@
       "priceFromCatalog": "Harga mengikuti katalog aktif",
       "submit": "Lanjutkan ke {plan}",
       "submitBusy": "Memproses…",
-      "qrisNote": "Pembayaran via QRIS. Aman dan instan.",
+      "qrisNote": "Pembayaran online belum tersedia.",
       "error": {
         "notConfigured": "Gateway pembayaran belum aktif. Hubungi tim kami via WhatsApp untuk upgrade manual.",
         "createOrder": "Gagal membuat pesanan. Coba lagi.",
@@ -71,7 +71,7 @@
       "qrAlt": "Kode QRIS pembayaran paket Lembar",
       "totalLabel": "Total pembayaran",
       "expiresAt": "Berlaku hingga {datetime}",
-      "openProvider": "Buka QRIS di Pakasir",
+      "openProvider": "Buka halaman pembayaran",
       "activationNote": "Paket aktif otomatis setelah pembayaran terkonfirmasi."
     },
     "trial": {

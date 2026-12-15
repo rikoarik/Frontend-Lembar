@@ -86,6 +86,15 @@ describe('hidden trial controls - /app/pengaturan/langganan', () => {
     expect(await screen.findByText(/Rp\s?149\.000 \/ bulan/)).toBeInTheDocument();
   });
 
+  it('offers support rather than an unavailable online checkout', async () => {
+    render(<PlanUsageSettingsPage />);
+    expect(await screen.findByRole('link', { name: /hubungi tim via whatsapp/i })).toHaveAttribute(
+      'href',
+      'https://wa.me/6285784255112',
+    );
+    expect(screen.queryByRole('button', { name: /lanjutkan ke/i })).not.toBeInTheDocument();
+  });
+
   it('never calls the removed self-issue endpoint', async () => {
     render(<PlanUsageSettingsPage />);
 
