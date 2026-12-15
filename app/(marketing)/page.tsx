@@ -9,7 +9,7 @@ import JsonLd from '@/app/components/marketing/JsonLd';
 import { publicBrandCopy } from '@/src/lib/marketing/brandCopy';
 import Image from 'next/image';
 import { ArrowRight, ArrowDown, Add } from 'iconsax-react';
-import { LessonDemo } from './LessonDemo';
+import { LessonExample } from './LessonExample';
 import styles from './home.module.css';
 import { marketingMetadata } from '@/src/lib/marketing/marketingMetadata';
 import { fetchPublicPlans } from '@/src/lib/api/plans';
@@ -172,7 +172,7 @@ export default async function LandingPage() {
             </div>
           </div>
         </section>
-        <LessonDemo title={hasBlock('workflow') ? th('demo.title') : th('howTitle')} />
+        <LessonExample title={th('howTitle')} copy={th} />
         <section className={styles.sharing}>
           <div className={styles.wrap}>
             <Image
@@ -232,18 +232,30 @@ export default async function LandingPage() {
                   </article>
                 </div>
               ) : (
-                <p>{th('plansText')}</p>
-              )}
-              <div className={styles.links}>
-                <Link href="/harga" className={styles.textLink}>
-                  {t(plans.length ? 'details' : 'viewPlans')} {arrow}
-                </Link>
-                {!plans.length && (
-                  <Link href="/untuk-sekolah" className={styles.textLink}>
-                    {th('schoolLink')} {arrow}
+                <div className={styles.paths}>
+                  <Link href="/harga">
+                    <span>
+                      {th('teacherLabel')}
+                      {arrow}
+                    </span>
+                    <p>{th('teacherText')}</p>
                   </Link>
-                )}
-              </div>
+                  <Link href="/untuk-sekolah">
+                    <span>
+                      {th('schoolLink')}
+                      {arrow}
+                    </span>
+                    <p>{th('teamText')}</p>
+                  </Link>
+                </div>
+              )}
+              {plans.length > 0 && (
+                <div className={styles.links}>
+                  <Link href="/harga" className={styles.textLink}>
+                    {t('details')} {arrow}
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </section>

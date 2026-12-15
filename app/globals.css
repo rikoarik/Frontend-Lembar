@@ -11,6 +11,7 @@
   --color-home-button: #004937;
   --color-home-mint: #e5f6e9;
   --color-home-lime: #e4fc66;
+  --color-home-faq: #f6f9f6;
   --color-home-ink: #090e0c;
   --color-home-pdf: #c41a20;
   --color-home-border: #c5ceca;
@@ -155,14 +156,5 @@
     width: 100%;
     height: 2px;
     background-color: #0f3d32;
-  }
-}
-
-/* The public demo prints just the student's worksheet. */
-@media print {
-  body:has([data-sample-worksheet]) :is(header, footer, aside, .fixed, button),
-  body:has([data-sample-worksheet]) main > *:not(:has([data-sample-worksheet])),
-  body:has([data-sample-worksheet]) main > div > *:not(:has([data-sample-worksheet])) {
-    display: none !important;
   }
 }

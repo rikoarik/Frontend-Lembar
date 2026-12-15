@@ -47,6 +47,24 @@ for (const route of ROUTES) {
       false,
     );
 
+    const sections = page.locator('main > div > section');
+    await expect(sections.first()).toBeVisible();
+    await expect
+      .poll(() =>
+        sections.evaluateAll((nodes) => {
+          const nav = document.querySelector('header')!.getBoundingClientRect().height;
+          const footer = document.querySelector('footer')!.getBoundingClientRect().height;
+          return Math.max(
+            ...nodes.map((node, i) => {
+              const total =
+                nav + node.getBoundingClientRect().height + (i === nodes.length - 1 ? footer : 0);
+              return Math.abs(total - window.innerHeight);
+            }),
+          );
+        }),
+      )
+      .toBeLessThanOrEqual(1);
+
     const accessibility = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
@@ -67,29 +85,26 @@ for (const route of ROUTES) {
   });
 }
 
-test('home worksheet preview prints only the student copy', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Coba demo' }).click();
-  const demo = page.getByRole('region', { name: 'Coba buat soal.' });
-  await demo.getByLabel('Mata pelajaran').selectOption('math');
-  await demo.getByRole('button', { name: 'Buat draf soal' }).click();
-  await demo.getByRole('button', { name: 'Edit soal' }).click();
-  const editor = demo.getByRole('textbox');
-  const question = 'Pecahan mana yang sama dengan 1/2?';
-  await editor.fill(question);
-  await demo.getByRole('button', { name: 'Pratinjau' }).click();
-  await expect(demo.getByText('Kunci')).toHaveCount(0);
-  await expect(demo.getByRole('button', { name: 'Cetak soal' })).toBeVisible();
-  await page.emulateMedia({ media: 'print' });
-  await expect(page.getByRole('heading', { level: 1 })).toBeHidden();
-  await expect(page.locator('footer')).toBeHidden();
-  await expect(demo.getByText('1. ' + question)).toBeVisible();
-  await expect(demo.getByRole('listitem')).toHaveCount(12);
-  await expect(page.getByRole('button')).toHaveCount(0);
-  await page.emulateMedia({ media: 'screen' });
-  await demo.getByRole('button', { name: 'Kembali' }).click();
-  await demo.getByRole('button', { name: 'Edit soal' }).click();
-  await expect(editor).toHaveValue(question);
+test('home shows a complete lesson in one screen without worksheet controls', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.getByRole('link', { name: 'Lihat contoh' }).click();
+  const example = page.getByRole('region', { name: 'Satu materi, dua jenis soal.' });
+  await expect(
+    example.getByRole('heading', { name: 'Pecahan senilai', exact: true }),
+  ).toBeVisible();
+  await expect(example.locator('button,select,input,textarea')).toHaveCount(0);
+  await expect
+    .poll(() =>
+      example.evaluate((node) => {
+        const rect = node.getBoundingClientRect();
+        const header = document.querySelector('header')!.getBoundingClientRect();
+        return Math.max(
+          Math.abs(rect.top - header.bottom),
+          Math.abs(rect.bottom - window.innerHeight),
+        );
+      }),
+    )
+    .toBeLessThanOrEqual(1);
 });
 
 test('home switches to English on desktop and mobile', async ({ page }) => {
@@ -102,10 +117,8 @@ test('home switches to English on desktop and mobile', async ({ page }) => {
     await page.getByRole('combobox', { name: 'Bahasa', exact: true }).selectOption('en');
   }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('From PDF to quiz.');
-  await page.getByRole('button', { name: 'Edit question' }).click();
-  await expect(page.getByRole('textbox', { name: 'Edit question' })).toHaveValue(
-    'What role does rice play in a food chain?',
-  );
+  await expect(page.getByRole('heading', { name: 'Equivalent fractions' })).toBeVisible();
+  await expect(page.getByText('Which fraction is equal to ½?')).toBeVisible();
 });
 
 test('school bank changes grade and keeps contact accessible with reduced motion', async ({

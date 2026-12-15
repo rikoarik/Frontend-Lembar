@@ -192,8 +192,8 @@
       "body": "AI menyusun draf dari materi Anda. Pilih jenis soal, cek jawabannya, lalu bagikan ke kelas.",
       "primaryCta": "Buat soal gratis",
       "primaryCtaSession": "Buka workspace",
-      "secondaryCta": "Coba demo",
-      "howTitle": "Coba buat soal.",
+      "secondaryCta": "Lihat contoh",
+      "howTitle": "Satu materi, dua jenis soal.",
       "whyTitle": "Pertanyaan umum.",
       "benefits": {
         "0": {
@@ -219,168 +219,27 @@
       "schemaDescription": "Forma Class membantu guru membuat, meninjau, dan membagikan soal dari materi kurikulum atau PDF.",
       "schemaPageName": "Forma Class — Generator Soal AI untuk Guru",
       "more": "Semua pertanyaan",
-      "demo": {
-        "title": "Contoh soal interaktif",
-        "choose": "Contoh materi",
-        "print": "Pratinjau",
-        "name": "Nama",
-        "edit": "Edit pertanyaan",
-        "required": "Pertanyaan perlu diisi.",
-        "key": "Kunci",
-        "back": "Kembali",
-        "reset": "Atur ulang",
-        "student": "Lembar siswa",
-        "teacher": "Draf soal",
-        "printAction": "Cetak soal",
-        "grade": "Kelas",
-        "subject": "Mata pelajaran",
-        "kind": "Jenis soal",
-        "mc": "Pilihan ganda",
-        "essay": "Esai",
-        "make": "Buat draf soal",
-        "prev": "Soal sebelumnya",
-        "next": "Soal berikutnya",
-        "editButton": "Edit soal",
-        "done": "Selesai",
-        "note": "Demo ini memakai contoh materi. Perubahan hanya tersimpan selama halaman terbuka."
-      },
       "schoolLink": "Untuk sekolah",
       "accent": "jadi soal.",
       "shareTitle": "Cetak atau bagikan.",
       "shareText": "Unduh PDF untuk latihan di kelas atau bagikan tautan ujian ke siswa.",
       "shareLink": "Lihat cara membuat soal",
       "plansTitle": "Mengajar sendiri atau bersama tim?",
-      "plansText": "Pilih akun guru untuk kelas Anda atau ruang kerja bersama untuk satu sekolah.",
-      "samples": {
-        "science": {
-          "file": "Ekosistem.pdf",
-          "grade": "Kelas 5",
-          "subject": "IPA",
-          "items": {
-            "0": {
-              "question": "Apa peran padi dalam rantai makanan?",
-              "options": {
-                "0": "Produsen",
-                "1": "Konsumen",
-                "2": "Pengurai",
-                "3": "Pemangsa"
-              },
-              "answer": "Padi adalah produsen karena membuat makanan sendiri melalui fotosintesis."
-            },
-            "1": {
-              "question": "Hewan apa yang memakan daun padi?",
-              "options": {
-                "0": "Elang",
-                "1": "Belalang",
-                "2": "Ular",
-                "3": "Katak"
-              },
-              "answer": "Belalang memakan daun padi dan berperan sebagai konsumen tingkat pertama."
-            },
-            "2": {
-              "question": "Apa sumber energi utama bagi padi?",
-              "options": {
-                "0": "Air",
-                "1": "Tanah",
-                "2": "Matahari",
-                "3": "Angin"
-              },
-              "answer": "Padi menggunakan energi cahaya matahari untuk berfotosintesis."
-            },
-            "3": {
-              "question": "Apa peran jamur saat jerami membusuk?",
-              "options": {
-                "0": "Produsen",
-                "1": "Pemangsa",
-                "2": "Penyerbuk",
-                "3": "Pengurai"
-              },
-              "answer": "Jamur menguraikan jerami dan mengembalikan unsur hara ke tanah."
-            },
-            "4": {
-              "question": "Apa yang bisa terjadi jika jumlah katak di sawah berkurang?",
-              "options": {
-                "0": "Belalang bertambah",
-                "1": "Belalang punah",
-                "2": "Padi berhenti tumbuh",
-                "3": "Ular kehilangan semua makanan"
-              },
-              "answer": "Jumlah belalang bisa bertambah karena lebih sedikit katak yang memangsanya."
-            }
-          }
-        },
-        "math": {
-          "file": "Pecahan.pdf",
-          "grade": "Kelas 4",
-          "subject": "Matematika",
-          "items": {
-            "0": {
-              "question": "Pecahan mana yang senilai dengan setengah?",
-              "options": {
-                "0": "1/4",
-                "1": "1/3",
-                "2": "2/4",
-                "3": "3/4"
-              },
-              "answer": "2/4 senilai dengan 1/2 karena pembilang dan penyebutnya bisa dibagi dua."
-            },
-            "1": {
-              "question": "Berapa hasil penjumlahan 1/4 dan 2/4?",
-              "options": {
-                "0": "2/8",
-                "1": "3/4",
-                "2": "3/8",
-                "3": "1/4"
-              },
-              "answer": "Dengan penyebut yang sama, jumlahkan pembilangnya. Hasilnya 3/4."
-            },
-            "2": {
-              "question": "Berapa seperempat dari 12 jeruk?",
-              "options": {
-                "0": "2 jeruk",
-                "1": "4 jeruk",
-                "2": "6 jeruk",
-                "3": "3 jeruk"
-              },
-              "answer": "Bagilah 12 jeruk menjadi empat kelompok sama besar. Tiap kelompok berisi 3 jeruk."
-            }
-          }
-        },
-        "language": {
-          "file": "Kata sifat.pdf",
-          "grade": "Kelas 3",
-          "subject": "Bahasa Indonesia",
-          "items": {
-            "0": {
-              "question": "Manakah kata sifat dalam kalimat “Langit tampak cerah”?",
-              "options": {
-                "0": "Cerah",
-                "1": "Langit",
-                "2": "Tampak"
-              },
-              "answer": "Kata “cerah” menerangkan keadaan langit."
-            },
-            "1": {
-              "question": "Apa lawan kata “tinggi”?",
-              "options": {
-                "0": "Besar",
-                "1": "Rendah",
-                "2": "Luas"
-              },
-              "answer": "Lawan kata “tinggi” adalah “rendah”."
-            },
-            "2": {
-              "question": "Kata mana yang menggambarkan rasa mangga?",
-              "options": {
-                "0": "Buah",
-                "1": "Jatuh",
-                "2": "Manis"
-              },
-              "answer": "Kata “manis” menggambarkan rasa mangga."
-            }
-          }
-        }
-      }
+      "example": {
+        "intro": "Dari satu halaman tentang pecahan senilai, Forma Class menyusun soal pilihan ganda dan esai.",
+        "diagram": "Setengah lingkaran sama luasnya dengan dua perempat lingkaran.",
+        "subject": "Matematika · Kelas 4",
+        "topic": "Pecahan senilai",
+        "choice": "Pilihan ganda",
+        "question": "Pecahan mana yang senilai dengan ½?",
+        "key": "Kunci jawaban",
+        "essay": "Esai",
+        "prompt": "Mengapa ½ dan 2/4 punya nilai yang sama?",
+        "answer": "Kalikan pembilang dan penyebut ½ dengan 2. Hasilnya 2/4 dan nilainya tetap sama."
+      },
+      "teacherLabel": "Untuk guru",
+      "teacherText": "Susun soal dari materi yang Anda ajarkan di kelas.",
+      "teamText": "Kelola bank soal dan format ujian bersama guru lain."
     },
     "generator": {
       "meta": {
