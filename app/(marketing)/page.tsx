@@ -217,9 +217,7 @@ export default async function LandingPage() {
       </div>
       <div className="grid gap-4 p-4 sm:p-6">
         <div className="rounded-lg border border-brand-line bg-brand-paper p-4">
-          <p className="text-caption font-semibold text-brand-sage">
-            {th('preview.sourceLabel')}
-          </p>
+          <p className="text-caption font-semibold text-brand-sage">{th('preview.sourceLabel')}</p>
           <p className="mt-1 text-body-sm font-semibold">{th('preview.source')}</p>
         </div>
         <div className="rounded-lg border border-brand-line p-4 sm:p-5">
@@ -227,9 +225,7 @@ export default async function LandingPage() {
             <p className="text-caption font-semibold text-brand-sage">
               {th('preview.questionLabel')}
             </p>
-            <span className="text-caption text-brand-ink-muted">
-              {th('preview.questionType')}
-            </span>
+            <span className="text-caption text-brand-ink-muted">{th('preview.questionType')}</span>
           </div>
           <p className="mt-3 text-body-default font-semibold">{th('preview.question')}</p>
           <ol className="mt-4 grid gap-2 text-body-sm">
@@ -335,7 +331,9 @@ export default async function LandingPage() {
                   <h2 className="mb-2 text-body-default font-semibold text-brand-ink">
                     {th(`features.${index}.title`)}
                   </h2>
-                  <p className="text-body-sm text-brand-ink-muted">{th(`features.${index}.body`)}</p>
+                  <p className="text-body-sm text-brand-ink-muted">
+                    {th(`features.${index}.body`)}
+                  </p>
                 </article>
               ))}
             </div>
@@ -365,9 +363,7 @@ export default async function LandingPage() {
                     <h3 className="mb-2 text-body-default font-semibold text-brand-ink">
                       {th(`steps.${index}.title`)}
                     </h3>
-                    <p className="text-body-sm text-brand-ink-muted">
-                      {th(`steps.${index}.body`)}
-                    </p>
+                    <p className="text-body-sm text-brand-ink-muted">{th(`steps.${index}.body`)}</p>
                   </article>
                 ))}
               </div>

@@ -120,15 +120,21 @@ function WorkflowBlock({ block }: { block: MarketingBlock }) {
             {publicBrandCopy(block.eyebrow)}
           </p>
         )}
-        {block.heading && <h2 className="text-h2 font-bold mb-4">{publicBrandCopy(block.heading)}</h2>}
-        {block.body && <p className="text-body-default opacity-80 mb-10">{publicBrandCopy(block.body)}</p>}
+        {block.heading && (
+          <h2 className="text-h2 font-bold mb-4">{publicBrandCopy(block.heading)}</h2>
+        )}
+        {block.body && (
+          <p className="text-body-default opacity-80 mb-10">{publicBrandCopy(block.body)}</p>
+        )}
         {block.items && block.items.length > 0 && (
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
             {block.items.map((item, i) => (
               <li key={item.id} className="flex flex-col gap-2">
                 <span className="text-caption font-medium opacity-50">0{i + 1}</span>
                 <h3 className="text-body-default font-semibold">{publicBrandCopy(item.title)}</h3>
-                {item.body && <p className="text-body-sm opacity-70">{publicBrandCopy(item.body)}</p>}
+                {item.body && (
+                  <p className="text-body-sm opacity-70">{publicBrandCopy(item.body)}</p>
+                )}
               </li>
             ))}
           </ol>
@@ -152,8 +158,12 @@ function GenericItemsBlock({ block }: { block: MarketingBlock }) {
             {publicBrandCopy(block.eyebrow)}
           </p>
         )}
-        {block.heading && <h2 className="text-h2 font-bold mb-4">{publicBrandCopy(block.heading)}</h2>}
-        {block.body && <p className="text-body-default opacity-80 mb-10">{publicBrandCopy(block.body)}</p>}
+        {block.heading && (
+          <h2 className="text-h2 font-bold mb-4">{publicBrandCopy(block.heading)}</h2>
+        )}
+        {block.body && (
+          <p className="text-body-default opacity-80 mb-10">{publicBrandCopy(block.body)}</p>
+        )}
         {block.items && block.items.length > 0 && (
           <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 list-none">
             {block.items.map((item: MarketingBlockItem) => (
@@ -162,7 +172,9 @@ function GenericItemsBlock({ block }: { block: MarketingBlock }) {
                 className="rounded-lg border border-brand-line bg-brand-paper p-6 flex flex-col gap-2 text-brand-ink"
               >
                 <h3 className="text-body-default font-semibold">{publicBrandCopy(item.title)}</h3>
-                {item.body && <p className="text-body-sm opacity-70">{publicBrandCopy(item.body)}</p>}
+                {item.body && (
+                  <p className="text-body-sm opacity-70">{publicBrandCopy(item.body)}</p>
+                )}
                 {item.cta && <CtaLink cta={item.cta} />}
               </li>
             ))}
@@ -187,13 +199,19 @@ function FaqBlock({ block }: { block: MarketingBlock }) {
             {publicBrandCopy(block.eyebrow)}
           </p>
         )}
-        {block.heading && <h2 className="text-h2 font-bold mb-8">{publicBrandCopy(block.heading)}</h2>}
+        {block.heading && (
+          <h2 className="text-h2 font-bold mb-8">{publicBrandCopy(block.heading)}</h2>
+        )}
         {block.items && block.items.length > 0 && (
           <dl className="divide-y divide-brand-line">
             {block.items.map((item: MarketingBlockItem) => (
               <div key={item.id} className="py-5">
-                <dt className="text-body-default font-semibold mb-2">{publicBrandCopy(item.title)}</dt>
-                {item.body && <dd className="text-body-sm opacity-70">{publicBrandCopy(item.body)}</dd>}
+                <dt className="text-body-default font-semibold mb-2">
+                  {publicBrandCopy(item.title)}
+                </dt>
+                {item.body && (
+                  <dd className="text-body-sm opacity-70">{publicBrandCopy(item.body)}</dd>
+                )}
               </div>
             ))}
           </dl>
@@ -217,9 +235,13 @@ function FinalCtaBlock({ block }: { block: MarketingBlock }) {
             {publicBrandCopy(block.eyebrow)}
           </p>
         )}
-        {block.heading && <h2 className="text-h2 font-bold mb-4">{publicBrandCopy(block.heading)}</h2>}
+        {block.heading && (
+          <h2 className="text-h2 font-bold mb-4">{publicBrandCopy(block.heading)}</h2>
+        )}
         {block.body && (
-          <p className="text-body-default opacity-80 mb-8 max-w-xl mx-auto">{publicBrandCopy(block.body)}</p>
+          <p className="text-body-default opacity-80 mb-8 max-w-xl mx-auto">
+            {publicBrandCopy(block.body)}
+          </p>
         )}
         <CtaList ctas={block.ctas} />
       </div>

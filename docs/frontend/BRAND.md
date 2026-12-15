@@ -22,16 +22,16 @@ Do not add gradients, rotate, stretch or recolor arbitrarily. The SVG wordmark i
 
 ## Core palette
 
-| Token | Value | Use |
-| --- | --- | --- |
-| Forest | `#0F3D32` | Logo, primary action, headings |
-| Sage | `#2F6B58` | Secondary accent, focus |
-| Moss | `#A8C7A1` | Secondary logo, illustration |
-| Cream | `#F5F2E9` | Main background |
-| Paper | `#FFFFFF` | Raised panels |
-| Ink | `#0F172A` | Primary text |
-| Forest hover | `#0B2F26` | Hover |
-| Forest soft | `#E5EDE0` | Selection |
+| Token        | Value     | Use                            |
+| ------------ | --------- | ------------------------------ |
+| Forest       | `#0F3D32` | Logo, primary action, headings |
+| Sage         | `#2F6B58` | Secondary accent, focus        |
+| Moss         | `#A8C7A1` | Secondary logo, illustration   |
+| Cream        | `#F5F2E9` | Main background                |
+| Paper        | `#FFFFFF` | Raised panels                  |
+| Ink          | `#0F172A` | Primary text                   |
+| Forest hover | `#0B2F26` | Hover                          |
+| Forest soft  | `#E5EDE0` | Selection                      |
 
 Semantic danger, warning, success and info colors remain distinct. Use Forest or Ink on Moss or Cream; use white on Forest. Keep Tailwind and CSS tokens synchronized.
 
