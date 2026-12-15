@@ -93,10 +93,11 @@ describe('BFF origin protection', () => {
   });
 
   it('allows same-origin API writes and non-browser API requests', () => {
-    for (const headers of [
+    const cases: HeadersInit[] = [
       { origin: 'https://app.example.test', 'sec-fetch-site': 'same-origin' },
       {},
-    ]) {
+    ];
+    for (const headers of cases) {
       const response = proxy(
         new NextRequest('https://app.example.test/v1/auth/login', {
           method: 'POST',
