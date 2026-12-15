@@ -1,0 +1,126 @@
+name: Connected browser and API E2E
+
+on:
+  push:
+    branches: ['qa/connected-e2e']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lembar_test
+          POSTGRES_PASSWORD: lembar_test
+          POSTGRES_DB: lembar_test
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U lembar_test -d lembar_test"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: frontend
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rikoarik/Backend-Lembar
+          ref: '46d38a63fadd8092e021f81fd283f4ae37fe318d'
+          path: backend
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.2
+      - name: Install and build backend
+        working-directory: backend
+        run: |
+          npm exec --yes --package=pnpm@11.14.0 -- pnpm install --frozen-lockfile
+          npm exec --yes --package=pnpm@11.14.0 -- pnpm run build
+      - name: Prepare isolated database
+        working-directory: backend
+        env:
+          DATABASE_URL: postgres://lembar_test:lembar_test@127.0.0.1:55432/lembar_test
+        run: node scripts/prepare-test-db.mjs
+      - name: Install frontend and Chromium
+        working-directory: frontend
+        run: |
+          npm exec --yes --package=pnpm@9.15.0 -- pnpm install --frozen-lockfile
+          npm exec --yes --package=pnpm@9.15.0 -- pnpm exec playwright install --with-deps chromium
+      - name: Build frontend with live local API origin
+        working-directory: frontend
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          NEXT_OUTPUT_MODE: server
+          NEXT_PUBLIC_APP_ENV: production
+          NEXT_PUBLIC_APP_URL: http://localhost:3100
+          NEXT_PUBLIC_SITE_URL: http://localhost:3100
+          NEXT_PUBLIC_API_BASE_URL: /v1
+          NEXT_PUBLIC_API_MODE: live
+          BACKEND_API_BASE_URL: http://127.0.0.1:4000
+          NEXT_PUBLIC_ANALYTICS_ENABLED: 'false'
+        run: npm exec --yes --package=pnpm@9.15.0 -- pnpm run build
+      - name: Start API, worker, frontend and execute E2E
+        shell: bash
+        env:
+          DATABASE_URL: postgres://lembar_test:lembar_test@127.0.0.1:55432/lembar_test
+          DATABASE_REQUIRED: 'true'
+          APP_ENV: test
+          JWT_SECRET: qa-only-disposable-signing-key-2f95a704
+          API_PORT: '4000'
+          API_HOST: 127.0.0.1
+          PUBLIC_APP_URL: http://localhost:3100
+          CORS_ALLOWED_ORIGINS: http://localhost:3100
+          TURNSTILE_ENFORCED: 'false'
+          AI_DRIVER: mock
+          STORAGE_DRIVER: local
+          PDF_RENDERER: stub
+          LOG_LEVEL: silent
+          NEXT_TELEMETRY_DISABLED: '1'
+          NEXT_OUTPUT_MODE: server
+          NEXT_PUBLIC_APP_ENV: production
+          NEXT_PUBLIC_APP_URL: http://localhost:3100
+          NEXT_PUBLIC_SITE_URL: http://localhost:3100
+          NEXT_PUBLIC_API_BASE_URL: /v1
+          NEXT_PUBLIC_API_MODE: live
+          BACKEND_API_BASE_URL: http://127.0.0.1:4000
+          NEXT_PUBLIC_ANALYTICS_ENABLED: 'false'
+        run: |
+          set -euo pipefail
+          export STORAGE_LOCAL_ROOT="$RUNNER_TEMP/qa-storage"
+          mkdir -p "$STORAGE_LOCAL_ROOT"
+          cp frontend/scripts/qa/worker-fixture.mjs backend/qa-worker-fixture.mjs
+          (cd backend && NODE_ENV=test exec node dist/bootstrap/api.js) > "$RUNNER_TEMP/qa-api.log" 2>&1 &
+          api_pid=$!
+          (cd backend && NODE_ENV=test exec node --import ./qa-worker-fixture.mjs dist/bootstrap/worker.js) > "$RUNNER_TEMP/qa-worker.log" 2>&1 &
+          worker_pid=$!
+          (cd frontend && NODE_ENV=production exec node node_modules/next/dist/bin/next start -p 3100 -H 127.0.0.1) > "$RUNNER_TEMP/qa-frontend.log" 2>&1 &
+          frontend_pid=$!
+          trap 'kill "$api_pid" "$worker_pid" "$frontend_pid" 2>/dev/null || true' EXIT
+          for endpoint in http://127.0.0.1:4000/health http://localhost:3100/masuk; do
+            ready=0
+            for i in $(seq 1 90); do
+              if curl -fsS --max-time 2 "$endpoint" >/dev/null; then ready=1; break; fi
+              sleep 1
+            done
+            if [ "$ready" != 1 ]; then echo "Local service failed readiness: $endpoint"; exit 1; fi
+          done
+          kill -0 "$worker_pid"
+          cd frontend
+          npm exec --yes --package=pnpm@9.15.0 -- pnpm exec playwright test --config=playwright.connected.config.ts
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: connected-e2e-failures
+          path: frontend/test-results/**/*.png
+          retention-days: 3
+          if-no-files-found: ignore
