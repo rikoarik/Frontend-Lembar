@@ -1,6 +1,8 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { Spinner } from '@/app/components/ui/Spinner';
 
 type GoogleAuthButtonProps = {
   intent: 'masuk' | 'daftar';
@@ -27,19 +29,53 @@ function GoogleMark() {
 }
 
 export default function GoogleAuthButton({ intent }: GoogleAuthButtonProps) {
+  const t = useTranslations('auth');
   const [message, setMessage] = useState<string>();
-  const label = intent === 'masuk' ? 'Masuk dengan Google' : 'Daftar dengan Google';
+  const [busy, setBusy] = useState(false);
+  const label = intent === 'masuk' ? t('google.signIn') : t('google.signUp');
+
+  const onClick = async () => {
+    setBusy(true);
+    setMessage(undefined);
+    try {
+      const response = await fetch('/v1/auth/google/url', {
+        method: 'GET',
+        credentials: 'include',
+      });
+      const payload = await response.json().catch(() => null);
+      if (!response.ok || !payload?.url) {
+        setMessage(payload?.error?.message || t('google.notReady'));
+        setBusy(false);
+        return;
+      }
+      window.location.href = payload.url as string;
+    } catch {
+      setMessage(t('google.network'));
+      setBusy(false);
+    }
+  };
 
   return (
     <div className="flex flex-col gap-2">
       <button
         type="button"
-        onClick={() => setMessage('Google akan aktif setelah backend autentikasi tersedia.')}
+        onClick={() => void onClick()}
+        disabled={busy}
+        aria-busy={busy}
         aria-describedby={message ? `google-${intent}-status` : undefined}
-        className="flex h-11 w-full items-center justify-center gap-3 rounded-md border border-border-subtle bg-paper px-4 font-label-semibold text-label-semibold text-ink transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/30 active:bg-surface-container"
+        className="flex h-11 w-full items-center justify-center gap-3 rounded-md border border-border-subtle bg-paper px-4 font-label-semibold text-label-semibold text-ink transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/30 active:bg-surface-container disabled:opacity-60"
       >
-        <GoogleMark />
-        {label}
+        {busy ? (
+          <>
+            <Spinner size="sm" className="text-ink opacity-80" />
+            <span>{t('google.connecting')}</span>
+          </>
+        ) : (
+          <>
+            <GoogleMark />
+            <span>{label}</span>
+          </>
+        )}
       </button>
       {message ? (
         <p

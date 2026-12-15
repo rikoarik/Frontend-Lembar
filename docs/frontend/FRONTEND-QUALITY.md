@@ -96,6 +96,39 @@ The CI workflow is defined in `.github/workflows/ci.yml` and runs the gates list
 Playwright smoke is gated on the static-and-build job so flaky browser runs do not hide
 real failures.
 
+### Lint entry point — `eslint .`, never `next lint`
+
+Next.js 16 **removed** the `next lint` command
+(`node_modules/next/dist/docs/01-app/03-api-reference/05-config/03-eslint.md` → "next lint
+removal"). Worse, the removal is silent: `next lint` resolves `lint` as a project directory
+and exits **0**, so a script calling it looks green while nothing is linted.
+
+The gate is therefore the ESLint CLI directly:
+
+```bash
+pnpm lint     # → eslint .
+```
+
+`eslint.config.mjs` is a flat config that layers two entry points from `eslint-config-next`:
+
+| Layer                                | Why it is required                                                                  |
+| ------------------------------------ | ----------------------------------------------------------------------------------- |
+| `eslint-config-next/core-web-vitals` | Next.js, React, React-Hooks and `jsx-a11y` rules; Web-Vitals rules as **errors**    |
+| `eslint-config-next/typescript`      | `@typescript-eslint/recommended` — unused vars, explicit `any`, `require()` imports |
+
+The bare `eslint-config-next` entry point enables **zero** `@typescript-eslint` rules, so
+omitting the `/typescript` layer silently disables the whole TypeScript rule class. CommonJS
+build config (`*.cjs`, `tailwind.config.js`, `postcss.config.js`) turns
+`@typescript-eslint/no-require-imports` off — `require()` is correct there.
+
+`@typescript-eslint/no-explicit-any` and `no-unused-vars` are held at `warn` to keep the
+existing baseline from blocking the gate; promoting them to `error` is a follow-up cleanup,
+not a reason to drop the layer.
+
+`scripts/__tests__/ci-gates.test.ts` is the regression gate: it fails if `next lint` returns
+to any script or workflow, if either config layer is removed, or if the CI workflow stops
+gating `pull_request` to `dev`.
+
 ### Local-equivalent commands
 
 Run each gate locally with the script under `scripts/gates/`. They mirror what CI executes
@@ -109,11 +142,46 @@ so a failing CI job is reproducible on a developer machine.
 ./scripts/gates/test.sh           # pnpm run test  (vitest run)
 ./scripts/gates/build.sh          # pnpm run build (next build)
 ./scripts/gates/secret-scan.sh    # gitleaks detect (skips if gitleaks absent)
+./scripts/gates/no-hardcoded-copy.sh  # pnpm run i18n:no-hardcoded-copy
 ./scripts/gates/playwright-smoke.sh   # pnpm exec playwright test
 ```
 
-Vitest is configured via `vitest.config.ts` (jsdom, globals, `vitest.setup.ts`, excludes
+Vitest is configured via `vitest.config.mts` (jsdom, globals, `vitest.setup.ts`, excludes
 `scripts/gates/**` so Playwright specs are not picked up by unit tests).
+
+### i18n gate — no new hard-coded copy (FE-I18N-07)
+
+`scripts/gates/no-hardcoded-copy.ts` (npm: `pnpm run i18n:no-hardcoded-copy`, wired into
+`pnpm run check` and the CI `static-and-build` job) parses the migrated surfaces with the
+TypeScript AST and fails on Indonesian copy written inline instead of read through `next-intl`:
+
+- `jsx-text` — a JSX text node with Indonesian words, e.g. `<p>Simpan perubahan</p>`.
+- `jsx-attribute` — `placeholder` / `aria-label` / `title` / `alt` / `aria-description` on an
+  intrinsic element, e.g. `<input placeholder="Nama siswa" />`.
+
+Configuration is data, not code: `scripts/gates/no-hardcoded-copy.config.json` holds
+
+- `surfaces` — directories whose copy already goes through `next-intl`. Add a path once its
+  namespace is filled and its literals are migrated.
+- `exceptions` — the explicit baseline: literals present when the gate landed that are not
+  migrated yet. A finding matches only on the exact `file` + normalized `text` pair, so renaming
+  or rewording a string still trips the gate. Prune entries as the migrations land.
+
+Never flagged: Material Symbols glyph hosts (`className` contains `material-symbols`), the
+`lembar` wordmark (identical in both locales), identifiers, e-mails, URLs and numeric labels.
+Indonesian detection uses a marker vocabulary derived from `messages/id/*.json` words absent from
+`messages/en/*.json`, so English-only copy (`Review`, `PDF`) is not flagged. Refresh the marker
+list when a namespace introduces new vocabulary.
+
+Flags: `--json` (machine-readable report), `--list` (show allowed findings), `--strict` (stale
+exceptions also fail), `--root DIR`, `--config FILE`. Unmatched baseline entries are printed as
+`stale exception` warnings so the list stays honest.
+
+```bash
+pnpm run i18n:no-hardcoded-copy            # exit 1 on any new literal
+pnpm run i18n:no-hardcoded-copy -- --list  # also list the baselined literals
+pnpm run i18n:no-hardcoded-copy -- --strict  # fail on stale exceptions too
+```
 
 Playwright is configured via `playwright.config.ts`:
 

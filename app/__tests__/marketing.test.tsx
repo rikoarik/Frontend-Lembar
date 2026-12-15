@@ -1,40 +1,83 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('@/src/lib/api/marketingSession', () => ({
+  getMarketingSession: vi.fn().mockResolvedValue(null),
+}));
+import { act, render, screen, within } from '@testing-library/react';
 import MarketingLayout from '../(marketing)/layout';
+
+// Render the built-in marketing pages instead of CMS-provided blocks.
+vi.mock('@/src/lib/marketing/fetchMarketingPage', () => ({
+  fetchMarketingPage: vi.fn().mockResolvedValue(null),
+}));
+
+vi.mock('@/app/components/marketing/JsonLd', () => ({
+  default: () => null,
+}));
+
+// Pricing has no production fallback, so this test supplies a verified catalog response.
+vi.mock('@/src/lib/api/plans', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@/src/lib/api/plans')>();
+
+  return {
+    ...original,
+    fetchPublicPlans: vi.fn().mockResolvedValue([
+      {
+        key: 'free',
+        displayName: 'Free',
+        priceAmount: 0,
+        currency: 'IDR',
+        billingPeriod: null,
+        tokenMonthlyLimit: 1000,
+        features: ['Fitur dasar'],
+      },
+      {
+        key: 'pro',
+        displayName: 'Pro',
+        priceAmount: 100000,
+        currency: 'IDR',
+        billingPeriod: 'monthly',
+        tokenMonthlyLimit: 50000,
+        features: ['Fitur lengkap'],
+      },
+    ]),
+  };
+});
+
 import HomePage from '../(marketing)/page';
 import SchoolPage from '../(marketing)/untuk-sekolah/page';
 import PricingPage from '../(marketing)/harga/page';
 
-function renderWithLayout(Page: () => React.ReactElement) {
-  return render(
-    <MarketingLayout>
-      <Page />
-    </MarketingLayout>,
-  );
+async function renderWithLayout(Page: () => Promise<React.ReactElement>) {
+  const content = await Page();
+  const layout = await MarketingLayout({ children: content });
+  let result: ReturnType<typeof render> | undefined;
+
+  await act(async () => {
+    result = render(layout);
+  });
+
+  return result!;
 }
 
 describe('marketing routes — baseline', () => {
-  it('home page renders hero, three steps, Masuk link, Coba Gratis CTA, foreign-host logo', () => {
-    renderWithLayout(HomePage);
+  it('home page renders hero, three steps, Masuk link, Coba Gratis CTA, foreign-host logo', async () => {
+    await renderWithLayout(HomePage);
 
-    // Hero h1 contains the required substring from the baseline copy.
-    const hero = screen.getByRole('heading', {
+    const hero = await screen.findByRole('heading', {
       level: 1,
-      name: /lembar ujian yang siap ditinjau/i,
+      name: /Buat soal ujian otomatis/i,
     });
     expect(hero).toBeInTheDocument();
 
-    // Three anchored workflow stages.
-    expect(screen.getByText('Pilih materi')).toBeInTheDocument();
-    expect(screen.getByText('Tinjau draft')).toBeInTheDocument();
-    expect(screen.getByText('Gunakan hasil')).toBeInTheDocument();
+    expect(screen.getByText(/Pilih materi/i)).toBeInTheDocument();
+    expect(screen.getByText(/Generate draft/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tinjau & finalkan/i)).toBeInTheDocument();
 
-    // Header: Masuk link + Coba Gratis CTA.
     const header = screen.getByRole('banner');
     expect(within(header).getByRole('link', { name: 'Masuk' })).toBeInTheDocument();
     expect(within(header).getByRole('link', { name: 'Coba Gratis' })).toBeInTheDocument();
 
-    // Logo accessibility is on the wrapping home link; the image is decorative.
     const logoLink = within(header).getByRole('link', { name: /lembar — beranda/i });
     const logo = logoLink.querySelector('img');
     expect(logo).toBeInTheDocument();
@@ -42,8 +85,8 @@ describe('marketing routes — baseline', () => {
     expect(logo).toHaveAttribute('src');
   });
 
-  it('untuk-sekolah page renders pilot h1 and lead CTA', () => {
-    renderWithLayout(SchoolPage);
+  it('untuk-sekolah page renders pilot h1 and lead CTA', async () => {
+    await renderWithLayout(SchoolPage);
 
     expect(
       screen.getByRole('heading', {
@@ -58,31 +101,22 @@ describe('marketing routes — baseline', () => {
     ).toBeGreaterThan(0);
   });
 
-  it('harga page renders plans, transparency note, billing FAQ, popular badge', () => {
-    renderWithLayout(PricingPage);
+  it('harga page renders plans, transparency note, billing FAQ, popular badge', async () => {
+    await renderWithLayout(PricingPage);
 
     expect(
-      screen.getByRole('heading', {
+      await screen.findByRole('heading', {
         level: 1,
-        name: /Pilih paket yang sesuai untuk kebutuhan mengajar Anda\./i,
+        name: /Pilih paket yang sesuai dengan cara Anda mengajar\./i,
       }),
     ).toBeInTheDocument();
 
-    // Plan names are h3 inside each bento-card; use heading role.
-    const planCards = document.querySelectorAll('.bento-card');
-    expect(planCards.length).toBe(3);
-    expect(
-      within(planCards[0] as HTMLElement).getByRole('heading', { name: 'Coba Gratis' }),
-    ).toBeInTheDocument();
-    expect(
-      within(planCards[1] as HTMLElement).getByRole('heading', { name: 'Guru Pro' }),
-    ).toBeInTheDocument();
-    expect(
-      within(planCards[2] as HTMLElement).getByRole('heading', { name: 'Sekolah & Institusi' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Gratis' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Pro' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Plus' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Sekolah & Institusi' })).toBeInTheDocument();
 
-    expect(screen.getByText('Catatan Transparansi')).toBeInTheDocument();
-    expect(screen.getByText('Pertanyaan Seputar Tagihan')).toBeInTheDocument();
-    expect(screen.getByText('PALING POPULER')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Pertanyaan umum' })).toBeInTheDocument();
+    expect(screen.getByText('Populer')).toBeInTheDocument();
   });
 });

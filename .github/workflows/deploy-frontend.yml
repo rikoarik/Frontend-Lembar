@@ -1,0 +1,84 @@
+name: Deploy Frontend to VPS
+
+# Triggered on push to dev (NOT workflow_run): a `workflow_run` workflow only
+# fires if its file exists on the DEFAULT branch (main), and this file lives on
+# dev only — that is why the deploy silently stopped firing after 2026-08-23.
+# The gate below polls the ci run for the pushed SHA and refuses to deploy
+# unless it concluded successfully, preserving the "deploy verified commits
+# only" guarantee.
+
+on:
+  push:
+    branches: [dev]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: deploy-frontend-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Wait for ci to pass on this commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          i=0
+          while [ "$i" -lt 60 ]; do
+            i=$((i + 1))
+            # A transient API/TLS failure must not abort the gate: treat it as
+            # "not known yet" and retry, otherwise a blip fails the deploy.
+            if state=$(gh api \
+              "repos/${REPO}/actions/workflows/ci.yml/runs?head_sha=${SHA}&per_page=1" \
+              --jq 'if (.workflow_runs | length) == 0 then "none"
+                    else (.workflow_runs[0].status + "/" + (.workflow_runs[0].conclusion // "pending")) end' 2>/dev/null); then
+              echo "attempt ${i}: ci=${state}"
+              case "$state" in
+                completed/success) echo "ci passed for ${SHA}"; exit 0 ;;
+                completed/*) echo "ci concluded '${state#completed/}' for ${SHA} — refusing to deploy"; exit 1 ;;
+              esac
+            else
+              echo "attempt ${i}: ci lookup failed (transient), retrying"
+            fi
+            sleep 20
+          done
+          echo "timed out waiting for ci on ${SHA}"
+          exit 1
+
+      - name: Deploy verified commit
+        env:
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          # The self-hosted runner executes as root with no HOME in its
+          # environment, so git cannot read /root/.gitconfig, rejects the
+          # hermes-owned checkout as "dubious ownership", and has no ssh key
+          # for the origin remote; pm2 would also attach to root's daemon
+          # instead of the one serving app.lembar.web.id. Deploy as the owner.
+          sudo -u hermes -H env TARGET_SHA="${TARGET_SHA}" bash -lc '
+            set -eu
+            cd /home/hermes/Projects/Frontend-Lembar
+            git fetch origin dev
+            git checkout -B dev "${TARGET_SHA}"
+            pnpm install --frozen-lockfile
+            pnpm run build
+            pm2 restart lembar-frontend --update-env
+            # The restart returns before Next is listening, so poll instead of
+            # curl-ing once and failing on a connection refused.
+            for attempt in $(seq 1 30); do
+              if curl --fail --silent --show-error http://127.0.0.1:3000/ >/dev/null 2>&1; then
+                echo "deployed ${TARGET_SHA} (healthy after ${attempt} attempt(s))"
+                exit 0
+              fi
+              sleep 2
+            done
+            echo "app did not become healthy on :3000 after restart"
+            exit 1
+          '

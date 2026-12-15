@@ -1,6 +1,6 @@
 export type WorkspaceKind = 'personal' | 'school';
 
-export type ActiveRole = 'teacher' | 'school_admin' | 'superadmin';
+export type ActiveRole = 'teacher' | 'subscriber' | 'school_admin' | 'superadmin';
 
 export type LoginInput = {
   identifier: string;
@@ -32,6 +32,7 @@ export type AuthSuccessPayload = {
   workspaceId: string;
   workspaceKind: WorkspaceKind;
   activeRole: ActiveRole;
+  homePath?: string;
 };
 
 export type InvitationStatus = 'pending' | 'expired' | 'revoked' | 'invalid';
@@ -40,4 +41,6 @@ export type InvitationPreview = {
   status: InvitationStatus;
   schoolName?: string;
   email?: string;
+  role?: string;
+  expiresAt?: string;
 };

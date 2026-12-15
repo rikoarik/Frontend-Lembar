@@ -1,3 +1,5 @@
+import createNextIntlPlugin from 'next-intl/plugin';
+
 function apiOrigin(value) {
   if (!value || value.startsWith('/')) return null;
   try {
@@ -8,7 +10,15 @@ function apiOrigin(value) {
 }
 
 const isDev = process.env.NODE_ENV === 'development';
-const connectSrc = ["connect-src 'self'", apiOrigin(process.env.NEXT_PUBLIC_API_BASE_URL)]
+const isStandaloneBuild = process.env.NEXT_OUTPUT_MODE !== 'server';
+const shouldUpgradeInsecureRequests =
+  process.env.VERCEL === '1' || process.env.NEXT_PUBLIC_APP_URL?.startsWith('https://');
+const connectSrc = [
+  "connect-src 'self'",
+  apiOrigin(process.env.NEXT_PUBLIC_API_BASE_URL),
+  apiOrigin(process.env.BACKEND_API_BASE_URL),
+  'https://api.lembar.web.id',
+]
   .filter(Boolean)
   .join(' ');
 
@@ -25,8 +35,10 @@ const csp = [
   "img-src 'self' data: blob: https://lh3.googleusercontent.com https://raw.githubusercontent.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   connectSrc,
-  'upgrade-insecure-requests',
-].join('; ');
+  shouldUpgradeInsecureRequests ? 'upgrade-insecure-requests' : null,
+]
+  .filter(Boolean)
+  .join('; ');
 
 const permissionsPolicy = [
   'camera=()',
@@ -42,6 +54,7 @@ const permissionsPolicy = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  output: isStandaloneBuild ? 'standalone' : undefined,
   async headers() {
     return [
       {
@@ -58,4 +71,6 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+
+export default withNextIntl(nextConfig);
