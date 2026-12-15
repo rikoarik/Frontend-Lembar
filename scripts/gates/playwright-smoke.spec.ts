@@ -10,8 +10,8 @@ const ROUTES = [
   {
     name: 'home',
     path: '/',
-    heading: /Buat soal dari materi Anda\./i,
-    cta: /Mulai membuat soal/i,
+    heading: /Dari PDF jadi soal\./i,
+    cta: /Buat soal gratis/i,
   },
   {
     name: 'untuk-sekolah',
@@ -70,32 +70,40 @@ for (const route of ROUTES) {
 test('home worksheet preview prints only the student copy', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Coba demo' }).click();
-  const demo = page.getByRole('region', { name: 'Coba edit satu soal.' });
-  await demo.getByLabel(/Matematika/).check();
+  const demo = page.getByRole('region', { name: 'Coba buat soal.' });
+  await demo.getByLabel('Mata pelajaran').selectOption('math');
+  await demo.getByRole('button', { name: 'Buat draf soal' }).click();
+  await demo.getByRole('button', { name: 'Edit soal' }).click();
   const editor = demo.getByRole('textbox');
   const question = 'Pecahan mana yang sama dengan 1/2?';
   await editor.fill(question);
-  await demo.getByRole('button', { name: 'Pratinjau cetak' }).click();
+  await demo.getByRole('button', { name: 'Pratinjau' }).click();
   await expect(demo.getByText('Kunci')).toHaveCount(0);
   await expect(demo.getByRole('button', { name: 'Cetak soal' })).toBeVisible();
   await page.emulateMedia({ media: 'print' });
   await expect(page.getByRole('heading', { level: 1 })).toBeHidden();
   await expect(page.locator('footer')).toBeHidden();
   await expect(demo.getByText('1. ' + question)).toBeVisible();
-  await expect(demo.getByRole('listitem')).toHaveCount(4);
+  await expect(demo.getByRole('listitem')).toHaveCount(12);
   await expect(page.getByRole('button')).toHaveCount(0);
   await page.emulateMedia({ media: 'screen' });
   await demo.getByRole('button', { name: 'Kembali' }).click();
+  await demo.getByRole('button', { name: 'Edit soal' }).click();
   await expect(editor).toHaveValue(question);
 });
 
 test('home switches to English on desktop and mobile', async ({ page }) => {
   await page.goto('/');
   const menu = page.getByRole('button', { name: 'Buka menu navigasi' });
-  if (await menu.isVisible()) await menu.click();
-  await page.getByRole('button', { name: 'English' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Turn lessons into questions.');
+  if (await menu.isVisible()) {
+    await menu.click();
+    await page.getByRole('button', { name: 'English' }).click();
+  } else {
+    await page.getByRole('combobox', { name: 'Bahasa', exact: true }).selectOption('en');
+  }
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('From PDF to quiz.');
+  await page.getByRole('button', { name: 'Edit question' }).click();
   await expect(page.getByRole('textbox', { name: 'Edit question' })).toHaveValue(
-    'What role do plants play in a food chain?',
+    'What role does rice play in a food chain?',
   );
 });

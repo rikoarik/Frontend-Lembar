@@ -1,6 +1,6 @@
 'use client';
 
-import { HambergerMenu, CloseCircle, ProfileCircle } from 'iconsax-react';
+import { HambergerMenu, CloseCircle, ProfileCircle, ArrowRight } from 'iconsax-react';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -10,6 +10,7 @@ import { marketingNavigation, type MarketingNavItem } from '@/src/lib/marketing/
 import { getMarketingCta } from '@/src/lib/marketing/ctas';
 import ActiveNavIndicator from './ActiveNavIndicator';
 import Logo from './Logo';
+import styles from '@/app/(marketing)/home.module.css';
 import { LocaleSwitcher } from '@/src/i18n/LocaleSwitcher';
 
 function isActive(item: MarketingNavItem, pathname: string): boolean {
@@ -25,6 +26,7 @@ export default function MarketingNavbar({
   const t = useTranslations('marketing.nav');
   const tCta = useTranslations('marketing.cta');
   const pathname = usePathname() ?? '/';
+  const home = pathname === '/';
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -65,9 +67,7 @@ export default function MarketingNavbar({
     <header
       aria-label={t('ariaLabel')}
       style={{ position: 'sticky', top: 0, zIndex: 50 }}
-      className={
-        pathname === '/' ? 'w-full bg-white' : 'w-full border-b border-brand-line bg-brand-paper'
-      }
+      className={home ? styles.navbar : 'w-full border-b border-brand-line bg-brand-paper'}
     >
       <div className="mx-auto flex min-h-control-lg max-w-[1240px] w-[calc(100%-32px)] md:w-[88%] items-center justify-between gap-2 py-unit-3 lg:gap-unit-4 lg:py-unit-4">
         <Link
@@ -76,7 +76,14 @@ export default function MarketingNavbar({
           className="flex shrink-0 items-center gap-1.5 sm:gap-unit-2 text-brand-ink"
           onClick={closeMobile}
         >
-          <Logo variant="mark" alt="" width={30} height={30} priority />
+          <Logo
+            tone={home ? 'inverse' : 'default'}
+            variant="mark"
+            alt=""
+            width={30}
+            height={30}
+            priority
+          />
           <span className="font-h3 text-[17px] font-bold tracking-tight text-brand-accent sm:text-[20px]">
             Forma Class
           </span>
@@ -104,7 +111,10 @@ export default function MarketingNavbar({
         </nav>
 
         <div className="flex shrink-0 items-center gap-unit-2">
-          <LocaleSwitcher className="hidden lg:inline-flex items-center gap-2 text-sm" />
+          <LocaleSwitcher
+            compact={home}
+            className="hidden lg:inline-flex items-center gap-2 text-sm"
+          />
           {session ? (
             <Link
               href={session.homePath}
@@ -135,6 +145,14 @@ export default function MarketingNavbar({
                 onClick={closeMobile}
               >
                 {tCta(tryFreeCta.labelKey)}
+                {home && (
+                  <ArrowRight
+                    className={styles.diagonal}
+                    color="currentColor"
+                    size={19}
+                    aria-hidden
+                  />
+                )}
               </Link>
             </>
           )}
@@ -166,7 +184,11 @@ export default function MarketingNavbar({
             overflowY: 'auto',
             overscrollBehavior: 'contain',
           }}
-          className="border-t border-brand-line bg-inherit lg:hidden"
+          className={
+            home
+              ? 'border-t border-brand-line bg-white lg:hidden'
+              : 'border-t border-brand-line bg-inherit lg:hidden'
+          }
         >
           <nav
             aria-label={t('ariaMobile')}

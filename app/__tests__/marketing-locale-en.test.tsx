@@ -132,6 +132,6 @@ describe('marketing routes render English copy', () => {
   it('/ (home)', async () => {
     const { container } = render(await HomePage());
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(container.textContent).toContain('Turn lessons into questions.');
+    expect(container.textContent).toContain('From PDF to quiz.');
   });
 });

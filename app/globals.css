@@ -7,6 +7,13 @@
    (legacy CSS in marketing routes, inline styles, third-party libs) can consume the same
    values. Do not hardcode hex in component CSS — extend this map. */
 :root {
+  --color-home-pine: #00382b;
+  --color-home-button: #004937;
+  --color-home-mint: #e5f6e9;
+  --color-home-lime: #e4fc66;
+  --color-home-ink: #090e0c;
+  --color-home-pdf: #c41a20;
+  --color-home-border: #c5ceca;
   --color-paper: #f5f2e9;
   --color-surface: #faf9f5;
   --color-surface-raised: #ffffff;

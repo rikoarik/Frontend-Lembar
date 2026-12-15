@@ -172,13 +172,13 @@
         "title": "AI Question Generator for Teachers — Forma Class",
         "description": "AI-powered automatic question generation for Indonesian teachers. Create exam, quiz, and practice drafts from your materials or PDFs, then review before use."
       },
-      "title": "Turn lessons into questions.",
-      "body": "Upload a PDF or pick a topic. AI drafts questions you can edit, print or share with your class.",
-      "primaryCta": "Get started",
+      "title": "From PDF",
+      "body": "AI drafts questions from your material. Choose a format, check the answers, then share with your class.",
+      "primaryCta": "Create a free quiz",
       "primaryCtaSession": "Open workspace",
       "secondaryCta": "Try the demo",
-      "howTitle": "Edit a sample question.",
-      "whyTitle": "Teachers’ questions",
+      "howTitle": "Try making a quiz.",
+      "whyTitle": "Teachers often ask.",
       "benefits": {
         "0": {
           "title": "Can I use my own materials?",
@@ -197,58 +197,16 @@
           "body": "Print the PDF or share a test link. You can see online assessment results in your workspace."
         }
       },
-      "finalTitle": "What are you teaching tomorrow?",
-      "finalCta": "Create your first question",
+      "finalTitle": "Have a PDF ready?",
+      "finalCta": "Create your first quiz",
       "finalCtaSession": "Open workspace",
       "schemaDescription": "Forma Class helps teachers create, review, and share assessments from curriculum materials or PDFs.",
       "schemaPageName": "Forma Class — AI Question Generator for Teachers",
-      "preview": {
-        "label": "Forma Class assessment workspace example",
-        "workspace": "Forma Class · Assessment workspace",
-        "draft": "Draft",
-        "sourceLabel": "Source material",
-        "source": "Science · Grade 5 · Ecosystems",
-        "questionLabel": "Sample question 01",
-        "questionType": "Multiple choice",
-        "question": "What role do plants play in a food chain?",
-        "options": {
-          "0": "Primary consumers",
-          "1": "Producers",
-          "2": "Decomposers",
-          "3": "Secondary consumers"
-        },
-        "outputs": {
-          "print": "Print",
-          "pdf": "PDF",
-          "share": "Share link"
-        },
-        "caption": "Edits only last while this page is open."
-      },
       "more": "All questions",
-      "math": {
-        "source": "Math · Grade 4 · Fractions",
-        "question": "Which fraction is equivalent to one half?",
-        "options": {
-          "0": "1/4",
-          "1": "1/3",
-          "2": "2/4",
-          "3": "3/4"
-        }
-      },
-      "language": {
-        "source": "English · Grade 3 · Adjectives",
-        "question": "Which word is an adjective in “The sky looks bright”?",
-        "options": {
-          "0": "Bright",
-          "1": "Sky",
-          "2": "Looks"
-        }
-      },
       "demo": {
         "title": "Interactive example",
-        "intro": "Pick a topic, edit the question, then see the worksheet your students will receive.",
-        "choose": "Choose a topic",
-        "print": "Print preview",
+        "choose": "Sample material",
+        "print": "Preview",
         "name": "Name",
         "edit": "Edit question",
         "required": "Enter a question.",
@@ -256,10 +214,157 @@
         "back": "Back",
         "reset": "Reset",
         "student": "Student worksheet",
-        "teacher": "Teacher draft",
-        "printAction": "Print question"
+        "teacher": "Quiz draft",
+        "printAction": "Print worksheet",
+        "grade": "Grade",
+        "subject": "Subject",
+        "kind": "Question type",
+        "mc": "Multiple choice",
+        "essay": "Written",
+        "make": "Draft questions",
+        "prev": "Previous question",
+        "next": "Next question",
+        "editButton": "Edit question",
+        "done": "Done",
+        "note": "This demo uses sample material. Edits only last while this page is open."
       },
-      "schoolLink": "For schools"
+      "schoolLink": "For schools",
+      "accent": "to quiz.",
+      "shareTitle": "Ready to print or share.",
+      "shareText": "Download a PDF for class or send students a link to their quiz.",
+      "shareLink": "See how it works",
+      "plansTitle": "Plans for teachers and schools.",
+      "plansText": "Start with a free account or choose a shared workspace for your school.",
+      "samples": {
+        "science": {
+          "file": "Ecosystems.pdf",
+          "grade": "Grade 5",
+          "subject": "Science",
+          "items": {
+            "0": {
+              "question": "What role does rice play in a food chain?",
+              "options": {
+                "0": "Producer",
+                "1": "Consumer",
+                "2": "Decomposer",
+                "3": "Predator"
+              },
+              "answer": "Rice is a producer because it makes its own food through photosynthesis."
+            },
+            "1": {
+              "question": "Which animal eats rice leaves?",
+              "options": {
+                "0": "Eagle",
+                "1": "Grasshopper",
+                "2": "Snake",
+                "3": "Frog"
+              },
+              "answer": "Grasshoppers eat rice leaves and act as primary consumers."
+            },
+            "2": {
+              "question": "What is the main source of energy for rice plants?",
+              "options": {
+                "0": "Water",
+                "1": "Soil",
+                "2": "The sun",
+                "3": "Wind"
+              },
+              "answer": "Rice plants use sunlight for photosynthesis."
+            },
+            "3": {
+              "question": "What role do fungi play when straw decays?",
+              "options": {
+                "0": "Producer",
+                "1": "Predator",
+                "2": "Pollinator",
+                "3": "Decomposer"
+              },
+              "answer": "Fungi decompose straw and return nutrients to the soil."
+            },
+            "4": {
+              "question": "What might happen if there are fewer frogs in a rice field?",
+              "options": {
+                "0": "More grasshoppers",
+                "1": "No grasshoppers",
+                "2": "Rice stops growing",
+                "3": "Snakes lose all food"
+              },
+              "answer": "The number of grasshoppers could increase because fewer frogs eat them."
+            }
+          }
+        },
+        "math": {
+          "file": "Fractions.pdf",
+          "grade": "Grade 4",
+          "subject": "Math",
+          "items": {
+            "0": {
+              "question": "Which fraction is equal to one half?",
+              "options": {
+                "0": "1/4",
+                "1": "1/3",
+                "2": "2/4",
+                "3": "3/4"
+              },
+              "answer": "2/4 equals 1/2 because both the numerator and denominator can be divided by two."
+            },
+            "1": {
+              "question": "What is the sum of 1/4 and 2/4?",
+              "options": {
+                "0": "2/8",
+                "1": "3/4",
+                "2": "3/8",
+                "3": "1/4"
+              },
+              "answer": "The denominators match, so add the numerators. The answer is 3/4."
+            },
+            "2": {
+              "question": "What is a quarter of 12 oranges?",
+              "options": {
+                "0": "2 oranges",
+                "1": "4 oranges",
+                "2": "6 oranges",
+                "3": "3 oranges"
+              },
+              "answer": "Divide 12 oranges into four equal groups. Each group has 3 oranges."
+            }
+          }
+        },
+        "language": {
+          "file": "Adjectives.pdf",
+          "grade": "Grade 3",
+          "subject": "English",
+          "items": {
+            "0": {
+              "question": "Which word is an adjective in “Skies look clear”?",
+              "options": {
+                "0": "Clear",
+                "1": "Skies",
+                "2": "Look"
+              },
+              "answer": "“Clear” describes the skies."
+            },
+            "1": {
+              "question": "What is the opposite of “high”?",
+              "options": {
+                "0": "Big",
+                "1": "Low",
+                "2": "Wide"
+              },
+              "answer": "The opposite of “high” is “low”."
+            },
+            "2": {
+              "question": "Which word describes the taste of a mango?",
+              "options": {
+                "0": "Fruit",
+                "1": "Fall",
+                "2": "Sweet"
+              },
+              "answer": "“Sweet” describes the taste of a mango."
+            }
+          }
+        }
+      }
     },
     "generator": {
       "meta": {

@@ -1,5 +1,7 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
+import styles from '@/app/(marketing)/home.module.css';
 import Logo from './Logo';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -54,15 +56,26 @@ function FooterColumn({
 
 export default function MarketingFooter() {
   const t = useTranslations('marketing.footer');
+  const home = usePathname() === '/';
 
   return (
-    <footer className="w-full bg-white border-t border-brand-line pt-12 pb-12 md:pt-16">
+    <footer
+      className={
+        home ? styles.footer : 'w-full bg-white border-t border-brand-line pt-12 pb-12 md:pt-16'
+      }
+    >
       <div className="w-[90%] md:w-[88%] max-w-[1160px] mx-auto">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-12 gap-y-8 gap-x-4 pb-unit-12 border-b border-border-subtle">
           {/* Brand Column */}
           <div className="col-span-full md:col-span-6 flex flex-col gap-unit-4">
             <div className="flex items-center gap-2">
-              <Logo variant="mark" alt="" width={36} height={36} />
+              <Logo
+                tone={home ? 'inverse' : 'default'}
+                variant="mark"
+                alt=""
+                width={36}
+                height={36}
+              />
               <span className="font-h3 text-h3 font-bold tracking-tight text-brand-accent">
                 Forma Class
               </span>
