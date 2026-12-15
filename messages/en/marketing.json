@@ -74,12 +74,12 @@
       "contact": "Schedule a demo"
     },
     "meta": {
-      "title": "lembar pricing — plans for teachers and schools",
-      "description": "See the lembar plans available from the active catalog or contact the team for your school's needs."
+      "title": "Forma Class pricing — plans for teachers and schools",
+      "description": "See the Forma Class plans available from the active catalog or contact the team for your school's needs."
     },
     "schema": {
-      "webPageName": "lembar pricing — plans for teachers and schools",
-      "webPageDescription": "The lembar plan catalog for teachers and institutional needs."
+      "webPageName": "Forma Class pricing — plans for teachers and schools",
+      "webPageDescription": "The Forma Class plan catalog for teachers and institutional needs."
     }
   },
   "marketing": {
@@ -87,7 +87,7 @@
       "ariaLabel": "Main navigation",
       "ariaSections": "Sections",
       "ariaMobile": "Mobile navigation",
-      "ariaHome": "lembar — home",
+      "ariaHome": "Forma Class — home",
       "items": {
         "product": "Product",
         "school": "For Schools",
@@ -110,7 +110,7 @@
       "scheduleDemo": "Schedule a Demo"
     },
     "footer": {
-      "brandAlt": "lembar logo",
+      "brandAlt": "Forma Class logo",
       "brandBody": "An AI-powered assessment creation platform built specifically to improve the productivity and teaching quality of educators in Indonesia.",
       "sections": {
         "services": "Services",
@@ -134,7 +134,7 @@
       "newsletterBody": "Subscribe to our newsletter for the latest education tips & news.",
       "newsletterPlaceholder": "Your email address",
       "newsletterSubmit": "Subscribe",
-      "copyright": "© 2026 lembar. Designed for educator expertise.",
+      "copyright": "© 2026 Dexotic Software Factory. Forma Class.",
       "madeWith": "Made with",
       "madeFor": "for Indonesian Teachers"
     },
@@ -142,17 +142,17 @@
       "ariaLabel": "Announcement",
       "close": "Dismiss announcement",
       "fallbackLabel": "Beta",
-      "fallbackMessage": "Lembar is in beta and keeps improving together with Indonesian teachers.",
+      "fallbackMessage": "Forma Class is in beta and keeps improving together with Indonesian teachers.",
       "fallbackCtaLabel": "Start exploring"
     },
     "support": {
-      "title": "Ask Lembar",
+      "title": "Ask Forma Class",
       "subtitle": "Usually replies within seconds",
       "close": "Close chat",
       "openLauncher": "Open customer support chat",
-      "welcome": "Hi! I'm the Lembar assistant 👋",
-      "welcomeQuestion": "Anything I can help you with about the Lembar platform?",
-      "scopeNote": "Only answers questions about Lembar and cannot answer coding or general topics.",
+      "welcome": "Hi! I'm the Forma Class assistant 👋",
+      "welcomeQuestion": "Anything I can help you with about the Forma Class platform?",
+      "scopeNote": "Only answers questions about Forma Class and cannot answer coding or general topics.",
       "inputLabel": "Question",
       "inputPlaceholder": "Type your question…",
       "send": "Send message",
@@ -167,12 +167,12 @@
     },
     "home": {
       "meta": {
-        "title": "AI Question Generator for Teachers — lembar",
+        "title": "AI Question Generator for Teachers — Forma Class",
         "description": "AI-powered automatic question generation for Indonesian teachers. Create exam, quiz, and practice drafts from your materials or PDFs, then review before use."
       },
-      "eyebrow": "AI question generator for Indonesian teachers",
-      "title": "Automatically create exam questions from curriculum materials or your PDFs",
-      "body": "An AI-powered question generator that produces exam, quiz, and practice drafts from the Student Book or your own materials. Review every question before printing or sharing. Pricing and quotas follow the active plan catalog.",
+      "eyebrow": "AI-powered assessment workspace for teachers",
+      "title": "Create exam questions automatically. Stay in control.",
+      "body": "Turn curriculum materials or PDFs into question drafts, review every item, then print or share an online assessment. Students can answer directly, and teachers can review the results.",
       "primaryCta": "Start creating questions",
       "primaryCtaSession": "Open workspace",
       "secondaryCta": "See an example output",
@@ -195,7 +195,7 @@
           "body": "Download a print-ready PDF or create a secure link to share with students"
         }
       },
-      "howTitle": "How the lembar AI question generator works",
+      "howTitle": "How the Forma Class AI question generator works",
       "steps": {
         "0": {
           "title": "1. Choose your material",
@@ -210,7 +210,7 @@
           "body": "Check, edit, or regenerate questions until you are satisfied, then print or share a secure link"
         }
       },
-      "whyTitle": "Why teachers choose the lembar question generator?",
+      "whyTitle": "Why teachers choose the Forma Class question generator?",
       "whyBody": "An AI question generator built specifically for Indonesian teachers, with clear quotas for every plan.",
       "benefits": {
         "0": {
@@ -230,16 +230,39 @@
           "body": "A print-ready PDF or a secure share link, with no ads or watermarks."
         }
       },
-      "finalTitle": "Start creating questions automatically now",
-      "finalBody": "An AI question generator for Indonesian teachers. Sign up free and create questions right away, no credit card needed.",
+      "finalTitle": "Give knowledge a form.",
+      "finalBody": "Start with your own materials. Create, review and share assessments with Forma Class.",
       "finalCta": "Sign up & create questions free",
       "finalCtaSession": "Open workspace",
-      "schemaDescription": "AI-powered automatic question generation for Indonesian teachers. Create and review question drafts from curriculum materials or PDFs.",
-      "schemaPageName": "AI Question Generator for Indonesian Teachers"
+      "schemaDescription": "Forma Class helps teachers create, review, and share assessments from curriculum materials or PDFs.",
+      "schemaPageName": "Forma Class — AI Question Generator for Teachers",
+      "tagline": "Where knowledge takes shape.",
+      "preview": {
+        "label": "Forma Class assessment workspace example",
+        "workspace": "Forma Class · Assessment workspace",
+        "draft": "Draft",
+        "sourceLabel": "Source material",
+        "source": "Science · Grade 5 · Ecosystems",
+        "questionLabel": "Sample question 01",
+        "questionType": "Multiple choice",
+        "question": "What role do plants play in a food chain?",
+        "options": {
+          "0": "Primary consumers",
+          "1": "Producers",
+          "2": "Decomposers",
+          "3": "Secondary consumers"
+        },
+        "outputs": {
+          "print": "Print",
+          "pdf": "PDF",
+          "share": "Share link"
+        },
+        "caption": "Illustrative workflow, not a live generated result."
+      }
     },
     "generator": {
       "meta": {
-        "title": "AI Question Generator for Indonesian Teachers | Lembar",
+        "title": "AI Question Generator for Indonesian Teachers | Forma Class",
         "description": "AI question generation from PDFs and materials for Kurikulum Merdeka. Create multiple-choice, essay, and other question drafts for teacher review.",
         "ogDescription": "Create question drafts from PDFs or materials, set the question types, then review every item before use.",
         "twitterDescription": "Create and review question drafts from PDFs, materials, or curriculum context."
@@ -259,8 +282,8 @@
         },
         "note": "The teacher checks the question, answer options, key, and alignment with the source material."
       },
-      "aboutTitle": "What does the Lembar question generator do?",
-      "aboutBody": "Lembar helps turn learning context into editable assessment drafts. The system does not replace teacher judgement and does not guarantee that every AI output is correct.",
+      "aboutTitle": "What does the Forma Class question generator do?",
+      "aboutBody": "Forma Class helps turn learning context into editable assessment drafts. The system does not replace teacher judgement and does not guarantee that every AI output is correct.",
       "sources": {
         "pdfTitle": "From a PDF or learning material",
         "pdfBody": "Use a source document to keep question topics on track, then cross-check the draft against the material before using it.",
@@ -300,7 +323,7 @@
         },
         "2": {
           "title": "Create a draft with AI",
-          "body": "Lembar processes the context and prepares question items as a draft, not an automatic final result."
+          "body": "Forma Class processes the context and prepares question items as a draft, not an automatic final result."
         },
         "3": {
           "title": "Review before use",
@@ -319,31 +342,31 @@
       "outputTitle": "From draft to document or online assessment",
       "outputBody": "After review and finalization, use the output flow available in your workspace to prepare a teacher document, a student document, or share the assessment online.",
       "outputPricingLink": "View active plans",
-      "outputSchoolLink": "Lembar for schools",
+      "outputSchoolLink": "Forma Class for schools",
       "faqTitle": "Questions about the AI question generator",
       "faqs": {
         "0": {
-          "question": "What is the Lembar AI question generator?",
-          "answer": "Lembar is a web app that helps teachers create question drafts from materials, PDFs, or curriculum context. Teachers still review every item before finalizing."
+          "question": "What is the Forma Class AI question generator?",
+          "answer": "Forma Class is a web app that helps teachers create question drafts from materials, PDFs, or curriculum context. Teachers still review every item before finalizing."
         },
         "1": {
-          "question": "Can Lembar create questions from a PDF?",
+          "question": "Can Forma Class create questions from a PDF?",
           "answer": "Yes. Teachers can use a PDF as the source material, then decide the question composition they want. The result still needs to be checked against the source document."
         },
         "2": {
           "question": "What question types can be created?",
-          "answer": "Lembar supports flows for multiple-choice, true or false, short answer, and essay questions. Final availability follows the features enabled in your workspace and the active catalog."
+          "answer": "Forma Class supports flows for multiple-choice, true or false, short answer, and essay questions. Final availability follows the features enabled in your workspace and the active catalog."
         },
         "3": {
           "question": "Are AI-generated questions ready to use immediately?",
-          "answer": "Not always. AI content can be wrong or poorly matched to the context. That is why Lembar places a teacher review step before questions are printed or shared."
+          "answer": "Not always. AI content can be wrong or poorly matched to the context. That is why Forma Class places a teacher review step before questions are printed or shared."
         },
         "4": {
           "question": "What output can be prepared after review?",
           "answer": "After finalization, teachers can use the teacher and student document export flow or share the assessment through the online features available in the workspace."
         },
         "5": {
-          "question": "Can Lembar be used for Kurikulum Merdeka?",
+          "question": "Can Forma Class be used for Kurikulum Merdeka?",
           "answer": "Teachers can choose context from the currently active curriculum catalog and adapt the result to the learning objectives, material, grade level, and class needs."
         }
       },
@@ -352,8 +375,8 @@
       "finalCta": "Start creating questions",
       "schema": {
         "webPageName": "AI Question Generator for Indonesian Teachers",
-        "webPageDescription": "A guide to the Lembar AI question generator features for creating question drafts from PDFs, materials, and curriculum context.",
-        "howToName": "How to create questions with AI in Lembar",
+        "webPageDescription": "A guide to the Forma Class AI question generator features for creating question drafts from PDFs, materials, and curriculum context.",
+        "howToName": "How to create questions with AI in Forma Class",
         "howToDescription": "Four stages to prepare and review question drafts with Lembar.",
         "softwareDescription": "A web app for creating and reviewing question drafts from PDFs, materials, or curriculum context.",
         "softwareSubCategory": "AI question generator for teachers"
@@ -362,7 +385,7 @@
     "school": {
       "meta": {
         "title": "For schools — a managed assessment workspace",
-        "description": "The lembar organisation workspace for schools: teacher account management, internal question bank, shared templates, and audit trail. A pilot programme for education institutions."
+        "description": "The Forma Class organisation workspace for schools: teacher account management, internal question bank, shared templates, and audit trail. A pilot programme for education institutions."
       },
       "heroTitle": "An Organisation Workspace for School Institutions",
       "heroBody": "Centralise question creation, teacher account management, and AI quota sharing in one secure dashboard. Ensure consistent assessment quality across every department.",
@@ -431,7 +454,7 @@
         },
         "1": {
           "title": "Onboarding & Training",
-          "body": "An exclusive workshop session so teachers master the lembar AI assistant within minutes."
+          "body": "An exclusive workshop session so teachers master the Forma Class AI assistant within minutes."
         },
         "2": {
           "title": "Phased Rollout",
@@ -441,12 +464,12 @@
       "finalTitle": "Ready to digitalise your school's assessments?",
       "finalBody": "Join the dozens of institutions that have improved teacher efficiency by up to 70%.",
       "finalCta": "Discuss your school's needs",
-      "schemaName": "lembar for schools — a teacher organisation workspace",
+      "schemaName": "Forma Class for schools — a teacher organisation workspace",
       "schemaDescription": "Centralised question creation and teacher account management in one school dashboard."
     },
     "help": {
       "title": "Start here.",
-      "description": "A short guide to becoming productive with lembar right away.",
+      "description": "A short guide to becoming productive with Forma Class right away.",
       "badge": "Support",
       "firstStepEyebrow": "First Step",
       "firstStepTitle": "Create your first assessment",
@@ -466,12 +489,12 @@
       "badge": "FAQ",
       "items": {
         "0": {
-          "question": "What is lembar?",
-          "answer": "lembar helps teachers compose assessment drafts, review every item, then prepare the result for printing or sharing."
+          "question": "What is Forma Class?",
+          "answer": "Forma Class helps teachers compose assessment drafts, review every item, then prepare the result for printing or sharing."
         },
         "1": {
           "question": "How much does it cost?",
-          "answer": "Pricing, quotas, and features follow the active catalog on the Pricing page. If the catalog is unavailable, lembar does not display fallback values."
+          "answer": "Pricing, quotas, and features follow the active catalog on the Pricing page. If the catalog is unavailable, Forma Class does not display fallback values."
         },
         "2": {
           "question": "How does the generation process work?",
@@ -496,7 +519,7 @@
     },
     "contact": {
       "title": "Let's talk about your school's needs.",
-      "description": "For school institutions, send brief details so the lembar team can review the needs and arrange the right conversation.",
+      "description": "For school institutions, send brief details so the Forma Class team can review the needs and arrange the right conversation.",
       "badge": "School Contact",
       "routesTitle": "Follow-up route",
       "routesBody": "We use this form to understand your school's context, not to create automatic accounts. Do not include student data or internal documents.",
@@ -540,7 +563,7 @@
     "about": {
       "titleLine1": "Teachers should not be",
       "titleLine2": "administration machines.",
-      "description": "We built lembar because we believe a teacher's time is too valuable to spend creating questions from scratch. AI can help — the teacher still decides.",
+      "description": "We built Forma Class because we believe a teacher's time is too valuable to spend creating questions from scratch. AI can help — the teacher still decides.",
       "stats": {
         "0": {
           "value": "2,500+",
@@ -588,10 +611,10 @@
     },
     "privacy": {
       "meta": {
-        "title": "Privacy Policy - lembar",
-        "description": "lembar's privacy policy — the data we collect, how we use it, how we protect it, user rights, and policy changes.",
-        "ogTitle": "Privacy Policy - lembar",
-        "ogDescription": "Learn how lembar protects your personal data in line with Indonesia's PDP Law."
+        "title": "Privacy Policy - Forma Class",
+        "description": "Forma Class's privacy policy — the data we collect, how we use it, how we protect it, user rights, and policy changes.",
+        "ogTitle": "Privacy Policy - Forma Class",
+        "ogDescription": "Learn how Forma Class protects your personal data in line with Indonesia's PDP Law."
       },
       "title": "Privacy Policy",
       "updated": "Last updated: 18 July 2026",
@@ -604,7 +627,7 @@
         },
         "1": {
           "title": "2. How we use it",
-          "before": "Your information is used to provide the lembar service, personalise the experience (for example subject recommendations), and send account-related notifications. We ",
+          "before": "Your information is used to provide the Forma Class service, personalise the experience (for example subject recommendations), and send account-related notifications. We ",
           "strong": "never",
           "after": " sell your data to third parties for advertising."
         },
@@ -629,17 +652,17 @@
     },
     "terms": {
       "meta": {
-        "title": "Terms & Conditions - lembar",
-        "description": "Terms and conditions for using the lembar platform — accounts, permitted use, content ownership, and service availability.",
-        "ogTitle": "Terms & Conditions - lembar",
-        "ogDescription": "Terms of use for the lembar platform for teachers and education institutions."
+        "title": "Terms & Conditions - Forma Class",
+        "description": "Terms and conditions for using the Forma Class platform — accounts, permitted use, content ownership, and service availability.",
+        "ogTitle": "Terms & Conditions - Forma Class",
+        "ogDescription": "Terms of use for the Forma Class platform for teachers and education institutions."
       },
       "title": "Terms & Conditions",
       "updated": "Last updated: 18 July 2026",
       "sections": {
         "0": {
           "title": "1. Acceptance of terms",
-          "body": "By accessing and using the lembar platform, you agree to be bound by these terms. If you represent an education institution, you state that you have the authority to bind that institution."
+          "body": "By accessing and using the Forma Class platform, you agree to be bound by these terms. If you represent an education institution, you state that you have the authority to bind that institution."
         },
         "1": {
           "title": "2. User accounts",
@@ -647,11 +670,11 @@
         },
         "2": {
           "title": "3. Permitted use",
-          "body": "The lembar service may only be used for lawful educational purposes. It is strictly forbidden to: create unlawful content, reverse-engineer the platform, or use the API excessively beyond reasonable limits."
+          "body": "The Forma Class service may only be used for lawful educational purposes. It is strictly forbidden to: create unlawful content, reverse-engineer the platform, or use the API excessively beyond reasonable limits."
         },
         "3": {
           "title": "4. Content ownership",
-          "before": "Questions you create through lembar ",
+          "before": "Questions you create through Forma Class ",
           "strong": "remain 100% yours",
           "after": " or your institution's. We do not claim ownership of user-created content. You grant us a limited licence solely to store and display that content within the platform."
         },

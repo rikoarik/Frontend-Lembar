@@ -58,7 +58,7 @@ export const homeContent: HomeContent = {
     secondaryCta: 'see-example',
   },
   preview: {
-    title: 'Generate Lembar',
+    title: 'Buat soal',
     draft: 'Draft',
     settings: ['Bahasa Indonesia · Kelas 5', 'Gagasan Utama · 20 soal'],
     documentTitle: 'Penilaian Akhir Semester',
@@ -103,7 +103,7 @@ export const homeContent: HomeContent = {
       {
         eyebrow: 'Cara kerja · 01',
         title: 'Pilih sumber yang Anda percaya.',
-        body: 'Unggah PDF materi Anda sendiri, atau pilih dari kurasi Buku Siswa resmi. Lembar hanya akan menyusun pertanyaan berdasarkan teks yang Anda berikan, meminimalisir halusinasi.',
+        body: 'Unggah PDF materi Anda sendiri, atau pilih dari kurasi Buku Siswa resmi. Forma Class akan menyusun pertanyaan berdasarkan teks yang Anda berikan, meminimalisir halusinasi.',
         visual: 'generate',
       },
       {
@@ -136,8 +136,8 @@ export const homeContent: HomeContent = {
     },
   },
   final: {
-    eyebrow: 'Mulai dari satu lembar.',
-    title: 'Mulai dari satu lembar.',
+    eyebrow: 'Beri bentuk pada pengetahuan.',
+    title: 'Beri bentuk pada pengetahuan.',
     body: 'Bergabung dengan pendidik yang bekerja lebih cermat.',
     cta: 'create-free',
     schoolLink: 'Untuk sekolah',

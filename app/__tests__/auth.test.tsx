@@ -83,7 +83,9 @@ beforeEach(() => {
 describe('auth pages render', () => {
   it('login page renders heading and form fields', () => {
     render(<LoginPage />);
-    expect(screen.getByRole('heading', { level: 1, name: /Masuk ke lembar/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Masuk ke Forma Class/i }),
+    ).toBeInTheDocument();
     expect(screen.getByLabelText(/Username, email, atau nomor telepon/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^Kata sandi/i)).toBeInTheDocument();
   });

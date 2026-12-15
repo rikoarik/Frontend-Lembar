@@ -39,6 +39,9 @@ it('renders a published home with the local signup route', async () => {
     'https://api.example.test/v1/public/marketing/pages/home?locale=id-ID',
   );
   expect(html).toContain('CMS demo');
+  expect(html).toContain('id="contoh-hasil"');
+  expect(html).toContain('howTitle');
+  expect(html).toContain('whyTitle');
   expect(html).toContain('href="/daftar"');
 });
 it('routes an authenticated visitor to their dashboard', async () => {

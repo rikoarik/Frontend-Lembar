@@ -74,12 +74,12 @@
       "contact": "Jadwalkan demo"
     },
     "meta": {
-      "title": "Harga lembar — paket untuk guru dan sekolah",
-      "description": "Lihat paket lembar yang tersedia dari katalog aktif atau hubungi tim untuk kebutuhan sekolah."
+      "title": "Harga Forma Class — paket untuk guru dan sekolah",
+      "description": "Lihat paket Forma Class yang tersedia dari katalog aktif atau hubungi tim untuk kebutuhan sekolah."
     },
     "schema": {
-      "webPageName": "Harga lembar — paket untuk guru dan sekolah",
-      "webPageDescription": "Katalog paket lembar untuk guru dan kebutuhan institusi."
+      "webPageName": "Harga Forma Class — paket untuk guru dan sekolah",
+      "webPageDescription": "Katalog paket Forma Class untuk guru dan kebutuhan institusi."
     }
   },
   "marketing": {
@@ -87,7 +87,7 @@
       "ariaLabel": "Navigasi utama",
       "ariaSections": "Bagian",
       "ariaMobile": "Navigasi seluler",
-      "ariaHome": "lembar — beranda",
+      "ariaHome": "Forma Class — beranda",
       "items": {
         "product": "Produk",
         "school": "Untuk Sekolah",
@@ -110,7 +110,7 @@
       "scheduleDemo": "Jadwalkan Demo"
     },
     "footer": {
-      "brandAlt": "lembar logo",
+      "brandAlt": "Forma Class logo",
       "brandBody": "Platform pembuatan asesmen pintar berbasis AI yang dirancang khusus untuk meningkatkan produktivitas dan kualitas pengajaran pendidik di Indonesia.",
       "sections": {
         "services": "Layanan",
@@ -134,7 +134,7 @@
       "newsletterBody": "Langganan buletin kami untuk tips & info edukasi terbaru.",
       "newsletterPlaceholder": "Alamat email Anda",
       "newsletterSubmit": "Langganan",
-      "copyright": "© 2026 lembar. Dirancang untuk keahlian pendidik.",
+      "copyright": "© 2026 Dexotic Software Factory. Forma Class.",
       "madeWith": "Dibuat dengan",
       "madeFor": "untuk Guru Indonesia"
     },
@@ -142,17 +142,17 @@
       "ariaLabel": "Pengumuman",
       "close": "Tutup pengumuman",
       "fallbackLabel": "Beta",
-      "fallbackMessage": "Lembar sedang dalam tahap beta dan terus disempurnakan bersama guru Indonesia.",
+      "fallbackMessage": "Forma Class sedang dalam tahap beta dan terus disempurnakan bersama guru Indonesia.",
       "fallbackCtaLabel": "Mulai mencoba"
     },
     "support": {
-      "title": "Tanya Lembar",
+      "title": "Tanya Forma Class",
       "subtitle": "Biasanya membalas dalam hitungan detik",
       "close": "Tutup chat",
       "openLauncher": "Buka chat layanan pelanggan",
-      "welcome": "Halo! Saya asisten Lembar 👋",
-      "welcomeQuestion": "Ada yang bisa saya bantu tentang platform Lembar?",
-      "scopeNote": "Hanya menjawab pertanyaan tentang Lembar dan tidak dapat menjawab topik coding atau topik umum.",
+      "welcome": "Halo! Saya asisten Forma Class 👋",
+      "welcomeQuestion": "Ada yang bisa saya bantu tentang platform Forma Class?",
+      "scopeNote": "Hanya menjawab pertanyaan tentang Forma Class dan tidak dapat menjawab topik coding atau topik umum.",
       "inputLabel": "Pertanyaan",
       "inputPlaceholder": "Ketik pertanyaan Anda…",
       "send": "Kirim pesan",
@@ -167,12 +167,12 @@
     },
     "home": {
       "meta": {
-        "title": "Generator Soal AI untuk Guru — lembar",
+        "title": "Generator Soal AI untuk Guru — Forma Class",
         "description": "Generator soal otomatis berbasis AI untuk guru Indonesia. Buat draft ujian, ulangan, dan latihan dari materi atau PDF, lalu tinjau sebelum digunakan."
       },
-      "eyebrow": "Generator soal AI untuk guru Indonesia",
-      "title": "Buat soal ujian otomatis dari materi kurikulum atau PDF Anda",
-      "body": "Generator soal berbasis AI yang menghasilkan draft ujian, ulangan, dan latihan dari Buku Siswa atau materi Anda. Tinjau setiap butir soal sebelum cetak atau bagikan. Harga dan kuota mengikuti katalog paket yang sedang aktif.",
+      "eyebrow": "Workspace asesmen berbasis AI untuk guru",
+      "title": "Buat soal ujian otomatis. Tetap dalam kendali guru.",
+      "body": "Ubah materi kurikulum atau PDF menjadi draft soal, tinjau setiap butir, lalu cetak atau bagikan ujian melalui tautan. Siswa dapat mengerjakan langsung dan guru melihat hasilnya.",
       "primaryCta": "Mulai membuat soal",
       "primaryCtaSession": "Buka workspace",
       "secondaryCta": "Lihat contoh hasil generator",
@@ -195,7 +195,7 @@
           "body": "Download PDF siap cetak atau buat link aman untuk dibagikan ke siswa"
         }
       },
-      "howTitle": "Cara kerja generator soal AI lembar",
+      "howTitle": "Cara kerja generator soal AI Forma Class",
       "steps": {
         "0": {
           "title": "1. Pilih materi",
@@ -210,7 +210,7 @@
           "body": "Periksa, edit, atau regenerate soal sampai puas, lalu cetak atau bagikan link aman"
         }
       },
-      "whyTitle": "Kenapa guru pilih generator soal lembar?",
+      "whyTitle": "Kenapa guru pilih generator soal Forma Class?",
       "whyBody": "Generator soal AI yang dirancang khusus untuk guru Indonesia, dengan kuota yang jelas untuk setiap paket.",
       "benefits": {
         "0": {
@@ -230,16 +230,39 @@
           "body": "PDF siap cetak atau link bagikan yang aman, tanpa iklan atau watermark."
         }
       },
-      "finalTitle": "Mulai buat soal otomatis sekarang",
-      "finalBody": "Generator soal AI untuk guru Indonesia. Daftar gratis, langsung buat soal tanpa kartu kredit.",
+      "finalTitle": "Beri bentuk pada pengetahuan.",
+      "finalBody": "Mulai dari materi yang Anda miliki. Buat soal, tinjau, dan bagikan asesmen dengan Forma Class.",
       "finalCta": "Daftar & buat soal gratis",
       "finalCtaSession": "Buka workspace",
-      "schemaDescription": "Generator soal otomatis berbasis AI untuk guru Indonesia. Buat dan tinjau draft soal dari materi kurikulum atau PDF.",
-      "schemaPageName": "Generator Soal AI untuk Guru Indonesia"
+      "schemaDescription": "Forma Class membantu guru membuat, meninjau, dan membagikan soal dari materi kurikulum atau PDF.",
+      "schemaPageName": "Forma Class — Generator Soal AI untuk Guru",
+      "tagline": "Where knowledge takes shape.",
+      "preview": {
+        "label": "Contoh tampilan pembuatan soal Forma Class",
+        "workspace": "Forma Class · Workspace asesmen",
+        "draft": "Draft",
+        "sourceLabel": "Materi sumber",
+        "source": "IPA · Kelas 5 · Ekosistem",
+        "questionLabel": "Contoh soal 01",
+        "questionType": "Pilihan ganda",
+        "question": "Apa peran tumbuhan dalam rantai makanan?",
+        "options": {
+          "0": "Konsumen tingkat pertama",
+          "1": "Produsen",
+          "2": "Pengurai",
+          "3": "Konsumen tingkat kedua"
+        },
+        "outputs": {
+          "print": "Cetak",
+          "pdf": "PDF",
+          "share": "Bagikan link"
+        },
+        "caption": "Ilustrasi alur kerja, bukan hasil generate langsung."
+      }
     },
     "generator": {
       "meta": {
-        "title": "Generator Soal AI untuk Guru Indonesia | Lembar",
+        "title": "Generator Soal AI untuk Guru Indonesia | Forma Class",
         "description": "Generator soal AI dari PDF dan materi untuk Kurikulum Merdeka. Buat pilihan ganda, esai, dan draft soal lain untuk ditinjau guru.",
         "ogDescription": "Buat draft soal dari PDF atau materi, atur jenis soal, lalu tinjau setiap butir sebelum digunakan.",
         "twitterDescription": "Buat dan tinjau draft soal dari PDF, materi, atau konteks kurikulum."
@@ -259,8 +282,8 @@
         },
         "note": "Guru memeriksa pertanyaan, pilihan jawaban, kunci, dan kesesuaian dengan materi sumber."
       },
-      "aboutTitle": "Apa yang dilakukan generator soal Lembar?",
-      "aboutBody": "Lembar membantu mengubah konteks pembelajaran menjadi draft asesmen yang dapat diedit. Sistem tidak menggantikan keputusan guru dan tidak menjamin setiap keluaran AI selalu benar.",
+      "aboutTitle": "Apa yang dilakukan generator soal Forma Class?",
+      "aboutBody": "Forma Class membantu mengubah konteks pembelajaran menjadi draft asesmen yang dapat diedit. Sistem tidak menggantikan keputusan guru dan tidak menjamin setiap keluaran AI selalu benar.",
       "sources": {
         "pdfTitle": "Dari PDF atau materi pembelajaran",
         "pdfBody": "Gunakan dokumen sumber agar topik soal lebih terarah, lalu cocokkan kembali draft dengan isi materi sebelum dipakai.",
@@ -300,7 +323,7 @@
         },
         "2": {
           "title": "Buat draft dengan AI",
-          "body": "Lembar memproses konteks dan menyiapkan butir soal sebagai draft, bukan hasil final otomatis."
+          "body": "Forma Class memproses konteks dan menyiapkan butir soal sebagai draft, bukan hasil final otomatis."
         },
         "3": {
           "title": "Tinjau sebelum digunakan",
@@ -319,31 +342,31 @@
       "outputTitle": "Dari draft ke dokumen atau asesmen online",
       "outputBody": "Setelah review dan finalisasi, gunakan alur output yang tersedia pada workspace untuk menyiapkan dokumen guru, dokumen siswa, atau membagikan asesmen secara online.",
       "outputPricingLink": "Lihat paket aktif",
-      "outputSchoolLink": "Lembar untuk sekolah",
+      "outputSchoolLink": "Forma Class untuk sekolah",
       "faqTitle": "Pertanyaan tentang generator soal AI",
       "faqs": {
         "0": {
-          "question": "Apa itu generator soal AI Lembar?",
-          "answer": "Lembar adalah aplikasi web yang membantu guru membuat draft soal dari materi, PDF, atau konteks kurikulum. Guru tetap meninjau setiap butir sebelum finalisasi."
+          "question": "Apa itu generator soal AI Forma Class?",
+          "answer": "Forma Class adalah aplikasi web yang membantu guru membuat draft soal dari materi, PDF, atau konteks kurikulum. Guru tetap meninjau setiap butir sebelum finalisasi."
         },
         "1": {
-          "question": "Apakah Lembar bisa membuat soal dari PDF?",
+          "question": "Apakah Forma Class bisa membuat soal dari PDF?",
           "answer": "Ya. Guru dapat menggunakan PDF sebagai sumber materi, lalu menentukan komposisi soal yang ingin dibuat. Hasilnya perlu diperiksa terhadap dokumen sumber."
         },
         "2": {
           "question": "Jenis soal apa yang dapat dibuat?",
-          "answer": "Lembar mendukung alur pembuatan pilihan ganda, benar atau salah, jawaban singkat, dan esai. Ketersediaan akhir mengikuti fitur pada workspace dan katalog aktif."
+          "answer": "Forma Class mendukung alur pembuatan pilihan ganda, benar atau salah, jawaban singkat, dan esai. Ketersediaan akhir mengikuti fitur pada workspace dan katalog aktif."
         },
         "3": {
           "question": "Apakah soal dari AI langsung siap digunakan?",
-          "answer": "Tidak selalu. Konten AI dapat keliru atau kurang sesuai konteks. Karena itu, Lembar menempatkan proses tinjau guru sebelum soal dicetak atau dibagikan."
+          "answer": "Tidak selalu. Konten AI dapat keliru atau kurang sesuai konteks. Karena itu, Forma Class menempatkan proses tinjau guru sebelum soal dicetak atau dibagikan."
         },
         "4": {
           "question": "Apa hasil yang dapat disiapkan setelah review?",
           "answer": "Setelah finalisasi, guru dapat menggunakan alur ekspor dokumen guru dan siswa atau membagikan asesmen melalui fitur online yang tersedia pada workspace."
         },
         "5": {
-          "question": "Apakah Lembar dapat dipakai untuk Kurikulum Merdeka?",
+          "question": "Apakah Forma Class dapat dipakai untuk Kurikulum Merdeka?",
           "answer": "Guru dapat memilih konteks dari katalog kurikulum yang sedang aktif dan menyesuaikan hasil dengan tujuan pembelajaran, materi, jenjang, dan kebutuhan kelas."
         }
       },
@@ -352,9 +375,9 @@
       "finalCta": "Mulai membuat soal",
       "schema": {
         "webPageName": "Generator Soal AI untuk Guru Indonesia",
-        "webPageDescription": "Panduan dan fitur generator soal AI Lembar untuk membuat draft soal dari PDF, materi, dan konteks kurikulum.",
-        "howToName": "Cara membuat soal dengan AI di Lembar",
-        "howToDescription": "Empat tahap untuk menyiapkan dan meninjau draft soal dengan Lembar.",
+        "webPageDescription": "Panduan dan fitur generator soal AI Forma Class untuk membuat draft soal dari PDF, materi, dan konteks kurikulum.",
+        "howToName": "Cara membuat soal dengan AI di Forma Class",
+        "howToDescription": "Empat tahap untuk menyiapkan dan meninjau draft soal dengan Forma Class.",
         "softwareDescription": "Aplikasi web untuk membuat dan meninjau draft soal dari PDF, materi, atau konteks kurikulum.",
         "softwareSubCategory": "Generator soal AI untuk guru"
       }
@@ -362,7 +385,7 @@
     "school": {
       "meta": {
         "title": "Untuk sekolah — workspace asesmen terkelola",
-        "description": "Workspace organisasi lembar untuk sekolah: manajemen akun guru, bank soal internal, template bersama, dan audit trail. Program pilot untuk institusi pendidikan."
+        "description": "Workspace organisasi Forma Class untuk sekolah: manajemen akun guru, bank soal internal, template bersama, dan audit trail. Program pilot untuk institusi pendidikan."
       },
       "heroTitle": "Workspace Organisasi untuk Institusi Sekolah",
       "heroBody": "Sentralisasi pembuatan soal, manajemen akun guru, dan berbagi kuota AI dalam satu dasbor yang aman. Memastikan kualitas standar asesmen di seluruh departemen.",
@@ -431,7 +454,7 @@
         },
         "1": {
           "title": "Onboarding & Pelatihan",
-          "body": "Sesi workshop eksklusif untuk guru agar mahir menggunakan asisten AI lembar dalam hitungan menit."
+          "body": "Sesi workshop eksklusif untuk guru agar mahir menggunakan asisten AI Forma Class dalam hitungan menit."
         },
         "2": {
           "title": "Implementasi Bertahap",
@@ -441,12 +464,12 @@
       "finalTitle": "Siap untuk digitalisasi asesmen sekolah?",
       "finalBody": "Bergabunglah dengan puluhan institusi yang telah meningkatkan efisiensi guru hingga 70%.",
       "finalCta": "Diskusikan kebutuhan sekolah",
-      "schemaName": "lembar untuk sekolah — workspace organisasi guru",
+      "schemaName": "Forma Class untuk sekolah — workspace organisasi guru",
       "schemaDescription": "Sentralisasi pembuatan soal dan manajemen akun guru dalam satu dasbor sekolah."
     },
     "help": {
       "title": "Mulai dari sini.",
-      "description": "Panduan singkat untuk langsung produktif dengan lembar.",
+      "description": "Panduan singkat untuk langsung produktif dengan Forma Class.",
       "badge": "Dukungan",
       "firstStepEyebrow": "Langkah Pertama",
       "firstStepTitle": "Buat asesmen pertama Anda",
@@ -466,12 +489,12 @@
       "badge": "FAQ",
       "items": {
         "0": {
-          "question": "Apa itu lembar?",
-          "answer": "lembar membantu guru menyusun draft asesmen, meninjau setiap butir, lalu menyiapkan hasil untuk dicetak atau dibagikan."
+          "question": "Apa itu Forma Class?",
+          "answer": "Forma Class membantu guru menyusun draft asesmen, meninjau setiap butir, lalu menyiapkan hasil untuk dicetak atau dibagikan."
         },
         "1": {
           "question": "Berapa biayanya?",
-          "answer": "Harga, kuota, dan fitur mengikuti katalog aktif di halaman Harga. Jika katalog sedang tidak tersedia, lembar tidak menampilkan nilai fallback."
+          "answer": "Harga, kuota, dan fitur mengikuti katalog aktif di halaman Harga. Jika katalog sedang tidak tersedia, Forma Class tidak menampilkan nilai fallback."
         },
         "2": {
           "question": "Bagaimana proses generasinya?",
@@ -496,7 +519,7 @@
     },
     "contact": {
       "title": "Bicarakan kebutuhan sekolah Anda.",
-      "description": "Untuk institusi sekolah, kirim data singkat agar tim lembar dapat meninjau kebutuhan dan mengatur percakapan yang tepat.",
+      "description": "Untuk institusi sekolah, kirim data singkat agar tim Forma Class dapat meninjau kebutuhan dan mengatur percakapan yang tepat.",
       "badge": "Kontak Sekolah",
       "routesTitle": "Rute tindak lanjut",
       "routesBody": "Kami memakai formulir ini untuk memahami konteks sekolah, bukan untuk membuat akun otomatis. Jangan masukkan data siswa atau dokumen internal.",
@@ -540,7 +563,7 @@
     "about": {
       "titleLine1": "Guru tidak seharusnya",
       "titleLine2": "jadi mesin administrasi.",
-      "description": "Kami membangun lembar karena percaya waktu guru terlalu berharga untuk dihabiskan membuat soal dari nol. AI bisa bantu — guru tetap yang memutuskan.",
+      "description": "Kami membangun Forma Class karena percaya waktu guru terlalu berharga untuk dihabiskan membuat soal dari nol. AI bisa bantu — guru tetap yang memutuskan.",
       "stats": {
         "0": {
           "value": "2.500+",
@@ -588,10 +611,10 @@
     },
     "privacy": {
       "meta": {
-        "title": "Kebijakan Privasi - lembar",
-        "description": "Kebijakan privasi lembar — data yang dikumpulkan, penggunaan, perlindungan, hak pengguna, dan perubahan kebijakan.",
-        "ogTitle": "Kebijakan Privasi - lembar",
-        "ogDescription": "Pelajari bagaimana lembar melindungi data pribadi Anda sesuai UU PDP Indonesia."
+        "title": "Kebijakan Privasi - Forma Class",
+        "description": "Kebijakan privasi Forma Class — data yang dikumpulkan, penggunaan, perlindungan, hak pengguna, dan perubahan kebijakan.",
+        "ogTitle": "Kebijakan Privasi - Forma Class",
+        "ogDescription": "Pelajari bagaimana Forma Class melindungi data pribadi Anda sesuai UU PDP Indonesia."
       },
       "title": "Kebijakan Privasi",
       "updated": "Terakhir diperbarui: 18 Juli 2026",
@@ -604,7 +627,7 @@
         },
         "1": {
           "title": "2. Bagaimana kami menggunakannya",
-          "before": "Informasi Anda digunakan untuk menyediakan layanan lembar, mempersonalisasi pengalaman (misal: rekomendasi mata pelajaran), dan mengirim notifikasi terkait akun. Kami ",
+          "before": "Informasi Anda digunakan untuk menyediakan layanan Forma Class, mempersonalisasi pengalaman (misal: rekomendasi mata pelajaran), dan mengirim notifikasi terkait akun. Kami ",
           "strong": "tidak pernah",
           "after": " menjual data Anda kepada pihak ketiga untuk iklan."
         },
@@ -629,17 +652,17 @@
     },
     "terms": {
       "meta": {
-        "title": "Syarat & Ketentuan - lembar",
-        "description": "Syarat dan ketentuan penggunaan platform lembar — akun, penggunaan yang diizinkan, kepemilikan konten, dan ketersediaan layanan.",
-        "ogTitle": "Syarat & Ketentuan - lembar",
-        "ogDescription": "Ketentuan penggunaan platform lembar untuk guru dan institusi pendidikan."
+        "title": "Syarat & Ketentuan - Forma Class",
+        "description": "Syarat dan ketentuan penggunaan platform Forma Class — akun, penggunaan yang diizinkan, kepemilikan konten, dan ketersediaan layanan.",
+        "ogTitle": "Syarat & Ketentuan - Forma Class",
+        "ogDescription": "Ketentuan penggunaan platform Forma Class untuk guru dan institusi pendidikan."
       },
       "title": "Syarat & Ketentuan",
       "updated": "Terakhir diperbarui: 18 Juli 2026",
       "sections": {
         "0": {
           "title": "1. Penerimaan ketentuan",
-          "body": "Dengan mengakses dan menggunakan platform lembar, Anda menyetujui untuk terikat oleh syarat ini. Jika Anda mewakili institusi pendidikan, Anda menyatakan memiliki wewenang untuk mengikat institusi tersebut."
+          "body": "Dengan mengakses dan menggunakan platform Forma Class, Anda menyetujui untuk terikat oleh syarat ini. Jika Anda mewakili institusi pendidikan, Anda menyatakan memiliki wewenang untuk mengikat institusi tersebut."
         },
         "1": {
           "title": "2. Akun pengguna",
@@ -647,11 +670,11 @@
         },
         "2": {
           "title": "3. Penggunaan yang diizinkan",
-          "body": "Layanan lembar hanya boleh digunakan untuk tujuan pendidikan yang sah. Dilarang keras: membuat konten yang melanggar hukum, melakukan reverse-engineering platform, atau menggunakan API secara berlebihan di luar batas wajar."
+          "body": "Layanan Forma Class hanya boleh digunakan untuk tujuan pendidikan yang sah. Dilarang keras: membuat konten yang melanggar hukum, melakukan reverse-engineering platform, atau menggunakan API secara berlebihan di luar batas wajar."
         },
         "3": {
           "title": "4. Kepemilikan konten",
-          "before": "Soal yang Anda buat melalui lembar ",
+          "before": "Soal yang Anda buat melalui Forma Class ",
           "strong": "tetap 100% milik Anda",
           "after": " atau institusi Anda. Kami tidak mengklaim kepemilikan atas konten buatan pengguna. Anda memberikan kami lisensi terbatas hanya untuk menyimpan dan menampilkan konten tersebut dalam platform."
         },

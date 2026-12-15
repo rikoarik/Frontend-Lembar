@@ -11,17 +11,18 @@ type AuthSidePanelProps = {
 
 export default function AuthSidePanel({ eyebrow, title, description, proofs }: AuthSidePanelProps) {
   const t = useTranslations('auth');
+  const common = useTranslations('common');
   const resolvedEyebrow = eyebrow ?? t('side.defaultEyebrow');
   const resolvedProofs = proofs ?? [t('side.proofPrivacy'), t('side.proofDraft')];
   return (
-    <aside className="hidden min-h-screen flex-col bg-ink px-unit-12 py-unit-8 text-white lg:flex">
+    <aside className="hidden min-h-screen flex-col bg-brand-accent px-unit-12 py-unit-8 text-white lg:flex">
       <Link
         href="/"
-        aria-label={`lembar — ${t('backToHome')}`}
+        aria-label={`${common('brand')} — ${t('backToHome')}`}
         className="flex w-fit items-center gap-unit-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed"
       >
-        <Logo variant="mark" alt="" width={32} height={32} priority />
-        <span className="font-h3 text-h3 font-semibold text-white">lembar</span>
+        <Logo variant="mark" tone="inverse" alt="" width={32} height={32} priority />
+        <span className="font-h3 text-h3 font-semibold text-white">{common('brand')}</span>
       </Link>
 
       <div className="my-auto flex max-w-[32rem] flex-col gap-unit-6 py-unit-16">

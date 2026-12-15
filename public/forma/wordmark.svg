@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
+  <path d="M5 36V27C5 13 16 4 31 4H59C58 17 49 24 36 24H32C20 24 11 28 5 36Z" fill="#0F3D32" />
+  <path d="M5 60V55C5 39 16 31 30 31H47C46 42 39 48 28 48C17 48 10 53 5 60Z" fill="#A8C7A1" />
+  <text x="74" y="43" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-1.2" fill="#0F3D32">Forma Class</text>
+</svg>

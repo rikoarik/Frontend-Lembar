@@ -65,18 +65,20 @@ export default function MarketingNavbar({
       style={{ position: 'sticky', top: 0, zIndex: 1000000 }}
       className="w-full border-b border-brand-line bg-brand-paper/90 backdrop-blur supports-[backdrop-filter]:bg-brand-paper/70"
     >
-      <div className="mx-auto flex min-h-control-lg max-w-container-max items-center justify-between gap-unit-4 px-margin-mobile py-unit-3 md:px-margin-desktop md:py-unit-4">
+      <div className="mx-auto flex min-h-control-lg max-w-container-max items-center justify-between gap-2 px-margin-mobile py-unit-3 md:px-6 lg:gap-unit-4 lg:py-unit-4 xl:px-margin-desktop">
         <Link
           href="/"
           aria-label={t('ariaHome')}
-          className="flex shrink-0 items-center gap-unit-2 text-brand-ink"
+          className="flex shrink-0 items-center gap-1.5 sm:gap-unit-2 text-brand-ink"
           onClick={closeMobile}
         >
-          <Logo variant="mark" alt="" priority />
-          <span className="sr-only">lembar</span>
+          <Logo variant="mark" alt="" width={30} height={30} priority />
+          <span className="font-h3 text-[17px] font-bold tracking-tight text-brand-accent sm:text-[20px]">
+            Forma Class
+          </span>
         </Link>
 
-        <nav aria-label={t('ariaSections')} className="hidden items-center gap-unit-1 md:flex">
+        <nav aria-label={t('ariaSections')} className="hidden items-center gap-unit-1 lg:flex">
           {marketingNavigation.map((item) => {
             const active = isActive(item, pathname);
             return (
@@ -98,7 +100,7 @@ export default function MarketingNavbar({
         </nav>
 
         <div className="flex shrink-0 items-center gap-unit-2">
-          <LocaleSwitcher className="hidden md:inline-flex items-center gap-2 text-sm" />
+          <LocaleSwitcher className="hidden lg:inline-flex items-center gap-2 text-sm" />
           {session ? (
             <Link
               href={session.homePath}
@@ -115,7 +117,7 @@ export default function MarketingNavbar({
             <>
               <Link
                 href={loginCta.href}
-                className="inline-flex h-control-md items-center rounded-md px-unit-2 text-label-semibold text-brand-ink hover:text-brand-accent sm:px-unit-3"
+                className="hidden h-control-md items-center rounded-md px-unit-2 text-label-semibold sm:inline-flex text-brand-ink hover:text-brand-accent sm:px-unit-3"
                 onClick={closeMobile}
               >
                 {tCta(loginCta.labelKey)}
@@ -133,7 +135,7 @@ export default function MarketingNavbar({
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex h-control-md w-control-md items-center justify-center rounded-md border border-brand-line text-brand-ink hover:bg-brand-paper focus-visible:outline-2 focus-visible:outline focus-visible:outline-brand-focus focus-visible:outline-offset-2 md:hidden"
+            className="inline-flex h-control-md w-control-md items-center justify-center rounded-md border border-brand-line text-brand-ink hover:bg-brand-paper focus-visible:outline-2 focus-visible:outline focus-visible:outline-brand-focus focus-visible:outline-offset-2 lg:hidden"
             aria-label={mobileOpen ? t('closeMenu') : t('openMenu')}
             aria-expanded={mobileOpen}
             aria-controls={menuId}
@@ -150,7 +152,7 @@ export default function MarketingNavbar({
         <div
           id={menuId}
           ref={panelRef}
-          className="border-t border-brand-line bg-brand-paper md:hidden"
+          className="border-t border-brand-line bg-brand-paper lg:hidden"
         >
           <nav
             aria-label={t('ariaMobile')}
@@ -177,7 +179,7 @@ export default function MarketingNavbar({
 
             <div className="my-unit-2 border-t border-brand-line" />
 
-            <LocaleSwitcher className="inline-flex items-center gap-2 text-sm px-unit-3 py-unit-2 md:hidden" />
+            <LocaleSwitcher className="inline-flex items-center gap-2 text-sm px-unit-3 py-unit-2 lg:hidden" />
 
             {session ? (
               <Link

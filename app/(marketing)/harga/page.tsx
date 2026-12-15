@@ -11,9 +11,9 @@ import JsonLd from '@/app/components/marketing/JsonLd';
 
 export async function generateMetadata(): Promise<Metadata> {
   return marketingMetadata('harga', {
-    title: 'Harga lembar — paket untuk guru dan sekolah',
+    title: 'Harga Forma Class — paket untuk guru dan sekolah',
     description:
-      'Lihat paket lembar yang tersedia dari katalog aktif atau hubungi tim untuk kebutuhan sekolah.',
+      'Lihat paket Forma Class yang tersedia dari katalog aktif atau hubungi tim untuk kebutuhan sekolah.',
     canonical: '/harga',
   });
 }
@@ -177,8 +177,8 @@ export default async function HargaPage() {
     '@type': 'WebPage',
     '@id': 'https://app.lembar.web.id/harga#webpage',
     url: 'https://app.lembar.web.id/harga',
-    name: 'Harga lembar — paket untuk guru dan sekolah',
-    description: 'Katalog paket lembar untuk guru dan kebutuhan institusi.',
+    name: 'Harga Forma Class — paket untuk guru dan sekolah',
+    description: 'Katalog paket Forma Class untuk guru dan kebutuhan institusi.',
     inLanguage: 'id',
   };
   // Prices and quotas must only be rendered from the live catalog. Marketing CMS

@@ -10,7 +10,7 @@ const ROUTES = [
   {
     name: 'home',
     path: '/',
-    heading: /Buat soal ujian otomatis dari materi kurikulum atau PDF Anda/i,
+    heading: /Buat soal ujian otomatis\. Tetap dalam kendali guru\./i,
     cta: /Mulai membuat soal/i,
   },
   {
@@ -31,7 +31,7 @@ for (const route of ROUTES) {
   test(`${route.name} renders`, async ({ page }, testInfo) => {
     await page.goto(route.path, { waitUntil: 'networkidle' });
 
-    await expect(page.getByLabel(/lembar.*beranda/i)).toBeVisible();
+    await expect(page.getByLabel(/Forma Class.*beranda/i)).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toContainText(route.heading);
     await expect(page.getByRole('link', { name: route.cta }).first()).toBeVisible();
 
