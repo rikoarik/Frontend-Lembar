@@ -54,7 +54,7 @@
       "priceFromCatalog": "Price follows the active catalog",
       "submit": "Continue to {plan}",
       "submitBusy": "Processing…",
-      "qrisNote": "Payment via QRIS. Secure and instant.",
+      "qrisNote": "Online payments are not available yet.",
       "error": {
         "notConfigured": "The payment gateway is not active yet. Contact our team on WhatsApp to upgrade manually.",
         "createOrder": "Could not create the order. Please try again.",
@@ -71,7 +71,7 @@
       "qrAlt": "QRIS payment code for the Lembar plan",
       "totalLabel": "Total payment",
       "expiresAt": "Valid until {datetime}",
-      "openProvider": "Open QRIS on Pakasir",
+      "openProvider": "Open payment page",
       "activationNote": "The plan activates automatically once payment is confirmed."
     },
     "trial": {

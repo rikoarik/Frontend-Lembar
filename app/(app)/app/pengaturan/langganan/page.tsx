@@ -2,9 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import QRCode from 'qrcode';
 import { useTranslations } from 'next-intl';
-import { Panel, Button } from '@/app/components/ui';
+import { Panel } from '@/app/components/ui';
 import { formatPrice, formatTokenLimit } from '@/src/lib/api/plans';
 import type { MePlanData, PublicPlan } from '@/src/lib/api/plans';
 import { planPricePublishable } from '@/src/lib/api/publicPlansSchema';
@@ -65,21 +64,12 @@ function TokenMeter({ used, limit }: { used: number; limit: number | null }) {
 
 export default function PlanUsageSettingsPage() {
   const t = useTranslations('subscription');
-  const { dateTime, number } = useLocaleFormat();
+  const { number } = useLocaleFormat();
   const [plan, setPlan] = useState<MePlanData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [upgradeLoading, setUpgradeLoading] = useState(false);
-  const [upgradeError, setUpgradeError] = useState('');
   const [upgradePlan, setUpgradePlan] = useState<'pro' | 'plus'>('pro');
   const [catalog, setCatalog] = useState<PublicPlan[]>([]);
-  const [checkout, setCheckout] = useState<{
-    qrImage: string;
-    paymentUrl: string;
-    totalPayment: number;
-    expiredAt: string | null;
-  } | null>(null);
-
   useEffect(() => {
     let cancelled = false;
     fetch('/v1/me/plan', { credentials: 'include' })
@@ -122,53 +112,6 @@ export default function PlanUsageSettingsPage() {
     // The translator identity is stable per locale; re-fetching on every render is not desired.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const handleUpgrade = async () => {
-    setUpgradeLoading(true);
-    setUpgradeError('');
-    try {
-      // orderId is a client-generated idempotency key; amount is always derived server-side
-      const orderId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-      const res = await fetch('/v1/payment/pakasir/create-order', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ orderId, toPlan: upgradePlan }),
-      });
-      const json = (await res.json()) as {
-        paymentUrl?: string;
-        qrString?: string;
-        totalPayment?: number;
-        expiredAt?: string | null;
-        error?: { code?: string; message?: string };
-      };
-      if (res.ok && json.paymentUrl && json.qrString) {
-        const qrImage = await QRCode.toDataURL(json.qrString, {
-          width: 320,
-          margin: 2,
-          color: { dark: '#1e1814', light: '#ffffff' },
-          errorCorrectionLevel: 'M',
-        });
-        setCheckout({
-          qrImage,
-          paymentUrl: json.paymentUrl,
-          totalPayment: json.totalPayment ?? 0,
-          expiredAt: json.expiredAt ?? null,
-        });
-        return;
-      }
-      const code = json.error?.code ?? '';
-      if (code === 'PAYMENT_NOT_CONFIGURED') {
-        setUpgradeError(t('upgrade.error.notConfigured'));
-      } else {
-        setUpgradeError(json.error?.message ?? t('upgrade.error.createOrder'));
-      }
-    } catch {
-      setUpgradeError(t('upgrade.error.offline'));
-    } finally {
-      setUpgradeLoading(false);
-    }
-  };
 
   if (loading) {
     return (
@@ -285,100 +228,17 @@ export default function PlanUsageSettingsPage() {
                 </button>
               ))}
             </div>
-            {upgradeError && (
-              <div
-                className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
-                role="alert"
-              >
-                <p>{upgradeError}</p>
-                {upgradeError.includes('WhatsApp') && (
-                  <Link
-                    href={WA_LINK}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-red-800 underline"
-                  >
-                    {t('upgrade.error.contactWhatsapp')}
-                  </Link>
-                )}
-              </div>
-            )}
-            <Button onClick={handleUpgrade} disabled={upgradeLoading}>
-              {upgradeLoading
-                ? t('upgrade.submitBusy')
-                : t('upgrade.submit', { plan: t(`upgrade.plans.${upgradePlan}.label`) })}
-            </Button>
-            <p className="text-body-xs text-[#6d665d]">{t('upgrade.qrisNote')}</p>
-          </div>
-        </Panel>
-      )}
-
-      {checkout && (
-        <div
-          className="fixed inset-0 z-50 grid place-items-center bg-[#1e1814]/45 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="qris-title"
-          onClick={() => setCheckout(null)}
-        >
-          <div
-            className="w-full max-w-md rounded-3xl border border-[#e6dfd4] bg-[#fbf8f2] p-5 shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">
-                  {t('checkout.eyebrow')}
-                </p>
-                <h2 id="qris-title" className="mt-1 text-xl font-semibold text-brand-ink">
-                  {t('checkout.title')}
-                </h2>
-                <p className="mt-1 text-sm text-[#6d665d]">{t('checkout.description')}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setCheckout(null)}
-                className="rounded-full border border-[#e6dfd4] bg-white px-3 py-1 text-sm text-[#6d665d]"
-                aria-label={t('checkout.closeAria')}
-              >
-                {t('checkout.close')}
-              </button>
-            </div>
-
-            <div className="mx-auto mt-5 w-fit rounded-2xl border border-[#e6dfd4] bg-white p-3 shadow-sm">
-              {/* QR data stays local in the browser; it is never sent to an image service. */}
-              <img src={checkout.qrImage} alt={t('checkout.qrAlt')} className="h-64 w-64" />
-            </div>
-
-            <div className="mt-5 rounded-2xl border border-[#e6dfd4] bg-white p-4 text-center">
-              <p className="text-xs text-[#6d665d]">{t('checkout.totalLabel')}</p>
-              <p className="mt-1 text-2xl font-bold text-brand-ink">
-                {number(checkout.totalPayment, {
-                  style: 'currency',
-                  currency: 'IDR',
-                  maximumFractionDigits: 0,
-                })}
-              </p>
-              {checkout.expiredAt && (
-                <p className="mt-1 text-xs text-[#6d665d]">
-                  {t('checkout.expiresAt', { datetime: dateTime(checkout.expiredAt) })}
-                </p>
-              )}
-            </div>
-
+            <p className="text-body-sm text-[#6d665d]">{t('upgrade.error.notConfigured')}</p>
             <Link
-              href={checkout.paymentUrl}
+              href={WA_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex w-full items-center justify-center rounded-xl bg-brand-accent px-4 py-3 text-sm font-semibold text-white"
+              className="inline-flex w-fit items-center rounded-md bg-brand-accent px-4 py-3 text-white"
             >
-              {t('checkout.openProvider')}
+              {t('upgrade.error.contactWhatsapp')}
             </Link>
-            <p className="mt-3 text-center text-xs text-[#6d665d]">
-              {t('checkout.activationNote')}
-            </p>
           </div>
-        </div>
+        </Panel>
       )}
     </div>
   );
