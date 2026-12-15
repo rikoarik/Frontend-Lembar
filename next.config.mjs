@@ -65,8 +65,19 @@ const nextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: permissionsPolicy },
           { key: 'X-Frame-Options', value: 'DENY' },
+          ...(shouldUpgradeInsecureRequests && !isDev
+            ? [{ key: 'Strict-Transport-Security', value: 'max-age=31536000' }]
+            : []),
         ],
       },
+      ...['/attempt/:path*', '/bagikan/:path*', '/v1/public/shares/:path*'].map((source) => ({
+        source,
+        headers: [
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Cache-Control', value: 'private, no-store' },
+        ],
+      })),
     ];
   },
 };
