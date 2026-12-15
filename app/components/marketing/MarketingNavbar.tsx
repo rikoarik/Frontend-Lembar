@@ -161,7 +161,12 @@ export default function MarketingNavbar({
         <div
           id={menuId}
           ref={panelRef}
-          className="border-t border-brand-line bg-inherit lg:hidden overflow-y-auto max-h-[calc(100dvh-72px)]"
+          style={{
+            maxHeight: 'calc(100dvh - 5rem)',
+            overflowY: 'auto',
+            overscrollBehavior: 'contain',
+          }}
+          className="border-t border-brand-line bg-inherit lg:hidden"
         >
           <nav
             aria-label={t('ariaMobile')}

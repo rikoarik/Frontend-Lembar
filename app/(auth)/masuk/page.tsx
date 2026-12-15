@@ -94,8 +94,12 @@ export default function LoginPage() {
         }
       >
         <div className="flex flex-col gap-5">
-          <GoogleAuthButton intent="masuk" />
-          <AuthMethodDivider />
+          {process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED !== 'false' && (
+            <>
+              <GoogleAuthButton intent="masuk" />
+              <AuthMethodDivider />
+            </>
+          )}
         </div>
         <form onSubmit={onSubmit} className="flex flex-col gap-3.5" noValidate>
           <FormStatus

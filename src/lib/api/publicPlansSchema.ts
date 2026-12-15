@@ -90,7 +90,11 @@ export function planPricePublishable(plan: { key: string }): boolean {
  */
 export function publicPlansUrl(origin?: string): string {
   const base =
-    origin ?? process.env.NEXT_PUBLIC_APP_URL ?? `http://localhost:${process.env.PORT ?? 3000}`;
+    origin ??
+    (process.env.NEXT_PUBLIC_APP_URL?.trim() ||
+      (process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : `http://localhost:${process.env.PORT ?? 3000}`));
   return `${base.replace(/\/+$/, '')}${PUBLIC_PLANS_PATH}`;
 }
 

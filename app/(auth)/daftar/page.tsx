@@ -101,11 +101,21 @@ export default function RegisterPage() {
         foot={
           <span className="font-body-sm text-body-sm text-secondary">
             {t('register.termsIntro')}{' '}
-            <Link href="/legal/syarat" className="text-burgundy hover:underline">
+            <Link
+              target="_blank"
+              rel="noopener noreferrer"
+              href="/legal/syarat"
+              className="text-burgundy hover:underline"
+            >
               {t('register.termsLink')}
             </Link>{' '}
             {t('register.termsAnd')}{' '}
-            <Link href="/legal/privasi" className="text-burgundy hover:underline">
+            <Link
+              target="_blank"
+              rel="noopener noreferrer"
+              href="/legal/privasi"
+              className="text-burgundy hover:underline"
+            >
               {t('register.privacyLink')}
             </Link>
             .
@@ -113,8 +123,12 @@ export default function RegisterPage() {
         }
       >
         <div className="flex flex-col gap-5">
-          <GoogleAuthButton intent="daftar" />
-          <AuthMethodDivider />
+          {process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED !== 'false' && (
+            <>
+              <GoogleAuthButton intent="daftar" />
+              <AuthMethodDivider />
+            </>
+          )}
         </div>
         <form onSubmit={onSubmit} className="flex flex-col gap-3.5" noValidate>
           <FormStatus

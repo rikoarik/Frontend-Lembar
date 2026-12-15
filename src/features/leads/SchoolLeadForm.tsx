@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { leadsService } from '@/src/services/leads/leadsService';
 import { useLeadSubmit } from './state/useLeadSubmit';
@@ -68,6 +69,7 @@ function FormStatus({ message, tone }: { message?: string; tone: 'idle' | 'alert
 }
 
 export default function SchoolLeadForm() {
+  const t = useTranslations('leads');
   const [form, setForm] = useState<LeadFormInput>(initialForm);
   const [localErrors, setLocalErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const submit = useLeadSubmit({
@@ -75,15 +77,23 @@ export default function SchoolLeadForm() {
   });
 
   const errors = {
-    name: fieldError(localErrors, submit.fieldErrors, 'name'),
-    contact: fieldError(localErrors, submit.fieldErrors, 'contact'),
-    email: fieldError(localErrors, submit.fieldErrors, 'email'),
-    phone: fieldError(localErrors, submit.fieldErrors, 'phone'),
-    school: fieldError(localErrors, submit.fieldErrors, 'school'),
-    role: fieldError(localErrors, submit.fieldErrors, 'role'),
-    teacherCount: fieldError(localErrors, submit.fieldErrors, 'teacherCount'),
-    goal: fieldError(localErrors, submit.fieldErrors, 'goal'),
-    consent: fieldError(localErrors, submit.fieldErrors, 'consent'),
+    name: fieldError(localErrors, submit.fieldErrors, 'name') ? t('validation.name') : undefined,
+    contact: fieldError(localErrors, submit.fieldErrors, 'contact')
+      ? t('validation.contact')
+      : undefined,
+    email: fieldError(localErrors, submit.fieldErrors, 'email') ? t('validation.email') : undefined,
+    phone: fieldError(localErrors, submit.fieldErrors, 'phone') ? t('validation.phone') : undefined,
+    school: fieldError(localErrors, submit.fieldErrors, 'school')
+      ? t('validation.school')
+      : undefined,
+    role: fieldError(localErrors, submit.fieldErrors, 'role') ? t('validation.role') : undefined,
+    teacherCount: fieldError(localErrors, submit.fieldErrors, 'teacherCount')
+      ? t('validation.teacherCount')
+      : undefined,
+    goal: fieldError(localErrors, submit.fieldErrors, 'goal') ? t('validation.goal') : undefined,
+    consent: fieldError(localErrors, submit.fieldErrors, 'consent')
+      ? t('validation.consent')
+      : undefined,
   };
 
   const update = <K extends keyof LeadFormInput>(key: K, value: LeadFormInput[K]) => {
@@ -132,27 +142,33 @@ export default function SchoolLeadForm() {
       aria-busy={submit.busy}
     >
       <div className="flex flex-col gap-unit-2">
-        <h2 className="font-h3 text-h3 text-ink">Minta konsultasi sekolah</h2>
-        <p className="font-body-sm text-body-sm text-secondary">
-          Isi data singkat. Tim lembar akan meninjau kebutuhan sekolah sebelum menghubungi Anda.
-        </p>
+        <h2 className="font-h3 text-h3 text-ink">{t('title')}</h2>
+        <p className="font-body-sm text-body-sm text-secondary">{t('description')}</p>
       </div>
 
       <FormStatus
         tone={submit.error ? 'alert' : submit.submitted ? 'success' : 'idle'}
-        message={submit.statusMessage}
+        message={
+          submit.busy
+            ? t('status.sending')
+            : submit.submitted
+              ? t('status.sent')
+              : submit.error
+                ? t(`errors.${submit.error.code}`)
+                : undefined
+        }
       />
 
       <div className="flex flex-col gap-unit-2">
         <label htmlFor="lead-name" className={labelClass}>
-          Nama
+          {t('labels.name')}
         </label>
         <input
           id="lead-name"
           value={form.name}
           onChange={(event) => update('name', event.target.value)}
           className={fieldClass}
-          placeholder="Nama lengkap"
+          placeholder={t('placeholders.name')}
           aria-invalid={errors.name ? true : undefined}
           aria-describedby={describedBy(errors.name ? 'lead-name-error' : undefined)}
           disabled={submit.busy}
@@ -165,9 +181,9 @@ export default function SchoolLeadForm() {
       </div>
 
       <fieldset className="flex flex-col gap-unit-3">
-        <legend className={labelClass}>Kontak kerja</legend>
+        <legend className={labelClass}>{t('labels.contactLegend')}</legend>
         <p id="lead-contact-help" className={helpClass}>
-          Isi email kerja atau nomor telepon kerja. Salah satu cukup.
+          {t('contactHelp')}
         </p>
         {errors.contact ? (
           <p id="lead-contact-error" role="alert" className={errorClass}>
@@ -177,7 +193,7 @@ export default function SchoolLeadForm() {
         <div className="grid grid-cols-1 gap-unit-4 sm:grid-cols-2">
           <div className="flex flex-col gap-unit-2">
             <label htmlFor="lead-email" className={labelClass}>
-              Email kerja
+              {t('labels.email')}
             </label>
             <input
               id="lead-email"
@@ -185,7 +201,7 @@ export default function SchoolLeadForm() {
               value={form.email}
               onChange={(event) => update('email', event.target.value)}
               className={fieldClass}
-              placeholder="nama@sekolah.sch.id"
+              placeholder={t('placeholders.email')}
               aria-invalid={errors.email || errors.contact ? true : undefined}
               aria-describedby={describedBy(
                 'lead-contact-help',
@@ -202,7 +218,7 @@ export default function SchoolLeadForm() {
           </div>
           <div className="flex flex-col gap-unit-2">
             <label htmlFor="lead-phone" className={labelClass}>
-              Nomor telepon kerja
+              {t('labels.phone')}
             </label>
             <input
               id="lead-phone"
@@ -211,7 +227,7 @@ export default function SchoolLeadForm() {
               value={form.phone}
               onChange={(event) => update('phone', event.target.value)}
               className={fieldClass}
-              placeholder="081234567890"
+              placeholder={t('placeholders.phone')}
               aria-invalid={errors.phone || errors.contact ? true : undefined}
               aria-describedby={describedBy(
                 'lead-contact-help',
@@ -232,14 +248,14 @@ export default function SchoolLeadForm() {
       <div className="grid grid-cols-1 gap-unit-4 sm:grid-cols-2">
         <div className="flex flex-col gap-unit-2 sm:col-span-2">
           <label htmlFor="lead-school" className={labelClass}>
-            Sekolah
+            {t('labels.school')}
           </label>
           <input
             id="lead-school"
             value={form.school}
             onChange={(event) => update('school', event.target.value)}
             className={fieldClass}
-            placeholder="Nama sekolah"
+            placeholder={t('placeholders.school')}
             aria-invalid={errors.school ? true : undefined}
             aria-describedby={describedBy(errors.school ? 'lead-school-error' : undefined)}
             disabled={submit.busy}
@@ -253,7 +269,7 @@ export default function SchoolLeadForm() {
 
         <div className="flex flex-col gap-unit-2">
           <label htmlFor="lead-role" className={labelClass}>
-            Peran
+            {t('labels.role')}
           </label>
           <select
             id="lead-role"
@@ -264,11 +280,11 @@ export default function SchoolLeadForm() {
             aria-describedby={describedBy(errors.role ? 'lead-role-error' : undefined)}
             disabled={submit.busy}
           >
-            <option value="">Pilih peran</option>
-            <option value="kepala_sekolah">Kepala Sekolah</option>
-            <option value="guru">Guru</option>
-            <option value="kurikulum">Kurikulum</option>
-            <option value="lainnya">Lainnya</option>
+            <option value="">{t('roleOptions.placeholder')}</option>
+            <option value="kepala_sekolah">{t('roleOptions.principal')}</option>
+            <option value="guru">{t('roleOptions.teacher')}</option>
+            <option value="kurikulum">{t('roleOptions.curriculum')}</option>
+            <option value="lainnya">{t('roleOptions.other')}</option>
           </select>
           {errors.role ? (
             <p id="lead-role-error" className={errorClass}>
@@ -279,16 +295,18 @@ export default function SchoolLeadForm() {
 
         <div className="flex flex-col gap-unit-2">
           <label htmlFor="lead-teacher-count" className={labelClass}>
-            Perkiraan jumlah guru
+            {t('labels.teacherCount')}
           </label>
           <input
             id="lead-teacher-count"
             type="number"
             min="1"
+            max="5000"
+            step="1"
             value={form.teacherCount}
             onChange={(event) => update('teacherCount', event.target.value)}
             className={fieldClass}
-            placeholder="Contoh: 24"
+            placeholder={t('placeholders.teacherCount')}
             aria-invalid={errors.teacherCount ? true : undefined}
             aria-describedby={describedBy(
               errors.teacherCount ? 'lead-teacher-count-error' : undefined,
@@ -305,14 +323,14 @@ export default function SchoolLeadForm() {
 
       <div className="flex flex-col gap-unit-2">
         <label htmlFor="lead-goal" className={labelClass}>
-          Tujuan (opsional)
+          {t('labels.goal')}
         </label>
         <textarea
           id="lead-goal"
           value={form.goal}
           onChange={(event) => update('goal', event.target.value)}
           className={`${fieldClass} min-h-28 resize-y`}
-          placeholder="Ceritakan kebutuhan sekolah secara singkat"
+          placeholder={t('placeholders.goal')}
           aria-invalid={errors.goal ? true : undefined}
           aria-describedby={describedBy(
             'lead-goal-help',
@@ -321,7 +339,7 @@ export default function SchoolLeadForm() {
           disabled={submit.busy}
         />
         <p id="lead-goal-help" className={helpClass}>
-          Jangan tulis data siswa atau informasi sensitif.
+          {t('goalHelp')}
         </p>
         {errors.goal ? (
           <p id="lead-goal-error" className={errorClass}>
@@ -343,7 +361,7 @@ export default function SchoolLeadForm() {
         />
         <div className="flex flex-col gap-1">
           <label htmlFor="lead-consent" className="font-body-sm text-body-sm text-ink">
-            Saya menyetujui pemrosesan data untuk menindaklanjuti permintaan sekolah.
+            {t('labels.consent')}
           </label>
           {errors.consent ? (
             <p id="lead-consent-error" className={errorClass}>
@@ -358,7 +376,7 @@ export default function SchoolLeadForm() {
         disabled={submit.busy}
         className="min-h-12 rounded-lg bg-burgundy px-unit-6 py-unit-3 font-label-semibold text-body-default text-on-primary transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:bg-secondary disabled:text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/30 focus-visible:ring-offset-2"
       >
-        {submit.busy ? 'Mengirim…' : 'Kirim permintaan'}
+        {submit.busy ? t('actions.submitting') : t('actions.submit')}
       </button>
     </form>
   );

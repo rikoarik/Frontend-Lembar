@@ -30,7 +30,7 @@
     "popular": "Populer",
     "landing": {
       "emptyTitle": "Paket untuk guru dan sekolah",
-      "emptyBody": "Bandingkan kuota pembuatan soal untuk kelas Anda atau pelajari cara mengelola akses guru di satu sekolah.",
+      "emptyBody": "Harga dan kuota belum tersedia. Silakan cek kembali nanti.",
       "viewPlans": "Lihat paket",
       "title": "Pilih sesuai kebutuhan kelas.",
       "body": "Harga dan batas kuota pembuatan soal di bawah ini diambil langsung dari katalog paket aktif.",
@@ -45,7 +45,7 @@
       "yearly": "/ tahun"
     },
     "catalogUpdate": {
-      "eyebrow": "Katalog diperbarui",
+      "eyebrow": "Menunggu katalog",
       "name": "Plus",
       "subtitle": "Untuk kebutuhan pembuatan soal yang lebih besar.",
       "price": "Sedang disiapkan",
@@ -67,7 +67,7 @@
       "quotaAnswer": "Kuota terpakai setiap kali Anda membuat draft soal. Batas tiap paket mengikuti katalog aktif yang ditampilkan di halaman ini.",
       "billingQuestion": "Apakah ada biaya tersembunyi?",
       "billingAnswer": "Detail harga dan metode pembayaran mengikuti informasi yang ditampilkan pada saat transaksi. Periksa ringkasan sebelum melanjutkan pembayaran.",
-      "upgradeQuestion": "Bagaimana cara upgrade ke Pro?",
+      "upgradeQuestion": "Bagaimana cara upgrade ke Plus?",
       "upgradeAnswer": "Masuk ke akun Anda → Pengaturan → Paket & Kuota, lalu pilih paket untuk melakukan pembayaran."
     },
     "cta": {

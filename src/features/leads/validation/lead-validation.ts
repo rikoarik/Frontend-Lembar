@@ -73,7 +73,7 @@ export function validateLeadForm(input: LeadFormInput): ValidationResult {
   }
 
   const teacherCount = Number(input.teacherCount);
-  if (!Number.isFinite(teacherCount) || teacherCount <= 0 || teacherCount > 5000) {
+  if (!Number.isInteger(teacherCount) || teacherCount <= 0 || teacherCount > 5000) {
     push(failures, 'teacherCount', 'Perkiraan jumlah guru tidak valid.');
   }
 
