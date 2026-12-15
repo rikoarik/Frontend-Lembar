@@ -1,4 +1,7 @@
 import { cookies } from 'next/headers';
+import { backendBaseUrl } from './backendOrigin';
+
+export { backendBaseUrl } from './backendOrigin';
 
 export const SESSION_COOKIE = 'lembar_session';
 export const JWT_COOKIE = 'lembar_token';
@@ -10,14 +13,6 @@ export const TRIAL_DEVICE_COOKIE = '__Host-lembar_trial_device';
 export function isMockApiMode(): boolean {
   if (process.env.NODE_ENV === 'production') return false;
   return process.env.NEXT_PUBLIC_API_MODE !== 'live';
-}
-
-export function backendBaseUrl(): string {
-  const raw =
-    process.env.BACKEND_API_BASE_URL ||
-    process.env.NEXT_PUBLIC_BACKEND_API_BASE_URL ||
-    'https://api.lembar.web.id';
-  return raw.replace(/\/$/, '');
 }
 
 export function appOrigin(): string {

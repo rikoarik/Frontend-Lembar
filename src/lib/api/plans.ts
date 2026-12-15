@@ -7,7 +7,7 @@
  */
 
 import type { NumberFormat } from '@/src/i18n/formats';
-import { backendBaseUrl } from './session';
+import { backendBaseUrl } from './backendOrigin';
 import {
   parsePublicPlans,
   planPricePublishable,
@@ -96,7 +96,7 @@ export async function fetchPublicPlans(opts?: FetchPublicPlansOptions): Promise<
   try {
     // Avoid self-fetching a protected Vercel preview or localhost.
     const url =
-      process.env.VERCEL === '1' && !opts?.baseUrl
+      typeof window === 'undefined' && process.env.VERCEL === '1' && !opts?.baseUrl
         ? `${backendBaseUrl()}${PUBLIC_PLANS_PATH}`
         : publicPlansUrl(opts?.baseUrl);
     const res = await doFetch(url);

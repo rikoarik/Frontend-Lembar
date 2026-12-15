@@ -35,9 +35,11 @@ import { describe, expect, it } from 'vitest';
 const SOURCE = readFileSync('src/lib/api/plans.ts', 'utf8');
 
 describe('public plan catalog provenance', () => {
-  it('reads the catalog from the app origin, never from an env-provided backend host', () => {
+  it('keeps browser requests on the app origin and allows server-only Vercel catalog reads', () => {
     expect(SOURCE).toContain("from './publicPlansSchema'");
     expect(SOURCE).toMatch(/publicPlansUrl\(opts\?\.baseUrl\)/);
+    expect(SOURCE).toContain("typeof window === 'undefined'");
+    expect(SOURCE).toContain("process.env.VERCEL === '1'");
     expect(SOURCE).not.toMatch(/BACKEND_API_BASE_URL/);
     expect(SOURCE).not.toMatch(/NEXT_PUBLIC_BACKEND_API_BASE_URL/);
   });

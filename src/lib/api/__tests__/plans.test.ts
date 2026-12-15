@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { describe, expect, it, vi } from 'vitest';
 import { fetchPublicPlans, formatPrice, formatTokenLimit } from '../plans';
 import type { NumberFormat } from '@/src/i18n/formats';
