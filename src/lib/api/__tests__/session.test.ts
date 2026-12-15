@@ -26,6 +26,30 @@ describe('mePayloadFromBackendUser', () => {
     });
   });
 
+  it('uses the actual workspaceId from the authenticated Fastify response', () => {
+    const me = mePayloadFromBackendUser({
+      id: 'user-1',
+      name: 'QA Teacher',
+      roles: ['teacher'],
+      workspaceId: '5b7b5b30-2b2f-4937-8965-983a8600de34',
+    });
+
+    expect(me.activeWorkspaceId).toBe('5b7b5b30-2b2f-4937-8965-983a8600de34');
+    expect(me.activeWorkspace).toMatchObject({ type: 'personal', role: 'teacher' });
+    expect(me.context.workspaceIds).toEqual(['5b7b5b30-2b2f-4937-8965-983a8600de34']);
+  });
+
+  it('does not invent a workspace when the backend has none', () => {
+    const me = mePayloadFromBackendUser({
+      id: 'user-1',
+      roles: ['teacher'],
+      workspaceId: null,
+    }, undefined, 'untrusted-cookie-workspace');
+
+    expect(me.activeWorkspace).toBeNull();
+    expect(me.workspaces).toEqual([]);
+  });
+
   it('preserves backend workspace memberships and selects the preferred workspace', () => {
     const me = mePayloadFromBackendUser(
       {

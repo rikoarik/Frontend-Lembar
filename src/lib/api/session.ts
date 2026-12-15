@@ -217,6 +217,10 @@ export function mePayloadFromBackendUser(
     ...(user.workspaces ?? []),
     ...(user.activeWorkspace ? [user.activeWorkspace] : []),
     ...(user.workspace ? [user.workspace] : []),
+    // Fastify's authenticated /auth/me response includes a canonical workspaceId
+    // even when no expanded workspace object is present. Use that real scope;
+    // never manufacture an id from the account or a client cookie.
+    ...(user.workspaceId?.trim() ? [{ id: user.workspaceId, role: undefined, name: undefined, type: undefined, permissions: undefined }] : []),
   ].filter((workspace, index, all) => {
     if (!workspace.id) return false;
     return all.findIndex((candidate) => candidate.id === workspace.id) === index;

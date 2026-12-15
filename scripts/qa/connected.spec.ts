@@ -56,7 +56,8 @@ test('@auth registration, invalid credentials, UI login, duplicate account and l
       const loginResponse = page.waitForResponse((r) => r.url().endsWith('/v1/auth/login') && r.request().method() === 'POST');
       await page.locator('form button[type="submit"]').click();
       expect((await loginResponse).status(), 'Browser login API response').toBe(200);
-      await json(await context.request.get('/v1/me'), 200, 'current user after browser login');
+      const me = await json(await context.request.get('/v1/me'), 200, 'current user after browser login');
+      expect(me.data.activeWorkspace?.id).toBeTruthy();
       await expect(page).toHaveURL(/\/app(?:\/|\?|$)/, { timeout: 30_000 });
       await expect(page.locator('body')).not.toContainText('Gagal memuat ringkasan. Coba lagi.');
       expect((await context.cookies()).some((cookie) => cookie.name === 'lembar_token' && cookie.httpOnly)).toBe(true);

@@ -41,6 +41,12 @@ describe('proxy session guards', () => {
     });
   });
 
+  it('does not redirect a rejected session back into the protected layout', () => {
+    const token = jwt({ exp: Math.floor(Date.now() / 1000) + 600, roles: ['teacher'] });
+    const response = proxy(request('/masuk?session=expired', `lembar_token=${token}`));
+    expect(response.headers.get('x-middleware-next')).toBe('1');
+  });
+
   it('allows a fresh superadmin JWT into the ops shell', () => {
     const token = jwt({ exp: Math.floor(Date.now() / 1000) + 600, roles: ['superadmin'] });
     const response = proxy(request('/ops', `lembar_token=${token}; lembar_roles=superadmin`));
