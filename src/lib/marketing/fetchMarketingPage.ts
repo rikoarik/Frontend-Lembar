@@ -1,9 +1,10 @@
+import { backendBaseUrl } from '@/src/lib/api/session';
+import { getLocale } from 'next-intl/server';
 import type { components } from '@/src/lib/api/schema';
 
 export type MarketingPageDocument = components['schemas']['MarketingPageDocument'];
 export type MarketingSlug = MarketingPageDocument['slug'];
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? '/api';
 const TIMEOUT_MS = 3000;
 
 /**
@@ -14,25 +15,36 @@ const TIMEOUT_MS = 3000;
 export async function fetchMarketingPage(
   slug: MarketingSlug,
 ): Promise<MarketingPageDocument | null> {
-  const url = `${API_BASE}/v1/public/marketing/pages/${slug}?locale=id-ID`;
+  // Only Indonesian documents are currently published by the CMS.
+  if ((await getLocale()) === 'en') return null;
+  const url = `${backendBaseUrl()}/v1/public/marketing/pages/${slug}?locale=id-ID`;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-
     const res = await fetch(url, {
       signal: controller.signal,
       next: { revalidate: 300, tags: [`marketing-page-${slug}`] },
       headers: { Accept: 'application/json' },
     });
 
-    clearTimeout(timer);
-
     if (!res.ok) return null;
 
     const json = (await res.json()) as { data: MarketingPageDocument };
-    return json.data ?? null;
+    const blocks = json?.data?.blocks;
+    if (
+      !json?.data?.seo ||
+      !Array.isArray(blocks) ||
+      !blocks.length ||
+      blocks.some((block) => !block || typeof block.type !== 'string')
+    )
+      return null;
+    if (slug === 'home' && blocks.every((block) => block.type === 'pricing')) return null;
+    return json.data;
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
