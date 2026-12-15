@@ -108,28 +108,47 @@ export function OpsCatalogSection({
   } | null>(null);
   const [addGradeCustom, setAddGradeCustom] = useState(false);
   const [addGradeCustomLabel, setAddGradeCustomLabel] = useState('');
+  const [showAddMaterial, setShowAddMaterial] = useState(false);
   const [materialSubjectId, setMaterialSubjectId] = useState('');
-  const [materialLabel, setMaterialLabel] = useState('');
-  const [materials, setMaterials] = useState<{ id: string; label: string; status: string }[]>([]);
-  const [materialsLoading, setMaterialsLoading] = useState(false);
+  const [materialOutcomeId, setMaterialOutcomeId] = useState('');
+  const [materialOutcomes, setMaterialOutcomes] = useState<{ id: string; label: string }[]>([]);
+  const [materialCode, setMaterialCode] = useState('');
+  const [materialTitle, setMaterialTitle] = useState('');
+  const [materialKind, setMaterialKind] = useState<
+    'lesson' | 'exercise' | 'reading' | 'video' | 'assessment' | 'reference'
+  >('lesson');
+  const [materialSourceRights, setMaterialSourceRights] = useState<
+    | 'license:internal'
+    | 'license:cc-by'
+    | 'license:cc-by-sa'
+    | 'license:cc-by-nc'
+    | 'license:cc-by-nd'
+    | 'license:unknown'
+  >('license:internal');
+  const [materialPublish, setMaterialPublish] = useState(true);
   const [materialSaving, setMaterialSaving] = useState(false);
+  useEffect(() => {
+    if (!materialSubjectId) return;
+    let cancelled = false;
+    adminService.listOutcomes(materialSubjectId).then((result) => {
+      if (!cancelled && result.ok) setMaterialOutcomes(result.value);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [materialSubjectId]);
+
+  // Clearing the dependent outcome state belongs to the change handler, not the
+  // effect: setState inside an effect body triggers a cascading re-render.
+  const handleMaterialSubjectChange = (value: string) => {
+    setMaterialSubjectId(value);
+    setMaterialOutcomeId('');
+    if (!value) setMaterialOutcomes([]);
+  };
+
   const activeGradesCount = catalogGrades.filter((g) => g.status === 'active').length;
   const selectedGradeObj = catalogGrades.find((g) => g.id === catalogSelectedGrade);
   const activeSubjectsCount = catalogSubjects.filter((s) => s.status === 'active').length;
-  const materialSubject = catalogSubjects.find((subject) => subject.id === materialSubjectId);
-
-  useEffect(() => {
-    if (!catalogSelectedGrade || !materialSubjectId) {
-      setMaterials([]);
-      return;
-    }
-    setMaterialsLoading(true);
-    adminService.listCatalogMaterials(catalogSelectedGrade, materialSubjectId).then((result) => {
-      if (result.ok) setMaterials(result.value);
-      else setToast(`Gagal memuat materi: ${result.error.safeMessage}`);
-      setMaterialsLoading(false);
-    });
-  }, [catalogSelectedGrade, materialSubjectId, setToast]);
 
   const refreshCatalog = () => {
     setCatalogLoading(true);
@@ -260,6 +279,153 @@ export function OpsCatalogSection({
       </div>
 
       {catalogLoading ? <AdminContentLoading /> : null}
+
+      <section className="rounded-2xl border border-[#ddd4c8]/80 bg-white p-5">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h3 className="text-[14px] font-bold text-[#171717]">Materi</h3>
+            <p className="text-[12px] text-[#57534e]">
+              Buat materi dari CP/outcome yang sudah ada.
+            </p>
+          </div>
+          <Button size="sm" onClick={() => setShowAddMaterial((v) => !v)}>
+            {showAddMaterial ? 'Batal' : 'Tambah Materi'}
+          </Button>
+        </div>
+        {showAddMaterial ? (
+          <form
+            className="mt-4 grid gap-3 md:grid-cols-2"
+            onSubmit={async (event) => {
+              event.preventDefault();
+              if (!materialOutcomeId || !materialCode.trim() || !materialTitle.trim()) return;
+              setMaterialSaving(true);
+              const result = await adminService.createMaterial({
+                outcomeId: materialOutcomeId,
+                code: materialCode.trim(),
+                title: materialTitle.trim(),
+                kind: materialKind,
+                sourceRights: materialSourceRights,
+                publish: materialPublish,
+              });
+              setMaterialSaving(false);
+              if (!result.ok) return setToast(`Gagal: ${result.error.safeMessage}`);
+              setToast(
+                `Materi \"${result.value.title}\" ${result.value.published ? 'dipublikasikan' : 'disimpan sebagai draft'}.`,
+              );
+              setShowAddMaterial(false);
+              setMaterialCode('');
+              setMaterialTitle('');
+              setMaterialOutcomeId('');
+            }}
+          >
+            <label className="text-[12px] text-[#57534e]">
+              Mapel
+              <select
+                required
+                className="mt-1 w-full rounded-xl border border-[#ddd4c8] bg-white px-3 py-2 text-[#171717]"
+                value={materialSubjectId}
+                onChange={(e) => handleMaterialSubjectChange(e.target.value)}
+              >
+                <option value="">Pilih mapel</option>
+                {catalogSubjects.map((subject) => (
+                  <option key={subject.id} value={subject.id}>
+                    {subject.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="text-[12px] text-[#57534e]">
+              CP / Outcome
+              <select
+                required
+                disabled={!materialSubjectId}
+                className="mt-1 w-full rounded-xl border border-[#ddd4c8] bg-white px-3 py-2 text-[#171717]"
+                value={materialOutcomeId}
+                onChange={(e) => setMaterialOutcomeId(e.target.value)}
+              >
+                <option value="">Pilih CP</option>
+                {materialOutcomes.map((outcome) => (
+                  <option key={outcome.id} value={outcome.id}>
+                    {outcome.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="text-[12px] text-[#57534e]">
+              Kode
+              <input
+                required
+                className="mt-1 w-full rounded-xl border border-[#ddd4c8] px-3 py-2 text-[#171717]"
+                value={materialCode}
+                onChange={(e) => setMaterialCode(e.target.value)}
+                placeholder="MAT-001"
+              />
+            </label>
+            <label className="text-[12px] text-[#57534e]">
+              Jenis
+              <select
+                className="mt-1 w-full rounded-xl border border-[#ddd4c8] bg-white px-3 py-2 text-[#171717]"
+                value={materialKind}
+                onChange={(e) => setMaterialKind(e.target.value as typeof materialKind)}
+              >
+                {['lesson', 'exercise', 'reading', 'video', 'assessment', 'reference'].map(
+                  (kind) => (
+                    <option key={kind} value={kind}>
+                      {kind}
+                    </option>
+                  ),
+                )}
+              </select>
+            </label>
+            <label className="text-[12px] text-[#57534e] md:col-span-2">
+              Judul
+              <input
+                required
+                className="mt-1 w-full rounded-xl border border-[#ddd4c8] px-3 py-2 text-[#171717]"
+                value={materialTitle}
+                onChange={(e) => setMaterialTitle(e.target.value)}
+                placeholder="Judul materi"
+              />
+            </label>
+            <label className="text-[12px] text-[#57534e]">
+              Hak sumber
+              <select
+                className="mt-1 w-full rounded-xl border border-[#ddd4c8] bg-white px-3 py-2 text-[#171717]"
+                value={materialSourceRights}
+                onChange={(e) =>
+                  setMaterialSourceRights(e.target.value as typeof materialSourceRights)
+                }
+              >
+                {[
+                  'license:internal',
+                  'license:cc-by',
+                  'license:cc-by-sa',
+                  'license:cc-by-nc',
+                  'license:cc-by-nd',
+                  'license:unknown',
+                ].map((rights) => (
+                  <option key={rights} value={rights}>
+                    {rights}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex items-center gap-2 self-end text-[12px] text-[#57534e]">
+              <input
+                type="checkbox"
+                checked={materialPublish}
+                onChange={(e) => setMaterialPublish(e.target.checked)}
+              />{' '}
+              Publikasikan sekarang
+            </label>
+            <div className="md:col-span-2">
+              <Button size="sm" type="submit" disabled={materialSaving || !materialOutcomeId}>
+                {materialSaving ? 'Menyimpan…' : 'Simpan Materi'}
+              </Button>
+            </div>
+          </form>
+        ) : null}
+      </section>
 
       {/* Grade list + Subjects list grid */}
       <div className="grid gap-4 lg:grid-cols-2">
@@ -698,72 +864,12 @@ export function OpsCatalogSection({
                         >
                           Hapus
                         </Button>
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          onClick={() => {
-                            setMaterialSubjectId((current) => current === s.id ? '' : s.id);
-                            setMaterialLabel('');
-                          }}
-                        >
-                          Materi
-                        </Button>
                       </div>
                     </div>
                   );
                 })}
               </div>
             )}
-
-            {materialSubject ? (
-              <div className="mt-5 rounded-xl border border-[#ddd4c8]/70 bg-[#faf8f5] p-3 space-y-3">
-                <div>
-                  <p className="text-[13px] font-semibold text-[#171717]">Materi · {materialSubject.label}</p>
-                  <p className="text-[12px] text-[#57534e]">Materi aktif tersedia pada pilihan generator soal.</p>
-                </div>
-                <form
-                  className="flex gap-2"
-                  onSubmit={async (event) => {
-                    event.preventDefault();
-                    const label = materialLabel.trim();
-                    if (!label || !catalogSelectedGrade) return;
-                    setMaterialSaving(true);
-                    const result = await adminService.createMaterial({ gradeId: catalogSelectedGrade, subjectId: materialSubject.id, label });
-                    if (result.ok) {
-                      setMaterials((items) => [...items, result.value]);
-                      setMaterialLabel('');
-                      setToast(`Materi "${label}" berhasil ditambahkan.`);
-                    } else setToast(`Gagal menambah materi: ${result.error.safeMessage}`);
-                    setMaterialSaving(false);
-                  }}
-                >
-                  <input
-                    className="flex-1 rounded-xl border border-[#ddd4c8] bg-white px-3 py-1.5 text-[12px] text-[#171717]"
-                    placeholder="Contoh: Pecahan dan perbandingan"
-                    value={materialLabel}
-                    onChange={(event) => setMaterialLabel(event.target.value)}
-                    disabled={materialSaving}
-                  />
-                  <Button size="sm" type="submit" disabled={materialSaving || !materialLabel.trim()}>
-                    {materialSaving ? 'Menyimpan…' : 'Tambah materi'}
-                  </Button>
-                </form>
-                {materialsLoading ? <p className="text-[12px] text-[#57534e]">Memuat materi…</p> : null}
-                {!materialsLoading && materials.length === 0 ? <p className="text-[12px] text-[#57534e]">Belum ada materi tambahan.</p> : null}
-                <div className="space-y-1.5">
-                  {materials.map((material) => (
-                    <div key={material.id} className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-[12px]">
-                      <span>{material.label}</span>
-                      <Button size="sm" variant="danger" onClick={async () => {
-                        const result = await adminService.archiveMaterial(material.id);
-                        if (result.ok) setMaterials((items) => items.filter((item) => item.id !== material.id));
-                        else setToast(`Gagal mengarsipkan materi: ${result.error.safeMessage}`);
-                      }}>Arsipkan</Button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : null}
           </div>
         </div>
       </div>

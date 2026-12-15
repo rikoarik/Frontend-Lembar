@@ -1016,23 +1016,30 @@ export const adminService = {
       data,
     );
   },
+  listOutcomes(subjectId: string): Promise<Result<{ id: string; label: string }[], AdminError>> {
+    return request(`/v1/admin/catalog/outcomes?subjectId=${encodeURIComponent(subjectId)}`);
+  },
+  createMaterial(data: {
+    outcomeId: string;
+    code: string;
+    kind: 'lesson' | 'exercise' | 'reading' | 'video' | 'assessment' | 'reference';
+    title: string;
+    sourceRights:
+      | 'license:internal'
+      | 'license:cc-by'
+      | 'license:cc-by-sa'
+      | 'license:cc-by-nc'
+      | 'license:cc-by-nd'
+      | 'license:unknown';
+    publish: boolean;
+  }): Promise<Result<{ id: string; title: string; published: boolean }, AdminError>> {
+    return request('/v1/admin/catalog/materials', 'POST', data);
+  },
   archiveGrade(id: string): Promise<Result<{ id: string; archived: boolean }, AdminError>> {
     return request<{ id: string; archived: boolean }>(`/v1/admin/catalog/grades/${id}`, 'DELETE');
   },
   archiveSubject(id: string): Promise<Result<{ id: string; archived: boolean }, AdminError>> {
     return request<{ id: string; archived: boolean }>(`/v1/admin/catalog/subjects/${id}`, 'DELETE');
-  },
-  listCatalogMaterials(gradeId: string, subjectId: string): Promise<Result<{ id: string; label: string; status: string; gradeId: string; subjectId: string }[], AdminError>> {
-    return request(`/v1/admin/catalog/materials?gradeId=${encodeURIComponent(gradeId)}&subjectId=${encodeURIComponent(subjectId)}`);
-  },
-  createMaterial(data: { gradeId: string; subjectId: string; label: string }): Promise<Result<{ id: string; label: string; status: string; gradeId: string; subjectId: string }, AdminError>> {
-    return request('/v1/admin/catalog/materials', 'POST', data);
-  },
-  updateMaterialStatus(id: string, status: 'active' | 'archived' | 'unavailable'): Promise<Result<{ id: string; status: string }, AdminError>> {
-    return request(`/v1/admin/catalog/materials/${id}/status`, 'PATCH', { status });
-  },
-  archiveMaterial(id: string): Promise<Result<{ id: string; archived: boolean }, AdminError>> {
-    return request(`/v1/admin/catalog/materials/${id}`, 'DELETE');
   },
 };
 

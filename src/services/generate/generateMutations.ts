@@ -29,12 +29,12 @@ async function parseEnvelope(response: Response): Promise<Record<string, unknown
   }
 }
 
-async function request<T>(
+async function request(
   path: string,
   method: 'POST',
   body: unknown,
   init: RequestInit = {},
-): Promise<Result<T, GenerateError>> {
+): Promise<Result<GenerateSubmitResult, GenerateError>> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
   if (init.signal) {
@@ -60,7 +60,14 @@ async function request<T>(
   }
 
   if (response.ok) {
-    return ok(((await response.json()) as { data: T }).data);
+    const payload = (await response.json().catch(() => null)) as {
+      data?: GenerateSubmitResult;
+    } | null;
+    const data = payload?.data;
+    if (data?.status !== 'accepted' || typeof data.jobId !== 'string' || !data.jobId.trim()) {
+      return err(mapEnvelopeToGenerateError(null, 502));
+    }
+    return ok(data);
   }
 
   const envelope = await parseEnvelope(response);
@@ -84,6 +91,6 @@ export const generateMutations = {
     _workspaceId: string,
     idempotencyKey: string,
   ): Promise<Result<GenerateSubmitResult, GenerateError>> {
-    return request<GenerateSubmitResult>('/generate/submit', 'POST', values, { idempotencyKey });
+    return request('/generate/submit', 'POST', values, { idempotencyKey });
   },
 };
