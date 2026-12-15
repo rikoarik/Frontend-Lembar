@@ -130,6 +130,22 @@ function getActiveRole(request: NextRequest, session: string, roles: string[]): 
   return 'teacher';
 }
 
+function isCrossOriginWrite(request: NextRequest): boolean {
+  if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return false;
+  const fetchSite = request.headers.get('sec-fetch-site');
+  if (fetchSite === 'cross-site' || fetchSite === 'same-site') return true;
+  const origin = request.headers.get('origin');
+  if (!origin) return false; // Non-browser server-to-server clients.
+  const allowed = new Set([request.nextUrl.origin]);
+  try {
+    const configured = process.env.NEXT_PUBLIC_APP_URL;
+    if (configured) allowed.add(new URL(configured).origin);
+  } catch {
+    // Ignore malformed configuration; do not grant additional origins.
+  }
+  return !allowed.has(origin);
+}
+
 /**
  * Route guards & Role-based workspace redirects:
  * - /app/* represents Teacher / Personal Workspace
@@ -138,6 +154,18 @@ function getActiveRole(request: NextRequest, session: string, roles: string[]): 
  */
 export function proxy(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl;
+
+  // UI route guards are only navigation hints. Authorization is enforced by
+  // backend handlers. Reject cross-origin browser writes at the BFF boundary.
+  if (pathname === '/v1' || pathname.startsWith('/v1/')) {
+    if (isCrossOriginWrite(request)) {
+      return NextResponse.json(
+        { error: { code: 'ORIGIN_FORBIDDEN', message: 'Request origin is not allowed.' } },
+        { status: 403, headers: { 'Cache-Control': 'no-store' } },
+      );
+    }
+    return NextResponse.next();
+  }
 
   // --- Legacy URL redirects (301-equivalent) ---
   const LEGACY_REDIRECTS: Record<string, string> = {
@@ -218,6 +246,7 @@ export function proxy(request: NextRequest): NextResponse {
 
 export const config = {
   matcher: [
+    '/v1/:path*',
     '/app/:path*',
     '/school/:path*',
     '/ops/:path*',
