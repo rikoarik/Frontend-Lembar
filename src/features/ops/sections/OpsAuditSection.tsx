@@ -1,3 +1,4 @@
+import { AdminDialog } from '@/src/features/admin/AdminDialog';
 import { Button } from '@/app/components/ui';
 import {
   AdminPageHeader,
@@ -55,30 +56,22 @@ export function OpsAuditSection({
   return (
     <>
       <div className="flex items-center justify-between px-1 py-1">
-        <h2 className="text-[18px] font-bold text-[#171717]">Audit Log</h2>
+        <h2 className="console-section-title">Riwayat tindakan</h2>
       </div>
       {auditLoading ? <AdminContentLoading /> : null}
 
       {/* Audit detail modal */}
       {auditDetailId ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
-          onClick={() => {
+        <AdminDialog
+          label="Detail audit"
+          onDismiss={() => {
             setAuditDetailId(null);
             setAuditDetailData(null);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') {
-              setAuditDetailId(null);
-              setAuditDetailData(null);
-            }
           }}
         >
           <div
             className="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6 space-y-4"
             onClick={(e) => e.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
             aria-labelledby="audit-detail-title"
           >
             <div className="flex items-center justify-between">
@@ -133,7 +126,7 @@ export function OpsAuditSection({
               <div className="text-[13px] text-[#6d665d]">Tidak ada data.</div>
             )}
           </div>
-        </div>
+        </AdminDialog>
       ) : null}
 
       {/* Filter bar */}

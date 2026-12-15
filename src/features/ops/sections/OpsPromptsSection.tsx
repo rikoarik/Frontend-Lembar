@@ -1,5 +1,6 @@
 'use client';
 
+import { AdminDialog } from '@/src/features/admin/AdminDialog';
 import { useState } from 'react';
 import { Button } from '@/app/components/ui';
 import {
@@ -135,7 +136,7 @@ export function OpsPromptsSection(props: Props) {
   return (
     <>
       <div className="flex items-center justify-between px-1 py-1">
-        <h2 className="text-[18px] font-bold text-[#171717]">Prompt</h2>
+        <h2 className="console-section-title">Instruksi pembuatan soal</h2>
         <Button size="sm" onClick={() => props.setCreatePromptOpen(true)}>
           Buat prompt
         </Button>
@@ -324,14 +325,8 @@ export function OpsPromptsSection(props: Props) {
         )}
       />
       {selected ? (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-black/30"
-          role="presentation"
-          onMouseDown={close}
-        >
+        <AdminDialog side label="Kelola prompt" onDismiss={close}>
           <aside
-            role="dialog"
-            aria-modal="true"
             aria-labelledby="prompt-detail-title"
             className="h-full w-full max-w-2xl overflow-y-auto bg-[#faf8f5] p-5 shadow-2xl"
             onMouseDown={(e) => e.stopPropagation()}
@@ -471,7 +466,7 @@ export function OpsPromptsSection(props: Props) {
               </div>
             ) : null}
           </aside>
-        </div>
+        </AdminDialog>
       ) : null}
     </>
   );

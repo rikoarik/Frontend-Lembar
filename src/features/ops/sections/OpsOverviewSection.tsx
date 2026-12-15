@@ -30,12 +30,15 @@ export function OpsOverviewSection({
   return (
     <>
       {/* Editorial Hero Header */}
-      <div className="rounded-2xl border border-[#ddd4c8]/80 bg-gradient-to-r from-[#faf8f5] via-white to-[#faf7f2] p-5 shadow-[0_2px_12px_rgba(23,23,23,0.01)]">
+      <div
+        data-ops-overview=""
+        className="rounded-2xl border border-[#ddd4c8]/80 bg-gradient-to-r from-[#faf8f5] via-white to-[#faf7f2] p-5 shadow-[0_2px_12px_rgba(23,23,23,0.01)]"
+      >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2.5">
               <h2 className="text-[20px] font-extrabold tracking-tight text-[#171717]">
-                Ikhtisar Operations
+                Aktivitas platform
               </h2>
               {dashboard ? (
                 (dashboard.jobsFailed ?? 0) > 0 ? (
@@ -51,14 +54,13 @@ export function OpsOverviewSection({
                 ) : (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#176b45]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#176b45]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#176b45]" />
-                    Sistem Optimal
+                    Tidak ada laporan terbuka
                   </span>
                 )
               ) : null}
             </div>
             <p className="mt-1 text-[13px] text-[#57534e] max-w-md leading-relaxed">
-              Ringkasan performa pemrosesan job, kesehatan tenant, dan aktivitas sistem superadmin
-              secara real-time.
+              Pantau antrean pemrosesan, laporan kualitas, dan penggunaan sekolah.
             </p>
           </div>
 
@@ -115,25 +117,37 @@ export function OpsOverviewSection({
         items={[
           {
             label: 'Job Aktif',
-            value: dashboard ? String(dashboard.jobsActive) : '—',
+            value: String(dashboard?.jobsActive ?? '—'),
             hint: dashboardLoading ? 'memuat...' : 'running + queued',
             tone: 'info',
-            delta: 'live',
           },
           {
             label: 'Job Gagal',
-            value: dashboard ? String(dashboard.jobsFailed) : '—',
-            hint: dashboardLoading
-              ? 'memuat...'
-              : (dashboard?.jobsFailed ?? 0) > 0
-                ? 'perlu di-retry'
-                : 'semua normal',
-            tone: (dashboard?.jobsFailed ?? 0) > 0 ? 'bad' : 'ok',
-            delta: (dashboard?.jobsFailed ?? 0) > 0 ? 'P0' : '✓',
+            value: String(dashboard?.jobsFailed ?? '—'),
+            hint:
+              dashboard?.jobsFailed == null
+                ? undefined
+                : dashboardLoading
+                  ? 'memuat...'
+                  : (dashboard?.jobsFailed ?? 0) > 0
+                    ? 'perlu di-retry'
+                    : 'semua normal',
+            tone:
+              dashboard?.jobsFailed == null
+                ? 'neutral'
+                : (dashboard?.jobsFailed ?? 0) > 0
+                  ? 'bad'
+                  : 'ok',
+            delta:
+              dashboard?.jobsFailed == null
+                ? undefined
+                : (dashboard?.jobsFailed ?? 0) > 0
+                  ? 'P0'
+                  : '✓',
           },
           {
             label: 'Quality Open',
-            value: dashboard ? String(dashboard.qualityOpen) : '—',
+            value: String(dashboard?.qualityOpen ?? '—'),
             hint: dashboardLoading
               ? 'memuat...'
               : (dashboard?.qualityOpen ?? 0) > 0
@@ -144,16 +158,15 @@ export function OpsOverviewSection({
           },
           {
             label: 'Pengguna',
-            value: dashboard ? String(dashboard.users) : '—',
+            value: String(dashboard?.users ?? '—'),
             hint: dashboardLoading ? 'memuat...' : `${dashboard?.schools ?? '—'} sekolah terdaftar`,
             tone: 'ok',
           },
           {
             label: 'Flag Aktif',
-            value: dashboard ? String(dashboard.flagsEnabled) : '—',
+            value: String(dashboard?.flagsEnabled ?? '—'),
             hint: dashboardLoading ? 'memuat...' : 'feature flags aktif',
             tone: 'ok',
-            delta: 'on',
           },
         ]}
       />

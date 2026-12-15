@@ -1,3 +1,4 @@
+import { AdminDialog } from '@/src/features/admin/AdminDialog';
 import { Button } from '@/app/components/ui';
 import {
   AdminPageHeader,
@@ -69,15 +70,15 @@ export function OpsQualitySection({
   return (
     <>
       <div className="flex items-center justify-between px-1 py-1">
-        <h2 className="text-[18px] font-bold text-[#171717]">Quality</h2>
+        <h2 className="console-section-title">Laporan kualitas soal</h2>
       </div>
       {qualityLoading ? <AdminContentLoading /> : null}
 
       {/* Quality detail modal */}
       {qualityDetailId ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
-          onClick={() => {
+        <AdminDialog
+          label="Detail laporan"
+          onDismiss={() => {
             setQualityDetailId(null);
             setQualityDetailData(null);
           }}
@@ -89,6 +90,7 @@ export function OpsQualitySection({
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-[16px] text-[#171717]">Detail Quality Report</h3>
               <button
+                aria-label="Tutup"
                 className="text-[#6d665d] hover:text-[#171717] text-xl"
                 onClick={() => {
                   setQualityDetailId(null);
@@ -223,7 +225,7 @@ export function OpsQualitySection({
               <div className="text-[13px] text-[#6d665d]">Tidak ada data.</div>
             )}
           </div>
-        </div>
+        </AdminDialog>
       ) : null}
       <AdminToolbar
         search={search}

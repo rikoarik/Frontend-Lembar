@@ -1,3 +1,6 @@
+import './console.css';
+import { Dropdown } from '@/app/components/ui/Dropdown';
+import { usePresence } from '@/app/components/ui/usePresence';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
@@ -66,7 +69,7 @@ export function AdminStatCards({
         : 'grid-cols-2 sm:grid-cols-2 xl:grid-cols-4';
 
   return (
-    <div className={`grid gap-3.5 ${gridCols}`}>
+    <div data-stats="" className={`grid gap-3.5 ${gridCols}`}>
       {items.map((item) => {
         return (
           <div
@@ -132,7 +135,7 @@ export function AdminToolbar({
     : 'flex flex-col gap-3 rounded-xl border border-[#ddd4c8] bg-white p-3 shadow-[0_1px_0_rgba(23,23,23,0.03)] lg:flex-row lg:items-center lg:justify-between';
 
   return (
-    <div className={containerCls}>
+    <div data-toolbar="" className={containerCls}>
       <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center">
         <label className="relative min-w-0 flex-1">
           <span className="sr-only">{t('toolbar.search')}</span>
@@ -193,7 +196,10 @@ export function AdminPageHeader({
   meta?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-2.5 rounded-2xl border border-[#ddd4c8]/70 bg-white px-5 py-3.5 sm:py-4 shadow-[0_2px_12px_rgba(23,23,23,0.01),0_1px_2px_rgba(23,23,23,0.02)] sm:flex-row sm:items-center sm:justify-between">
+    <div
+      data-intro=""
+      className="flex flex-col gap-2.5 rounded-2xl border border-[#ddd4c8]/70 bg-white px-5 py-3.5 sm:py-4 shadow-[0_2px_12px_rgba(23,23,23,0.01),0_1px_2px_rgba(23,23,23,0.02)] sm:flex-row sm:items-center sm:justify-between"
+    >
       <div className="min-w-0">
         <h2 className="text-[18px] font-bold leading-normal pb-0.5 tracking-[-0.03em] text-[#171717]">
           {title}
@@ -227,7 +233,7 @@ export function AdminEmptyState({
     : 'rounded-xl border border-dashed border-[#ddd4c8] bg-white px-6 py-14 text-center';
 
   return (
-    <div className={containerCls}>
+    <div data-empty="" className={containerCls}>
       <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#f0ebe3] text-[#57534e]">
         <span
           className="material-symbols-outlined text-[20px] leading-none inline-flex items-center justify-center"
@@ -268,18 +274,36 @@ export function AdminConfirmModal({
 }) {
   const t = useTranslations('admin');
   const cancelRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.activeElement;
+    cancelRef.current?.focus();
+    return () => {
+      if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
-    cancelRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onCancel();
+      if (event.key === 'Tab') {
+        const buttons = cancelRef.current?.parentElement?.querySelectorAll('button:enabled');
+        if (!buttons?.length) return;
+        event.preventDefault();
+        const next =
+          document.activeElement === buttons[0] ? buttons[buttons.length - 1] : buttons[0];
+        (next as HTMLElement).focus();
+      }
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+    };
   }, [open, onCancel]);
 
-  if (!open) return null;
+  const present = usePresence(open);
+  if (!present) return null;
 
   return (
     <div
@@ -288,6 +312,8 @@ export function AdminConfirmModal({
         if (e.target === e.currentTarget) onCancel();
       }}
       role="dialog"
+      inert={!open}
+      aria-hidden={!open}
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
@@ -423,13 +449,13 @@ export function AdminDataTable<T extends { id: string }>({
     : 'rounded-2xl border border-[#ddd4c8]/70 bg-white shadow-[0_8px_24px_rgba(23,23,23,0.02),0_1px_3px_rgba(23,23,23,0.02)]';
 
   return (
-    <div className={containerCls}>
+    <div data-table="" className={containerCls}>
       <div className="overflow-x-auto">
         <table className="min-w-full border-collapse text-left text-[13px]">
           <thead className="bg-[#faf7f2]/50 border-b border-[#ddd4c8]/60 text-[11px] font-bold uppercase tracking-[0.08em] text-[#57534e]">
             <tr>
               {selectable ? (
-                <th className="w-10 px-4 py-3">
+                <th data-select={t('table.selectAll')} className="w-10 px-4 py-3">
                   <input
                     type="checkbox"
                     aria-label={t('table.selectAll')}
@@ -468,6 +494,7 @@ export function AdminDataTable<T extends { id: string }>({
               return (
                 <tr
                   key={row.id}
+                  data-selected={selected}
                   className={`border-t border-[#eee6da]/50 transition-colors hover:bg-[#fbf9f6]/80 ${
                     selected ? 'bg-[#f5efe6]/70' : ''
                   }`}
@@ -486,6 +513,7 @@ export function AdminDataTable<T extends { id: string }>({
                   {columns.map((column) => (
                     <td
                       key={column.key}
+                      data-label={column.header}
                       className={`px-4 ${cellY} align-middle ${
                         column.align === 'right'
                           ? 'text-right'
@@ -498,7 +526,7 @@ export function AdminDataTable<T extends { id: string }>({
                     </td>
                   ))}
                   {rowActions ? (
-                    <td className={`px-4 ${cellY} align-middle`}>
+                    <td data-actions="" className={`px-4 ${cellY} align-middle`}>
                       <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
                         {rowActions(row)}
                       </div>
@@ -577,6 +605,7 @@ export function AdminContentLoading({ label }: { label?: string }) {
   const resolved = label ?? t('contentLoading.label');
   return (
     <div
+      data-loader=""
       className="fixed top-4 right-28 z-40 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#ddd4c8]/90 bg-white/95 backdrop-blur-md shadow-md text-[12px] font-medium text-[#171717] transition-all animate-in fade-in slide-in-from-top-2"
       aria-busy="true"
       aria-live="polite"
@@ -592,12 +621,14 @@ export function AdminContentLoading({ label }: { label?: string }) {
 }
 
 export function AdminSelect<T extends string>({
+  id,
   value,
   onChange,
   options,
   placeholder,
   className = '',
 }: {
+  id?: string;
   value: T;
   onChange: (val: T) => void;
   options: { value: T; label: string }[];
@@ -605,65 +636,18 @@ export function AdminSelect<T extends string>({
   className?: string;
 }) {
   const t = useTranslations('admin');
-  const [open, setOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const selectedOption = options.find((o) => o.value === value);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    if (open) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [open]);
-
+  const selected = options.find((item) => item.value === value);
+  const label = placeholder ?? t('select.placeholder');
   return (
-    <div ref={containerRef} className={`relative inline-block ${className}`}>
-      <button
-        type="button"
-        onClick={() => setOpen((p) => !p)}
-        className="h-9 px-3.5 rounded-xl border border-[#ddd4c8] bg-white text-[12px] font-medium text-[#171717] hover:bg-[#faf7f2] hover:border-[#b8ad9e] focus:outline-none focus:ring-2 focus:ring-[#171717]/20 inline-flex items-center gap-2 transition-all cursor-pointer shadow-sm select-none"
-      >
-        <span>
-          {selectedOption ? selectedOption.label : (placeholder ?? t('select.placeholder'))}
-        </span>
-        <span
-          className={`material-symbols-outlined text-[16px] text-[#6d665d] transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
-        >
-          expand_more
-        </span>
-      </button>
-
-      {open && (
-        <div className="absolute right-0 top-full mt-1.5 min-w-[150px] max-h-[240px] overflow-y-auto rounded-2xl border border-[#ddd4c8] bg-white p-1.5 shadow-[0_8px_30px_rgba(23,23,23,0.12)] z-50 animate-in fade-in-50 zoom-in-95">
-          {options.map((opt) => {
-            const isSelected = opt.value === value;
-            return (
-              <button
-                key={opt.value}
-                type="button"
-                onClick={() => {
-                  onChange(opt.value);
-                  setOpen(false);
-                }}
-                className={`w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-[12px] font-medium transition-all ${
-                  isSelected ? 'bg-[#171717] text-white' : 'text-[#171717] hover:bg-[#faf7f2]'
-                }`}
-              >
-                <span>{opt.label}</span>
-                {isSelected && (
-                  <span className="material-symbols-outlined text-[14px] text-white">check</span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-      )}
+    <div className={'admin-select ' + className}>
+      <Dropdown
+        id={id}
+        value={value}
+        options={options}
+        display={selected?.label ?? label}
+        aria-label={id ? undefined : (placeholder ?? selected?.label ?? label)}
+        onValueChange={(next) => onChange(next as T)}
+      />
     </div>
   );
 }
@@ -694,7 +678,22 @@ export function AdminShell({
   const { toast, setToast } = useAdminPanel();
   const [collapsed, setCollapsed] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-  const isOps = brand.includes('ops');
+  const isOps = nav[0]?.href === '/ops';
+  const drawer = useRef<HTMLDialogElement>(null);
+  const content = useRef<HTMLElement>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const profilePresent = usePresence(profileOpen);
+  useEffect(() => {
+    content.current?.scrollTo?.(0, 0);
+    if (drawer.current?.open) drawer.current.close();
+  }, [pathname]);
+  useEffect(() => {
+    const resize = () => {
+      if (window.innerWidth >= 960 && drawer.current?.open) drawer.current.close();
+    };
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
+  }, []);
   const resolvedActorName = actorName ?? (isOps ? t('actor.opsName') : t('actor.schoolName'));
   const resolvedActorMeta = actorMeta ?? (isOps ? t('actor.opsMeta') : t('actor.schoolMeta'));
   const profileMenuRef = useRef<HTMLDivElement>(null);
@@ -729,7 +728,11 @@ export function AdminShell({
   );
 
   return (
-    <div className="h-dvh flex flex-col bg-[#faf7f2] text-[#171717]">
+    <div
+      data-console={isOps ? 'ops' : 'school'}
+      data-page={pathname.split('/')[2] || 'overview'}
+      className="h-dvh flex flex-col"
+    >
       <ImpersonationBanner />
       <a
         href="#konten-admin"
@@ -737,9 +740,11 @@ export function AdminShell({
       >
         {t('shell.skipToContent')}
       </a>
-      <div className="flex h-full w-full">
+      <div className="flex min-h-0 flex-1 w-full">
         {/* Fixed-height rail: never scrolls with page content */}
         <aside
+          data-rail=""
+          data-compact={collapsed}
           className={`hidden h-full shrink-0 flex-col bg-[#171717] text-white md:flex transition-all duration-200 ease-in-out ${
             collapsed ? 'w-[68px]' : 'w-[252px]'
           }`}
@@ -762,22 +767,7 @@ export function AdminShell({
             ) : (
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-accent text-white shadow-sm ring-1 ring-white/10">
-                    <span className="material-symbols-outlined text-[18px]" aria-hidden>
-                      {isOps ? 'admin_panel_settings' : 'apartment'}
-                    </span>
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[14px] font-semibold tracking-[-0.02em] text-white">
-                      <span className="font-extrabold text-white">Lembar</span>{' '}
-                      <span className="font-normal text-brand-accent-soft/85">
-                        {brand.split(' ')[1] || ''}
-                      </span>
-                    </div>
-                    <div className="text-[9px] tracking-wider uppercase text-white/40 font-bold">
-                      {t('brand.console')}
-                    </div>
-                  </div>
+                  <div className="console-logo">Forma Class</div>
                 </div>
                 <button
                   type="button"
@@ -857,9 +847,23 @@ export function AdminShell({
             })}
           </nav>
 
-          <div className="relative border-t border-white/10 p-3" ref={profileMenuRef}>
-            {profileOpen ? (
+          <div
+            className="relative border-t border-white/10 p-3"
+            ref={profileMenuRef}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                setProfileOpen(false);
+                e.currentTarget.querySelector<HTMLButtonElement>('button[aria-expanded]')?.focus();
+              }
+            }}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setProfileOpen(false);
+            }}
+          >
+            {profilePresent ? (
               <div
+                inert={!profileOpen}
+                aria-hidden={!profileOpen}
                 className={`absolute w-64 rounded-2xl border border-white/15 bg-[#222222] p-3 text-white shadow-[0_12px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl z-[50] ${
                   collapsed ? 'left-full ml-3 bottom-0' : 'bottom-full left-3 mb-2'
                 }`}
@@ -950,77 +954,99 @@ export function AdminShell({
         </aside>
 
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <header className="shrink-0 border-b border-[#ddd4c8]/80 bg-white/80 py-3 px-4 backdrop-blur-md md:px-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="min-w-0">
-                <h1 className="truncate text-[18px] font-bold leading-normal tracking-[-0.04em] text-[#171717]">
-                  {title}
-                </h1>
-                <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-[#8a8379]">
-                  <span className="font-semibold text-brand-accent-hover/80">{brand}</span>
-                  <span aria-hidden className="text-[#ccc4b8]">
-                    /
-                  </span>
-                  <span className="font-medium text-[#171717]/80">{title}</span>
-                  {isPending ? (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-brand-info-soft px-1.5 py-0.5 text-[9px] font-bold text-brand-info ml-1">
-                      <span
-                        className="material-symbols-outlined animate-spin text-[11px]"
-                        aria-hidden
-                      >
-                        progress_activity
-                      </span>
-                      {t('shell.loadingShort')}
-                    </span>
-                  ) : null}
-                </div>
-                {subtitle ? (
-                  <p className="mt-1 max-w-3xl text-[12px] leading-5 text-[#6d665d]">{subtitle}</p>
-                ) : null}
-              </div>
-              <div className="flex flex-wrap items-center gap-3">{topRight}</div>
+          <header className="console-top">
+            <button
+              type="button"
+              className="console-open"
+              aria-label={t('shell.navLabelMobile')}
+              aria-haspopup="dialog"
+              onClick={() => {
+                setDrawerOpen(true);
+                drawer.current?.showModal();
+              }}
+            >
+              <span aria-hidden className="material-symbols-outlined">
+                menu
+              </span>
+            </button>
+            <div className="min-w-0">
+              <div className="console-brand">{brand}</div>
+              <h1>{title}</h1>
+              {subtitle && <p className="sr-only">{subtitle}</p>}
             </div>
+            <div className="console-tools">{!drawerOpen && topRight}</div>
           </header>
-
-          <div className="shrink-0 border-b border-[#ddd4c8]/80 bg-white px-4 py-2 md:hidden">
-            <nav aria-label={t('shell.navLabelMobile')} className="flex gap-2 overflow-x-auto pb-1">
-              {nav.map((item) => {
-                const active = isAdminNavActive(item.href, pathname);
-                return (
+          <dialog
+            onClose={() => setDrawerOpen(false)}
+            ref={drawer}
+            className="console-drawer"
+            aria-label={t('shell.navLabelMobile')}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) drawer.current?.close();
+            }}
+          >
+            <div>
+              <div className="console-drawer-title">
+                <div className="console-logo">Forma Class</div>
+                <button
+                  type="button"
+                  aria-label={t('shell.closeNavigation')}
+                  onClick={() => drawer.current?.close()}
+                >
+                  <span className="material-symbols-outlined" aria-hidden>
+                    close
+                  </span>
+                </button>
+              </div>
+              <div className="console-mobile-tools">{drawerOpen && topRight}</div>
+              <nav aria-label={t('shell.navLabelMobile')}>
+                {nav.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    prefetch
-                    onClick={(event) => {
-                      if (
-                        !event.metaKey &&
-                        !event.ctrlKey &&
-                        !event.shiftKey &&
-                        event.button === 0
-                      ) {
-                        event.preventDefault();
-                        navigate(item.href);
-                      }
-                    }}
-                    className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border px-3.5 text-[12px] font-medium transition-colors ${
-                      active
-                        ? 'border-[#171717] bg-[#171717] text-white font-semibold'
-                        : 'border-[#ddd4c8] bg-white text-[#171717] hover:bg-[#faf7f2]'
-                    }`}
-                    aria-current={active ? 'page' : undefined}
+                    aria-current={isAdminNavActive(item.href, pathname) ? 'page' : undefined}
+                    onClick={() => drawer.current?.close()}
                   >
-                    <span className="material-symbols-outlined text-[16px]" aria-hidden>
+                    <span className="material-symbols-outlined" aria-hidden>
                       {item.icon || 'circle'}
                     </span>
                     {t(item.labelKey)}
                   </Link>
-                );
-              })}
-            </nav>
-          </div>
+                ))}
+                <Link
+                  href={isOps ? '/ops/profile' : '/school/pengaturan'}
+                  onClick={() => drawer.current?.close()}
+                >
+                  <span className="material-symbols-outlined" aria-hidden>
+                    person
+                  </span>
+                  {t('shell.profileSession')}
+                </Link>
+                <Link href="/app" onClick={() => drawer.current?.close()}>
+                  <span className="material-symbols-outlined" aria-hidden>
+                    open_in_new
+                  </span>
+                  {t('shell.openTeacherApp')}
+                </Link>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await fetch('/v1/auth/logout', { method: 'POST', credentials: 'include' });
+                    router.replace('/masuk');
+                  }}
+                >
+                  <span className="material-symbols-outlined" aria-hidden>
+                    logout
+                  </span>
+                  {t('shell.logout')}
+                </button>
+              </nav>
+            </div>
+          </dialog>
 
           <main
             id="konten-admin"
+            ref={content}
             className="relative min-h-0 flex-1 space-y-6 overflow-y-auto p-5 md:p-8"
           >
             {toast ? (
@@ -1068,7 +1094,9 @@ export function AdminShell({
                   <AdminContentLoading />
                 </div>
               ) : null}
-              <div className={isPending ? 'invisible' : 'space-y-4'}>{children}</div>
+              <div data-console-body="" className={isPending ? 'invisible' : 'space-y-4'}>
+                {children}
+              </div>
             </div>
           </main>
         </div>

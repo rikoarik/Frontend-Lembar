@@ -1,3 +1,4 @@
+import { AdminDialog } from '@/src/features/admin/AdminDialog';
 import { useState } from 'react';
 import { Button } from '@/app/components/ui';
 import {
@@ -107,7 +108,7 @@ export function OpsSchoolsSection({
   return (
     <>
       <div className="flex items-center justify-between px-1 py-1">
-        <h2 className="text-[18px] font-bold text-[#171717]">Sekolah</h2>
+        <h2 className="console-section-title">Daftar sekolah</h2>
         <Button size="sm" onClick={() => setCreateSchoolOpen(true)}>
           Tambah sekolah
         </Button>
@@ -195,9 +196,9 @@ export function OpsSchoolsSection({
 
       {/* School detail modal */}
       {schoolDetailId ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
-          onClick={() => {
+        <AdminDialog
+          label="Detail sekolah"
+          onDismiss={() => {
             setSchoolDetailId(null);
             setSchoolDetailData(null);
           }}
@@ -209,6 +210,7 @@ export function OpsSchoolsSection({
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-[16px] text-[#171717]">Detail Sekolah</h3>
               <button
+                aria-label="Tutup"
                 className="text-[#6d665d] hover:text-[#171717] text-xl"
                 onClick={() => {
                   setSchoolDetailId(null);
@@ -320,9 +322,13 @@ export function OpsSchoolsSection({
                         <tbody>
                           {schoolDetailData.members.map((m) => (
                             <tr key={m.id} className="border-t border-[#f0e8de]">
-                              <td className="px-3 py-2">{m.name || m.username || '—'}</td>
-                              <td className="px-3 py-2 text-[#6d665d]">{m.email}</td>
-                              <td className="px-3 py-2">
+                              <td data-label="Nama" className="px-3 py-2">
+                                {m.name || m.username || '—'}
+                              </td>
+                              <td data-label="Email" className="px-3 py-2 text-[#6d665d]">
+                                {m.email}
+                              </td>
+                              <td data-label="Role" className="px-3 py-2">
                                 <AdminPill
                                   tone={m.roles.includes('school_admin') ? 'info' : 'neutral'}
                                 >
@@ -357,7 +363,7 @@ export function OpsSchoolsSection({
               <div className="text-[13px] text-[#6d665d]">Tidak ada data.</div>
             )}
           </div>
-        </div>
+        </AdminDialog>
       ) : null}
       <AdminToolbar
         search={search}

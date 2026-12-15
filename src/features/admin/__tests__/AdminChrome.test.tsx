@@ -1,7 +1,13 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { AdminConfirmModal, AdminFilterChip, AdminShell } from '../AdminChrome';
+import {
+  AdminDataTable,
+  AdminSelect,
+  AdminConfirmModal,
+  AdminFilterChip,
+  AdminShell,
+} from '../AdminChrome';
 import { AdminPanelProvider } from '../adminPanelState';
 
 vi.mock('next/navigation', () => ({
@@ -43,4 +49,37 @@ describe('admin accessibility basics', () => {
     await userEvent.keyboard('{Escape}');
     expect(onCancel).toHaveBeenCalledOnce();
   });
+});
+
+it('keeps labels on responsive table cells and supports selecting all visible rows', async () => {
+  const select = vi.fn();
+  render(
+    <AdminDataTable
+      rows={[{ id: 'a' }, { id: 'b' }]}
+      columns={[{ key: 'name', header: 'Nama', render: (row) => row.id }]}
+      selectable
+      onToggleAll={select}
+    />,
+  );
+  expect(screen.getByText('a')).toHaveAttribute('data-label', 'Nama');
+  await userEvent.click(screen.getByRole('checkbox', { name: 'Pilih semua baris' }));
+  expect(select).toHaveBeenCalledWith(['a', 'b']);
+});
+it('lets an admin select a filter using the keyboard', async () => {
+  const change = vi.fn();
+  render(
+    <AdminSelect
+      value="all"
+      options={[
+        { value: 'all', label: 'Semua' },
+        { value: 'teacher', label: 'Guru' },
+      ]}
+      onChange={change}
+    />,
+  );
+  const button = screen.getByRole('combobox');
+  await userEvent.click(button);
+  await userEvent.keyboard('{End}{Enter}');
+  expect(change).toHaveBeenCalledWith('teacher');
+  expect(button).toHaveFocus();
 });

@@ -80,8 +80,9 @@ function PlanListItem({
     <button
       type="button"
       onClick={onEdit}
+      aria-current={active ? 'true' : undefined}
       className={`w-full rounded-xl border px-4 py-3 text-left transition-colors ${
-        active ? 'border-[#851925] bg-[#fff8f8]' : 'border-[#e2ddd6] bg-white hover:bg-[#faf8f5]'
+        active ? 'border-[#26785c] bg-[#eaf5eb]' : 'border-[#e2ddd6] bg-white hover:bg-[#faf8f5]'
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -101,7 +102,7 @@ function PlanListItem({
           >
             {plan.active ? 'aktif' : 'nonaktif'}
           </span>
-          <span className="rounded-full bg-[#851925] px-2.5 py-1 text-[11px] font-semibold text-white">
+          <span className="rounded-full bg-[#105442] px-2.5 py-1 text-[11px] font-semibold text-white">
             Edit
           </span>
         </div>

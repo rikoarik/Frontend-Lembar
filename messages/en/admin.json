@@ -5,6 +5,8 @@
       "workspace": "Workspace"
     },
     "shell": {
+      "closeNavigation": "Close navigation",
+      "accountDetail": "Account details",
       "skipToContent": "Skip to content",
       "navLabel": "Panel navigation",
       "navLabelMobile": "Mobile panel navigation",
@@ -29,8 +31,8 @@
     "shells": {
       "schoolTitleFallback": "Overview",
       "schoolSubtitle": "School admin panel · manage teachers, invitations, and usage",
-      "opsBrand": "Lembar ops",
-      "schoolBrand": "lembar school"
+      "opsBrand": "Superadmin",
+      "schoolBrand": "School admin"
     },
     "nav": {
       "ringkasan": "Overview",

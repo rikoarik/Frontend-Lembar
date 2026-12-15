@@ -7,7 +7,6 @@ import {
   type AdminAccountRow,
   type AdminAccountDetail,
   type AdminAccountAuditItem,
-  type AdminAccountPatchResult,
 } from '@/src/services/admin/adminService';
 import { useLocaleFormat } from '@/src/i18n/useLocaleFormat';
 
@@ -255,11 +254,18 @@ export function AccountDetailView({
                     <tbody className="divide-y divide-[#ddd4c8]/40">
                       {detail.auditLog.map((log: AdminAccountAuditItem) => (
                         <tr key={log.id}>
-                          <td className="px-3.5 py-2.5 font-mono text-[11px] text-[#171717]">
+                          <td
+                            data-label="Aksi"
+                            className="px-3.5 py-2.5 font-mono text-[11px] text-[#171717]"
+                          >
                             {log.action}
                           </td>
-                          <td className="px-3.5 py-2.5">{log.by}</td>
-                          <td className="px-3.5 py-2.5 text-[#6d665d]">{log.at}</td>
+                          <td data-label="Oleh" className="px-3.5 py-2.5">
+                            {log.by}
+                          </td>
+                          <td data-label="Waktu" className="px-3.5 py-2.5 text-[#6d665d]">
+                            {log.at}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -615,16 +621,16 @@ export function AccountRowActions({
     if (!isOpen && btnRef.current) {
       const rect = btnRef.current.getBoundingClientRect();
       const spaceBelow = window.innerHeight - rect.bottom;
-      const menuHeight = 160;
+      const menuHeight = 200;
       if (spaceBelow < menuHeight) {
         setCoords({
           top: Math.max(8, rect.top - menuHeight - 4),
-          right: Math.max(8, window.innerWidth - rect.right),
+          right: Math.max(8, Math.min(window.innerWidth - 184, window.innerWidth - rect.right)),
         });
       } else {
         setCoords({
           top: rect.bottom + 4,
-          right: Math.max(8, window.innerWidth - rect.right),
+          right: Math.max(8, Math.min(window.innerWidth - 184, window.innerWidth - rect.right)),
         });
       }
     }
@@ -643,7 +649,18 @@ export function AccountRowActions({
         {impersonatingId === row.id ? 'Mengalihkan...' : 'Impersonate'}
       </Button>
 
-      <div className="relative">
+      <div
+        className="relative"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            setIsOpen(false);
+            btnRef.current?.focus();
+          }
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+        }}
+      >
         <Button
           ref={btnRef}
           size="sm"
@@ -654,8 +671,8 @@ export function AccountRowActions({
           aria-haspopup="menu"
         >
           Aksi{' '}
-          <span className="text-[10px] ml-0.5" aria-hidden>
-            ▼
+          <span className="material-symbols-outlined text-[18px]" aria-hidden>
+            expand_more
           </span>
         </Button>
 

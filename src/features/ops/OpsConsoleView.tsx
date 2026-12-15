@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/app/components/ui';
 import { AdminAvatar } from '@/src/features/admin/AdminChrome';
 import { useAdminSectionState } from '@/src/features/admin/adminPanelState';
@@ -206,6 +206,8 @@ export function OpsConsoleView({ section = '' }: { section?: string }) {
   const [paymentOrdersMeta, setPaymentOrdersMeta] = useState({ total: 0, pages: 1 });
   const [paymentOrdersLoading, setPaymentOrdersLoading] = useState(false);
   const [paymentOrdersPage, setPaymentOrdersPage] = useState(1);
+  const [orderWorkspace, setOrderWorkspace] = useState('');
+  const orderRequest = useRef(0);
   const [filterOrderStatus, setFilterOrderStatus] = useState('');
 
   // Catalog state
@@ -437,18 +439,32 @@ export function OpsConsoleView({ section = '' }: { section?: string }) {
     [billingPage, filterBilling, requestBilling, search],
   );
 
-  const requestPaymentOrders = useCallback((statusFilter: string, currentPage: number) => {
-    adminService
-      .paymentOrders({ status: statusFilter || undefined, page: currentPage, limit: 20 })
-      .then((res) => {
-        if (res.ok) {
-          const val = res.value as any;
-          setPaymentOrdersData(Array.isArray(val) ? val : (val?.data ?? []));
-          setPaymentOrdersMeta(val?.meta ?? { total: 0, pages: 1 });
-        }
-        setPaymentOrdersLoading(false);
-      });
-  }, []);
+  const requestPaymentOrders = useCallback(
+    (statusFilter: string, currentPage: number) => {
+      const request = ++orderRequest.current;
+      adminService
+        .paymentOrders({
+          workspaceId: orderWorkspace.trim() || undefined,
+          status: statusFilter || undefined,
+          page: currentPage,
+          limit: 20,
+        })
+        .then((res) => {
+          if (request !== orderRequest.current) return;
+          if (res.ok) {
+            const val = res.value as any;
+            setPaymentOrdersData(Array.isArray(val) ? val : (val?.data ?? []));
+            setPaymentOrdersMeta(val?.meta ?? { total: 0, pages: 1 });
+          } else {
+            setPaymentOrdersData([]);
+            setPaymentOrdersMeta({ total: 0, pages: 1 });
+            setToast(res.error.safeMessage);
+          }
+          setPaymentOrdersLoading(false);
+        });
+    },
+    [orderWorkspace, setToast],
+  );
 
   const loadPaymentOrders = useCallback(
     (statusFilter = filterOrderStatus, currentPage = paymentOrdersPage) => {
@@ -544,7 +560,14 @@ export function OpsConsoleView({ section = '' }: { section?: string }) {
 
   useEffect(() => {
     if (key === 'billing' && billingTab === 'orders') {
-      requestPaymentOrders(filterOrderStatus, paymentOrdersPage);
+      const timer = window.setTimeout(
+        () => requestPaymentOrders(filterOrderStatus, paymentOrdersPage),
+        250,
+      );
+      return () => {
+        window.clearTimeout(timer);
+        orderRequest.current++;
+      };
     }
   }, [billingTab, filterOrderStatus, key, paymentOrdersPage, requestPaymentOrders]);
 
@@ -976,6 +999,12 @@ export function OpsConsoleView({ section = '' }: { section?: string }) {
           setBillingPage={handleBillingPageChange}
           billingTab={billingTab}
           setBillingTab={handleBillingTabChange}
+          orderWorkspace={orderWorkspace}
+          onWorkspaceChange={(value) => {
+            setOrderWorkspace(value);
+            setPaymentOrdersLoading(true);
+            setPaymentOrdersPage(1);
+          }}
           paymentOrdersData={paymentOrdersData}
           paymentOrdersMeta={paymentOrdersMeta}
           paymentOrdersLoading={paymentOrdersLoading}

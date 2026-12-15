@@ -9,7 +9,7 @@ import {
   type AiProviderUpdatePayload,
 } from '@/src/services/admin/adminService';
 
-type Driver = 'mock' | 'openai' | 'hermes';
+type Driver = AiProviderConfig['driver'];
 type TestTarget = 'primary' | 'fallback';
 
 type TestState = {
@@ -26,10 +26,6 @@ const labelCls = 'mb-1.5 block text-[12px] font-semibold text-[#57534e]';
 const hintCls = 'mt-1.5 text-[11px] leading-5 text-[#8a8177]';
 const testBtnCls =
   'rounded-xl border border-[#ddd3c4] bg-white px-4 py-2 text-sm font-medium text-[#57534e] transition hover:bg-[#f5f0e8] disabled:opacity-50';
-
-function safeText(value: string, fallback: string): string {
-  return value.trim() || fallback;
-}
 
 function ProviderField({
   label,
@@ -77,6 +73,7 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 }
 
 export function OpsAiProviderSection({ setToast }: { setToast?: (msg: string) => void }) {
+  const [configured, setConfigured] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -110,6 +107,11 @@ export function OpsAiProviderSection({ setToast }: { setToast?: (msg: string) =>
         return;
       }
       const cfg = result.value;
+      if (!cfg || !['mock', 'openai', 'hermes'].includes(cfg.driver)) {
+        setError('Konfigurasi AI belum tersedia. Muat ulang untuk mencoba lagi.');
+        return;
+      }
+      setConfigured(true);
       setDriver(cfg.driver);
       setPrimaryBaseUrl(cfg.primaryBaseUrl);
       setPrimaryApiKey(cfg.primaryApiKey);
@@ -218,6 +220,19 @@ export function OpsAiProviderSection({ setToast }: { setToast?: (msg: string) =>
     );
   }
 
+  if (!configured)
+    return (
+      <section role="alert" className="space-y-4">
+        <p>{error}</p>
+        <button
+          className="rounded-xl border px-4 py-2"
+          type="button"
+          onClick={() => window.location.reload()}
+        >
+          Muat ulang
+        </button>
+      </section>
+    );
   return (
     <div className="space-y-6 text-[#1e1814]">
       <AdminPageHeader

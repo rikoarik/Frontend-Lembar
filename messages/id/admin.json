@@ -5,6 +5,8 @@
       "workspace": "Workspace"
     },
     "shell": {
+      "closeNavigation": "Tutup navigasi",
+      "accountDetail": "Detail akun",
       "skipToContent": "Lewati ke konten",
       "navLabel": "Navigasi panel",
       "navLabelMobile": "Navigasi panel mobile",
@@ -29,8 +31,8 @@
     "shells": {
       "schoolTitleFallback": "Ringkasan",
       "schoolSubtitle": "Panel admin sekolah · kelola guru, undangan, dan penggunaan",
-      "opsBrand": "Lembar ops",
-      "schoolBrand": "lembar school"
+      "opsBrand": "Superadmin",
+      "schoolBrand": "Admin sekolah"
     },
     "nav": {
       "ringkasan": "Ringkasan",

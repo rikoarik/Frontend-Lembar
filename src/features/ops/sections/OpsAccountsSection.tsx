@@ -118,7 +118,7 @@ export function OpsAccountsSection({
   return (
     <>
       <div className="flex items-center justify-between px-1 py-1">
-        <h2 className="text-[18px] font-bold text-[#171717]">Akun</h2>
+        <h2 className="console-section-title">Pengguna platform</h2>
         <Button size="sm" onClick={() => setInviteOpen((o) => !o)}>
           Undang akun
         </Button>
@@ -184,6 +184,7 @@ export function OpsAccountsSection({
               Role
             </label>
             <AdminSelect
+              id="invite-role"
               value={inviteRole}
               onChange={(val) => setInviteRole(val as typeof inviteRole)}
               options={[

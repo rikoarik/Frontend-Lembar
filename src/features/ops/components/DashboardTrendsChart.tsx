@@ -103,7 +103,7 @@ export function DashboardTrendsChart() {
       .dashboardTrends()
       .then((res) => {
         if (cancelled) return;
-        if (res.ok) setTrends(res.value as any);
+        if (res.ok) setTrends(res.value);
         setLoading(false);
       })
       .catch(() => {
@@ -121,7 +121,12 @@ export function DashboardTrendsChart() {
       </div>
     );
 
-  if (!trends || (trends.jobs.length === 0 && trends.quality.length === 0)) return null;
+  if (
+    !Array.isArray(trends?.jobs) ||
+    !Array.isArray(trends?.quality) ||
+    (trends.jobs.length === 0 && trends.quality.length === 0)
+  )
+    return null;
 
   const maxJobs = Math.max(...trends.jobs.map((d) => d.count), 1);
   const maxQuality = Math.max(...trends.quality.map((d) => d.count), 1);

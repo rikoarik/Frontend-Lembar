@@ -1,3 +1,4 @@
+import { AdminDialog } from '@/src/features/admin/AdminDialog';
 import { Button } from '@/app/components/ui';
 import {
   AdminPageHeader,
@@ -55,7 +56,7 @@ export function OpsJobsSection({
   return (
     <>
       <div className="flex items-center justify-between px-1 py-1">
-        <h2 className="text-[18px] font-bold text-[#171717]">Jobs</h2>
+        <h2 className="console-section-title">Antrean pemrosesan</h2>
         <Button
           size="sm"
           onClick={() => {
@@ -97,9 +98,9 @@ export function OpsJobsSection({
 
       {/* Job detail modal */}
       {jobDetailId ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
-          onClick={() => {
+        <AdminDialog
+          label="Detail job"
+          onDismiss={() => {
             setJobDetailId(null);
             setJobDetailData(null);
           }}
@@ -111,6 +112,7 @@ export function OpsJobsSection({
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-[16px] text-[#171717]">Detail Job</h3>
               <button
+                aria-label="Tutup"
                 className="text-[#6d665d] hover:text-[#171717] text-xl"
                 onClick={() => {
                   setJobDetailId(null);
@@ -196,7 +198,7 @@ export function OpsJobsSection({
               <div className="text-[13px] text-[#6d665d]">Tidak ada data.</div>
             )}
           </div>
-        </div>
+        </AdminDialog>
       ) : null}
 
       <AdminToolbar

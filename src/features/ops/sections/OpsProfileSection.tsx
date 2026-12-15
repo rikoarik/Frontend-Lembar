@@ -32,7 +32,7 @@ export function OpsProfileSection({ setToast }: { setToast: (msg: string) => voi
   return (
     <>
       <div className="flex items-center justify-between px-1 py-1">
-        <h2 className="text-[18px] font-bold text-[#171717]">Profil Sesi</h2>
+        <h2 className="console-section-title">Informasi akun dan perangkat</h2>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
@@ -76,7 +76,7 @@ export function OpsProfileSection({ setToast }: { setToast: (msg: string) => voi
             <div className="flex justify-between items-center">
               <span className="text-[#57534e]">Browser</span>
               <span className="font-medium text-[#171717] text-right max-w-[60%] truncate">
-                {typeof navigator !== 'undefined'
+                {sessionStartedAt && typeof navigator !== 'undefined'
                   ? (navigator.userAgent.match(/Chrome\/[\d.]+/)?.[0] ??
                     navigator.userAgent.match(/Firefox\/[\d.]+/)?.[0] ??
                     navigator.userAgent.match(/Safari\/[\d.]+/)?.[0] ??
@@ -87,13 +87,15 @@ export function OpsProfileSection({ setToast }: { setToast: (msg: string) => voi
             <div className="flex justify-between items-center">
               <span className="text-[#57534e]">Platform</span>
               <span className="font-medium text-[#171717]">
-                {typeof navigator !== 'undefined' ? navigator.platform || 'Web' : 'Web'}
+                {sessionStartedAt && typeof navigator !== 'undefined'
+                  ? navigator.platform || 'Web'
+                  : 'Web'}
               </span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-[#57534e]">Zona Waktu</span>
               <span className="font-medium text-[#171717]">
-                {typeof Intl !== 'undefined'
+                {sessionStartedAt && typeof Intl !== 'undefined'
                   ? Intl.DateTimeFormat().resolvedOptions().timeZone
                   : '—'}
               </span>

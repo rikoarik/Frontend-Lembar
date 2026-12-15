@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Dropdown } from '@/app/components/ui/Dropdown';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/app/components/ui';
@@ -121,32 +122,35 @@ function SectionRingkasan({ setToast }: { setToast: (msg: string) => void }) {
     .join(' · ');
 
   return (
-    <AdminStatCards
-      items={[
-        {
-          label: t('ringkasan.activeMembers'),
-          value: String(activeMembers),
-          hint: t('ringkasan.membersFromTotal', { count: dashboard.memberCount }),
-          tone: 'ok',
-        },
-        {
-          label: t('ringkasan.quotaUsed'),
-          value: t('ringkasan.quotaValue', {
-            used: quotaUsed,
-            limit: quotaLimit ?? t('ringkasan.quotaUnlimited'),
-          }),
-          hint: t('ringkasan.percentPeriod', { percent: pct }),
-          tone: pct >= 90 ? 'bad' : pct >= 70 ? 'warn' : 'info',
-          delta: `${pct}%`,
-        },
-        {
-          label: t('ringkasan.school'),
-          value: dashboard.workspace.name || t('common.emDash'),
-          hint: schoolHint,
-          tone: 'neutral',
-        },
-      ]}
-    />
+    <>
+      <header className="school-overview">
+        <h2>{dashboard.workspace.name || t('common.emDash')}</h2>
+        <p>{schoolHint}</p>
+        {quotaLimit !== null && quotaLimit > 0 && (
+          <progress value={quotaUsed} max={quotaLimit} aria-label={t('ringkasan.quotaUsed')} />
+        )}
+      </header>
+      <AdminStatCards
+        items={[
+          {
+            label: t('ringkasan.activeMembers'),
+            value: String(activeMembers),
+            hint: t('ringkasan.membersFromTotal', { count: dashboard.memberCount }),
+            tone: 'ok',
+          },
+          {
+            label: t('ringkasan.quotaUsed'),
+            value: t('ringkasan.quotaValue', {
+              used: quotaUsed,
+              limit: quotaLimit ?? t('ringkasan.quotaUnlimited'),
+            }),
+            hint: quotaLimit ? t('ringkasan.percentPeriod', { percent: pct }) : undefined,
+            tone: pct >= 90 ? 'bad' : pct >= 70 ? 'warn' : 'info',
+            delta: quotaLimit ? `${pct}%` : undefined,
+          },
+        ]}
+      />
+    </>
   );
 }
 
@@ -416,7 +420,7 @@ function SectionGuru({
         />
       )}
       {meta && meta.pages > 1 && (
-        <div className="flex items-center justify-between pt-2 text-sm">
+        <div data-pagination="" className="flex items-center justify-between pt-2 text-sm">
           <span className="text-neutral-500">
             {t('guru.pageSummary', { total: meta.total, page: meta.page, pages: meta.pages })}
           </span>
@@ -486,7 +490,7 @@ function SectionUndang({ setToast }: { setToast: (msg: string) => void }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-md space-y-4">
+    <form onSubmit={handleSubmit} data-school-form="" className="space-y-4">
       <div>
         <label className="block text-sm font-medium mb-1" htmlFor="invite-email">
           {t('undang.email')}
@@ -679,7 +683,7 @@ function SectionPengaturan({ setToast }: { setToast: (msg: string) => void }) {
   if (loading) return <AdminContentLoading />;
 
   return (
-    <form onSubmit={handleSave} className="max-w-md space-y-4">
+    <form onSubmit={handleSave} data-school-form="" className="space-y-4">
       <div>
         <label className="block text-sm font-medium mb-1" htmlFor="settings-name">
           {t('pengaturan.nameLabel')}
@@ -910,7 +914,7 @@ function SectionLibrary({
         />
       )}
       {meta && meta.pages > 1 && (
-        <div className="flex items-center justify-between pt-2 text-sm">
+        <div data-pagination="" className="flex items-center justify-between pt-2 text-sm">
           <span className="text-neutral-500">
             {t('library.pageSummary', { total: meta.total, page: meta.page, pages: meta.pages })}
           </span>
@@ -1037,7 +1041,7 @@ function SectionAudit({
         />
       )}
       {meta && meta.pages > 1 && (
-        <div className="flex items-center justify-between pt-2 text-sm">
+        <div data-pagination="" className="flex items-center justify-between pt-2 text-sm">
           <span className="text-neutral-500">
             {t('audit.pageSummary', { total: meta.total, page: meta.page, pages: meta.pages })}
           </span>
@@ -1331,7 +1335,7 @@ function SectionNotifikasi({ setToast }: { setToast: (msg: string) => void }) {
       )}
 
       {meta && meta.pages > 1 ? (
-        <div className="flex items-center justify-between pt-2 text-sm">
+        <div data-pagination="" className="flex items-center justify-between pt-2 text-sm">
           <span className="text-neutral-500">
             {t('notifikasi.pageSummary', { total: meta.total, page: meta.page, pages: meta.pages })}
           </span>
@@ -1360,7 +1364,7 @@ function SectionNotifikasi({ setToast }: { setToast: (msg: string) => void }) {
 }
 
 export function SchoolAdminView({ section = '' }: { section?: string }) {
-  const t = useTranslations('school');
+  const nav = useTranslations('admin.nav');
   const current = section || '';
   const { search, filter, setSearch, setFilter, setToast } = useAdminSectionState(
     current || 'ringkasan',
@@ -1368,7 +1372,31 @@ export function SchoolAdminView({ section = '' }: { section?: string }) {
 
   return (
     <div className="space-y-4">
-      {current === '' ? <SectionRingkasan setToast={setToast} /> : null}
+      {current === '' ? (
+        <>
+          <SectionRingkasan setToast={setToast} />
+          <nav className="school-shortcuts" aria-label={nav('ringkasan')}>
+            {(
+              [
+                ['undang', 'send'],
+                ['guru', 'group'],
+                ['penggunaan', 'monitoring'],
+                ['library', 'inventory_2'],
+              ] as const
+            ).map(([slug, icon]) => (
+              <Link key={slug} href={'/school/' + slug}>
+                <span className="material-symbols-outlined" aria-hidden>
+                  {icon}
+                </span>
+                {nav(slug)}
+                <span className="material-symbols-outlined" aria-hidden>
+                  arrow_forward
+                </span>
+              </Link>
+            ))}
+          </nav>
+        </>
+      ) : null}
 
       {current === 'guru' ? (
         <SectionGuru

@@ -354,10 +354,11 @@ export function OpsContentSection({ setToast }: { setToast: (message: string) =>
         )}
       </section>
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Halaman marketing">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Halaman marketing">
         {PAGES.map((item) => (
           <Button
             key={item.slug}
+            aria-pressed={selected === item.slug}
             size="sm"
             variant={selected === item.slug ? undefined : 'secondary'}
             onClick={() => {

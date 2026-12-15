@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
-import { AdminBadge, AdminShell } from '@/src/features/admin/AdminChrome';
+import { AdminShell } from '@/src/features/admin/AdminChrome';
 import { AdminPanelProvider } from '@/src/features/admin/adminPanelState';
 import { OPS_NAV, SCHOOL_NAV, sectionFromPath } from '@/src/features/admin/types';
 import { RoleSwitcher } from '@/src/features/admin/RoleSwitcher';
@@ -14,6 +14,8 @@ function titleFromPath(
   nav: typeof SCHOOL_NAV,
   t: (key: string) => string,
 ): string {
+  if (pathname === '/ops/profile') return t('shell.profileSession');
+  if (pathname.startsWith('/ops/accounts/')) return t('shell.accountDetail');
   const exact = nav.find((item) => item.href === pathname);
   if (exact) return t(exact.labelKey);
   const section = sectionFromPath(pathname, root);

@@ -29,7 +29,7 @@ export function OpsLearningSignalsSection({
   return (
     <>
       <div className="flex items-center justify-between px-1 py-1">
-        <h2 className="text-[18px] font-bold text-[#171717]">Learning Signals</h2>
+        <h2 className="console-section-title">Pola dari proses tinjauan</h2>
         <Button
           size="sm"
           variant="secondary"

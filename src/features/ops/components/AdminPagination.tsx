@@ -53,7 +53,10 @@ export function AdminPagination({
   const paginationRange = getPaginationRange(currentPage, totalPages);
 
   return (
-    <div className="flex items-center justify-between border-t border-[#ddd4c8]/50 bg-[#faf8f5]/60 px-4 py-3 sm:px-6 rounded-b-2xl">
+    <div
+      data-pagination=""
+      className="flex items-center justify-between border-t border-[#ddd4c8]/50 bg-[#faf8f5]/60 px-4 py-3 sm:px-6 rounded-b-2xl"
+    >
       <div className="flex flex-1 justify-between sm:hidden">
         <Button
           size="sm"
@@ -63,6 +66,9 @@ export function AdminPagination({
         >
           Sebelumnya
         </Button>
+        <span className="self-center text-xs tabular-nums">
+          {currentPage} / {totalPages}
+        </span>
         <Button
           size="sm"
           variant="secondary"

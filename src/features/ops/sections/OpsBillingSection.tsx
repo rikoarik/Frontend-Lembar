@@ -1,7 +1,7 @@
+import { AdminDialog } from '@/src/features/admin/AdminDialog';
 import { Dropdown } from '@/app/components/ui/Dropdown';
 import { Button } from '@/app/components/ui';
 import {
-  AdminPageHeader,
   AdminPill,
   AdminToolbar,
   AdminFilterChip,
@@ -35,6 +35,8 @@ export function OpsBillingSection({
   setBillingPage,
   billingTab,
   setBillingTab,
+  orderWorkspace,
+  onWorkspaceChange,
   paymentOrdersData,
   paymentOrdersMeta,
   paymentOrdersLoading,
@@ -66,6 +68,8 @@ export function OpsBillingSection({
   setBillingPage: (p: number) => void;
   billingTab: 'langganan' | 'orders';
   setBillingTab: (tab: 'langganan' | 'orders') => void;
+  orderWorkspace: string;
+  onWorkspaceChange: (value: string) => void;
   paymentOrdersData: PaymentOrder[];
   paymentOrdersMeta: { total: number; pages: number };
   paymentOrdersLoading: boolean;
@@ -84,7 +88,7 @@ export function OpsBillingSection({
   return (
     <>
       <div className="flex items-center justify-between px-1 py-1">
-        <h2 className="text-[18px] font-bold text-[#171717]">Billing</h2>
+        <h2 className="console-section-title">Langganan dan pembayaran</h2>
       </div>
       {billingLoading ? <AdminContentLoading /> : null}
 
@@ -93,6 +97,7 @@ export function OpsBillingSection({
         {(['langganan', 'orders'] as const).map((tab) => (
           <button
             key={tab}
+            aria-pressed={billingTab === tab}
             onClick={() => setBillingTab(tab)}
             className={`px-4 py-2 text-[13px] font-medium border-b-2 -mb-px transition-colors ${
               billingTab === tab
@@ -109,10 +114,7 @@ export function OpsBillingSection({
         <>
           {/* Billing edit modal */}
           {billingEditRow ? (
-            <div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
-              onClick={() => setBillingEditRow(null)}
-            >
+            <AdminDialog label="Kelola tagihan" onDismiss={() => setBillingEditRow(null)}>
               <div
                 className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 space-y-4"
                 onClick={(e) => e.stopPropagation()}
@@ -122,6 +124,7 @@ export function OpsBillingSection({
                     Kelola Billing — {billingEditRow.school}
                   </h3>
                   <button
+                    aria-label="Tutup"
                     className="text-[#6d665d] hover:text-[#171717] text-xl leading-none"
                     onClick={() => setBillingEditRow(null)}
                   >
@@ -213,7 +216,7 @@ export function OpsBillingSection({
                   </Button>
                 </div>
               </div>
-            </div>
+            </AdminDialog>
           ) : null}
 
           <AdminToolbar
@@ -290,8 +293,8 @@ export function OpsBillingSection({
         <>
           {paymentOrdersLoading ? <AdminContentLoading /> : null}
           <AdminToolbar
-            search={''}
-            onSearchChange={() => {}}
+            search={orderWorkspace}
+            onSearchChange={onWorkspaceChange}
             searchPlaceholder="Cari workspace ID"
             filters={
               <>
@@ -308,18 +311,20 @@ export function OpsBillingSection({
             }
           />
           <AdminDataTable
-            rows={paymentOrdersData}
-            emptyLabel="Tidak ada payment orders."
+            rows={paymentOrdersLoading ? [] : paymentOrdersData}
+            emptyLabel={paymentOrdersLoading ? 'Memuat pesanan…' : 'Tidak ada payment orders.'}
             columns={[
               {
                 key: 'school',
                 header: 'Workspace',
-                render: (row: any) => <span className="font-semibold">{row.workspaceId}</span>,
+                render: (row: PaymentOrder) => (
+                  <span className="font-semibold">{row.workspaceId}</span>
+                ),
               },
               {
                 key: 'amount',
                 header: 'Amount',
-                render: (row: any) => (
+                render: (row: PaymentOrder) => (
                   <span className="tabular-nums">
                     {row.currency}{' '}
                     {number(Number(row.amountCents) / 100, {
@@ -331,7 +336,7 @@ export function OpsBillingSection({
               {
                 key: 'status',
                 header: 'Status',
-                render: (row: any) => {
+                render: (row: PaymentOrder) => {
                   const tone =
                     row.status === 'paid'
                       ? 'ok'
@@ -347,7 +352,7 @@ export function OpsBillingSection({
               {
                 key: 'createdAt',
                 header: 'Tanggal',
-                render: (row: any) => (
+                render: (row: PaymentOrder) => (
                   <span className="text-[11px] tabular-nums text-[#6d665d]">
                     {row.createdAt?.slice(0, 10) ?? '—'}
                   </span>
