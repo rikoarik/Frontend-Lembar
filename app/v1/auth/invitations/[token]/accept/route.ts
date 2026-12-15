@@ -1,6 +1,13 @@
 import { cookies } from 'next/headers';
 import { NextResponse, type NextRequest } from 'next/server';
-import { backendFetch, JWT_COOKIE, SESSION_COOKIE } from '@/src/lib/api/session';
+import {
+  authCookieOptions,
+  backendFetch,
+  jwtCookieOptions,
+  JWT_COOKIE,
+  SESSION_COOKIE,
+  normalizeRoles,
+} from '@/src/lib/api/session';
 
 export async function POST(request: NextRequest, context: { params: Promise<{ token: string }> }) {
   const { token } = await context.params;
@@ -50,5 +57,20 @@ export async function POST(request: NextRequest, context: { params: Promise<{ to
     );
   }
 
-  return NextResponse.json(payload ?? { data: { accepted: true } }, { status: 200 });
+  const tokenFromResponse = payload?.token ?? payload?.data?.token;
+  const user = payload?.user ?? payload?.data?.user;
+  if (typeof tokenFromResponse !== 'string' || !tokenFromResponse) {
+    return NextResponse.json(
+      { error: { code: 'UPSTREAM_ERROR', message: 'Respons aktivasi tidak lengkap.' } },
+      { status: 502 },
+    );
+  }
+  const response = NextResponse.json({ data: { accepted: true } }, { status: 200 });
+  response.cookies.set(jwtCookieOptions(tokenFromResponse));
+  response.cookies.set(authCookieOptions(SESSION_COOKIE, '', 0));
+  const roles = normalizeRoles(user);
+  response.cookies.set(
+    authCookieOptions('lembar_roles', roles.join(','), roles.length ? undefined : 0),
+  );
+  return response;
 }

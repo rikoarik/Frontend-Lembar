@@ -197,11 +197,24 @@ export default async function LandingPage() {
   const primaryLabel = session ? th('primaryCtaSession') : th('primaryCta');
   const homeSchema = HOME_SCHEMA(th('schemaDescription'), th('schemaPageName'));
   if (cmsDoc) {
+    const blocks = cmsDoc.blocks
+      .filter((block) => block.type !== 'pricing')
+      .map((block) => ({
+        ...block,
+        ctas: block.ctas?.map((cta) => {
+          if (cta.external || !['/register', '/daftar'].includes(cta.href)) return cta;
+          return session
+            ? { ...cta, href: primaryHref, label: primaryLabel, accessibleLabel: primaryLabel }
+            : { ...cta, href: primaryHref };
+        }),
+      }));
     return (
       <>
         <JsonLd schema={homeSchema} />
-        <BlockRenderer blocks={cmsDoc.blocks.filter((block) => block.type !== 'pricing')} />
-        <LivePlanCatalog plans={plans} copy={pricingCopy} number={number} />
+        <main className="flex-grow">
+          <BlockRenderer blocks={blocks} />
+          <LivePlanCatalog plans={plans} copy={pricingCopy} number={number} />
+        </main>
       </>
     );
   }

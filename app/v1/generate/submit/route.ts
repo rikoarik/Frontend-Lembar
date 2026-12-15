@@ -159,6 +159,7 @@ export async function POST(request: NextRequest) {
 
   const idempotencyKey = request.headers.get('idempotency-key') || crypto.randomUUID();
   const count = Math.min(200, Math.max(1, Number(body.questionCount) || 1));
+  const reviewMode = body.reviewMode === 'detail' ? 'detail' : 'quick';
   const requestedDifficulty = String(body.difficulty || 'medium');
   const blueprintItems = buildBlueprintItems(body, count, requestedDifficulty);
   const generationContext = sanitizeGenerationContext(body);
@@ -189,6 +190,7 @@ export async function POST(request: NextRequest) {
           ? Number(body.durationMinutes)
           : undefined,
         sourceUploadIds: typeof body.sourceId === 'string' && body.sourceId ? [body.sourceId] : [],
+        reviewMode,
         generationContext,
         blueprintItems,
         imageGeneration,
@@ -207,8 +209,10 @@ export async function POST(request: NextRequest) {
     !assessmentPayload.version?.id
   ) {
     return NextResponse.json(
-      assessmentPayload ?? { error: { code: 'UPSTREAM_ERROR', message: 'Gagal membuat asesmen.' } },
-      { status: assessmentResponse.status },
+      (!assessmentResponse.ok && assessmentPayload?.error ? assessmentPayload : null) ?? {
+        error: { code: 'UPSTREAM_ERROR', message: 'Gagal membuat asesmen.' },
+      },
+      { status: assessmentResponse.ok ? 502 : assessmentResponse.status },
     );
   }
 
@@ -225,7 +229,7 @@ export async function POST(request: NextRequest) {
       payload: {
         assessmentId: assessmentPayload.assessment.id,
         assessmentVersionId: assessmentPayload.version.id,
-        reviewMode: body.reviewMode === 'detail' ? 'detail' : 'quick',
+        reviewMode,
         blueprintSchemaVersion: '1.0',
         blueprintItems,
         generationContext,
@@ -238,12 +242,12 @@ export async function POST(request: NextRequest) {
     status?: string;
     error?: unknown;
   } | null;
-  if (!jobResponse.ok || !jobPayload?.jobId) {
+  if (!jobResponse.ok || typeof jobPayload?.jobId !== 'string' || !jobPayload.jobId.trim()) {
     return NextResponse.json(
-      jobPayload ?? {
+      (!jobResponse.ok && jobPayload?.error ? jobPayload : null) ?? {
         error: { code: 'UPSTREAM_ERROR', message: 'Gagal memulai proses pembuatan soal.' },
       },
-      { status: jobResponse.status },
+      { status: jobResponse.ok ? 502 : jobResponse.status },
     );
   }
 
