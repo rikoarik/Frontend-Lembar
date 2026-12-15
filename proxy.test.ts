@@ -68,3 +68,43 @@ describe('proxy session guards', () => {
     expect(response.status).toBe(200);
   });
 });
+
+describe('BFF origin protection', () => {
+  it('rejects cross-site browser writes including login and guest submission', () => {
+    for (const path of ['/v1/auth/login', '/v1/public/shares/token/attempts/id/submit']) {
+      const response = proxy(
+        new NextRequest(`https://app.example.test${path}`, {
+          method: 'POST',
+          headers: { origin: 'https://untrusted.example', 'sec-fetch-site': 'cross-site' },
+        }),
+      );
+      expect(response.status).toBe(403);
+    }
+  });
+
+  it('rejects sibling-origin writes', () => {
+    const response = proxy(
+      new NextRequest('https://app.example.test/v1/auth/logout', {
+        method: 'POST',
+        headers: { origin: 'https://other.example.test', 'sec-fetch-site': 'same-site' },
+      }),
+    );
+    expect(response.status).toBe(403);
+  });
+
+  it('allows same-origin API writes and non-browser API requests', () => {
+    const cases: HeadersInit[] = [
+      { origin: 'https://app.example.test', 'sec-fetch-site': 'same-origin' },
+      {},
+    ];
+    for (const headers of cases) {
+      const response = proxy(
+        new NextRequest('https://app.example.test/v1/auth/login', {
+          method: 'POST',
+          headers: new Headers(headers),
+        }),
+      );
+      expect(response.headers.get('x-middleware-next')).toBe('1');
+    }
+  });
+});

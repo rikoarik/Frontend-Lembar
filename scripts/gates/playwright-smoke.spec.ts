@@ -66,3 +66,42 @@ for (const route of ROUTES) {
     });
   });
 }
+
+test('student demo answers, grades and resets without a login', async ({ page }) => {
+  await page.goto('/');
+  const demo = page.locator('#demo-ujian');
+  await expect(demo).toBeVisible();
+  const submit = demo.getByRole('button', { name: 'Periksa jawaban' });
+  await expect(submit).toBeDisabled();
+  await demo.getByRole('radio', { name: 'Pengurai', exact: true }).check();
+  await submit.click();
+  await expect(demo.getByRole('status')).toContainText('Belum tepat.');
+  await demo.getByRole('button', { name: 'Coba lagi' }).click();
+  await expect(submit).toBeDisabled();
+  await demo.getByRole('radio', { name: 'Produsen', exact: true }).check();
+  await submit.click();
+  await expect(demo.getByRole('status')).toContainText('Jawaban benar!');
+});
+
+test('unauthenticated teacher and superadmin routes redirect to login', async ({ page }) => {
+  for (const route of ['/app', '/school', '/ops']) {
+    await page.goto(route);
+    await expect(page).toHaveURL(/\/masuk(?:\?|$)/);
+  }
+});
+
+test('cross-site login write is rejected before reaching the backend', async ({ request }) => {
+  const response = await request.post('/v1/auth/login', {
+    headers: { origin: 'https://untrusted.example', 'sec-fetch-site': 'cross-site' },
+    data: { identifier: 'qa@example.invalid', password: 'test-only-not-real' },
+  });
+  expect(response.status()).toBe(403);
+  expect((await response.json()).error.code).toBe('ORIGIN_FORBIDDEN');
+});
+
+test('public exam links send privacy headers', async ({ request }) => {
+  const response = await request.get('/attempt/qa-nonexistent-example');
+  expect(response.headers()['referrer-policy']).toBe('no-referrer');
+  expect(response.headers()['x-robots-tag']).toContain('noindex');
+  expect(response.headers()['cache-control']).toContain('no-store');
+});
