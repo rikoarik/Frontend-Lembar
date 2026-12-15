@@ -817,6 +817,9 @@
   color: var(--soft);
 }
 .fc-list > a svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
   margin-left: auto;
 }
 .fc-list > a:hover {

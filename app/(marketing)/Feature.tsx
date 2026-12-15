@@ -79,7 +79,7 @@ export async function featurePage(mode: Feature) {
             {related[mode].map((k) => (
               <Link href={pages[k]} key={k}>
                 {t(k)}
-                <ArrowRight color="currentColor" aria-hidden />
+                <ArrowRight size={20} color="currentColor" aria-hidden />
               </Link>
             ))}
           </div>
