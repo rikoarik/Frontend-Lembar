@@ -8,7 +8,7 @@ vi.mock('../fetchMarketingPage', () => ({
 import { marketingMetadata } from '../marketingMetadata';
 
 const fallback = {
-  title: 'Harga lembar — paket untuk guru dan sekolah',
+  title: 'Harga Forma Class — paket untuk guru dan sekolah',
   description: 'Bandingkan paket untuk guru dan sekolah.',
   canonical: '/harga',
 };
@@ -25,17 +25,17 @@ describe('marketingMetadata', () => {
 
     const metadata = await marketingMetadata('harga', fallback);
 
-    expect(metadata.title).toBe('Paket terbaru lembar');
+    expect(metadata.title).toBe('Paket terbaru Forma Class');
     expect(metadata.description).toBe('Bandingkan paket terbaru untuk kebutuhan mengajar.');
     expect(metadata.openGraph).toMatchObject({
-      title: 'Paket terbaru lembar',
+      title: 'Paket terbaru Forma Class',
       description: 'Bandingkan paket terbaru untuk kebutuhan mengajar.',
       url: '/harga',
     });
     expect(metadata.metadataBase?.toString()).toBe('https://app.lembar.web.id/');
     expect(metadata.alternates).toEqual({ canonical: '/harga' });
     expect(metadata.twitter).toMatchObject({
-      title: 'Paket terbaru lembar',
+      title: 'Paket terbaru Forma Class',
       description: 'Bandingkan paket terbaru untuk kebutuhan mengajar.',
     });
     expect(metadata.robots).toEqual({ index: false, follow: false });

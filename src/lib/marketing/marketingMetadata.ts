@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { fetchMarketingPage, type MarketingSlug } from './fetchMarketingPage';
+import { publicBrandCopy } from './brandCopy';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://app.lembar.web.id';
 
@@ -18,8 +19,8 @@ export async function marketingMetadata(
   fallback: MarketingMetadataFallback,
 ): Promise<Metadata> {
   const page = await fetchMarketingPage(slug);
-  const title = page?.seo.title || fallback.title;
-  const description = page?.seo.description || fallback.description;
+  const title = publicBrandCopy(page?.seo.title || fallback.title);
+  const description = publicBrandCopy(page?.seo.description || fallback.description);
   const noIndex = page?.seo.noIndex ?? false;
 
   return {
@@ -31,7 +32,7 @@ export async function marketingMetadata(
       title,
       description,
       url: fallback.canonical,
-      siteName: 'lembar',
+      siteName: 'Forma Class',
       locale: 'id_ID',
       type: 'website',
       images: ['/og-image.svg'],

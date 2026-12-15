@@ -78,11 +78,11 @@ describe('marketing routes — baseline', () => {
     expect(within(header).getByRole('link', { name: 'Masuk' })).toBeInTheDocument();
     expect(within(header).getByRole('link', { name: 'Coba Gratis' })).toBeInTheDocument();
 
-    const logoLink = within(header).getByRole('link', { name: /lembar — beranda/i });
+    const logoLink = within(header).getByRole('link', { name: /Forma Class — beranda/i });
     const logo = logoLink.querySelector('img');
     expect(logo).toBeInTheDocument();
     expect(logo).toHaveAttribute('alt', '');
-    expect(logo).toHaveAttribute('src');
+    expect(logo).toHaveAttribute('src', '/forma/mark.svg');
   });
 
   it('untuk-sekolah page renders pilot h1 and lead CTA', async () => {
