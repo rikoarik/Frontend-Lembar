@@ -5,18 +5,18 @@ Import the GitHub repository with Next.js framework detection, root directory
 
 ## Frontend environment
 
-| Key | Value or requirement |
-| --- | --- |
-| NEXT_PUBLIC_APP_ENV | production (preview on Preview) |
-| NEXT_PUBLIC_APP_URL | Canonical HTTPS frontend origin |
-| NEXT_PUBLIC_SITE_URL | Same canonical HTTPS frontend origin |
-| NEXT_PUBLIC_API_BASE_URL | /v1 |
-| NEXT_PUBLIC_API_MODE | live |
-| BACKEND_API_BASE_URL | https://api.lembar.web.id (until backend migration passes acceptance checks) |
-| NEXT_PUBLIC_ANALYTICS_ENABLED | false unless analytics is configured |
+| Key                           | Value or requirement                                                         |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| NEXT_PUBLIC_APP_ENV           | production (preview on Preview)                                              |
+| NEXT_PUBLIC_APP_URL           | Canonical HTTPS frontend origin                                              |
+| NEXT_PUBLIC_SITE_URL          | Same canonical HTTPS frontend origin                                         |
+| NEXT_PUBLIC_API_BASE_URL      | /v1                                                                          |
+| NEXT_PUBLIC_API_MODE          | live                                                                         |
+| BACKEND_API_BASE_URL          | https://api.lembar.web.id (until backend migration passes acceptance checks) |
+| NEXT_PUBLIC_ANALYTICS_ENABLED | false unless analytics is configured                                         |
 
 Keep database passwords, JWT secrets and provider credentials in backend-only
-environment variables. Do not publish them with NEXT_PUBLIC_. Do not change
+environment variables. Do not publish them with NEXT*PUBLIC*. Do not change
 the price-publishing decision as part of a deployment.
 
 The existing BFF preserves the same-origin /v1 routes. Public plan reads use the

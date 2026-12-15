@@ -167,7 +167,10 @@ function LivePlanCatalog({
                   <ul className="mt-5 grid gap-2 border-t border-brand-line pt-4 text-body-sm text-brand-ink-muted">
                     {plan.features.slice(0, 4).map((feature, index) => (
                       <li key={index} className="flex gap-2">
-                        <span className="material-symbols-outlined shrink-0 text-brand-sage" aria-hidden="true">
+                        <span
+                          className="material-symbols-outlined shrink-0 text-brand-sage"
+                          aria-hidden="true"
+                        >
                           check
                         </span>
                         <span>{feature}</span>
@@ -457,9 +460,16 @@ export default async function LandingPage() {
             </h2>
             <div className="grid gap-4 md:grid-cols-2">
               {(['teacher', 'school'] as const).map((key) => (
-                <article key={key} className="rounded-2xl border border-brand-line bg-brand-surface-raised p-7">
-                  <h3 className="font-h3 text-h3 text-brand-accent">{th(`audience.${key}.title`)}</h3>
-                  <p className="mt-3 text-body-default text-brand-ink-muted">{th(`audience.${key}.body`)}</p>
+                <article
+                  key={key}
+                  className="rounded-2xl border border-brand-line bg-brand-surface-raised p-7"
+                >
+                  <h3 className="font-h3 text-h3 text-brand-accent">
+                    {th(`audience.${key}.title`)}
+                  </h3>
+                  <p className="mt-3 text-body-default text-brand-ink-muted">
+                    {th(`audience.${key}.body`)}
+                  </p>
                   <Link
                     href={key === 'teacher' ? primaryHref : '/untuk-sekolah'}
                     className="mt-5 inline-flex min-h-11 items-center font-semibold text-brand-accent underline underline-offset-4"
@@ -476,7 +486,9 @@ export default async function LandingPage() {
           <section className="mx-auto max-w-container-max px-margin-mobile py-16 md:px-8 lg:py-24">
             <div className="grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
               <div>
-                <h2 className="font-display-lg text-display-lg text-brand-accent">{th('faqTitle')}</h2>
+                <h2 className="font-display-lg text-display-lg text-brand-accent">
+                  {th('faqTitle')}
+                </h2>
                 <Link
                   href="/faq"
                   className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-accent underline underline-offset-4"
@@ -486,10 +498,16 @@ export default async function LandingPage() {
               </div>
               <div className="grid gap-3">
                 {(['0', '1', '2', '3', '4', '5'] as const).map((key) => (
-                  <details key={key} className="group rounded-xl border border-brand-line bg-brand-surface-raised px-5 py-4">
+                  <details
+                    key={key}
+                    className="group rounded-xl border border-brand-line bg-brand-surface-raised px-5 py-4"
+                  >
                     <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between gap-3 text-body-default font-semibold text-brand-accent">
                       {tf(`items.${key}.question`)}
-                      <span className="material-symbols-outlined shrink-0 transition-transform group-open:rotate-180" aria-hidden="true">
+                      <span
+                        className="material-symbols-outlined shrink-0 transition-transform group-open:rotate-180"
+                        aria-hidden="true"
+                      >
                         expand_more
                       </span>
                     </summary>

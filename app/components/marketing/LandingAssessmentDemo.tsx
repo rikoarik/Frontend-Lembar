@@ -68,7 +68,10 @@ export default function LandingAssessmentDemo({ copy }: { copy: DemoCopy }) {
           </fieldset>
           {submitted ? (
             <>
-              <div role="status" className="mt-5 rounded-lg bg-brand-accent-soft p-4 text-brand-accent">
+              <div
+                role="status"
+                className="mt-5 rounded-lg bg-brand-accent-soft p-4 text-brand-accent"
+              >
                 <p className="font-semibold">{selected === 1 ? copy.correct : copy.incorrect}</p>
                 <p className="mt-1 text-body-sm">{copy.explanation}</p>
               </div>

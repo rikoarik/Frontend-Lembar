@@ -49,7 +49,10 @@ export default function LandingFeatures({
             </p>
             <div className="mt-6 rounded-xl border border-brand-line bg-white p-4 text-brand-accent">
               <div className="flex items-center gap-3 text-body-sm font-semibold">
-                <span className="material-symbols-outlined shrink-0 text-brand-sage" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined shrink-0 text-brand-sage"
+                  aria-hidden="true"
+                >
                   {icons[index]}
                 </span>
                 <span className="min-w-0 break-words">{item.detail}</span>
