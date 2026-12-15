@@ -6,7 +6,8 @@ import { BlockRenderer, CtaList } from '@/app/components/marketing/BlockRenderer
 import { getMarketingSession } from '@/src/lib/api/marketingSession';
 import JsonLd from '@/app/components/marketing/JsonLd';
 import { publicBrandCopy } from '@/src/lib/marketing/brandCopy';
-import { PaperBook } from './PaperBook';
+import Image from 'next/image';
+import { ArrowRight, ArrowDown, Add } from 'iconsax-react';
 import { LessonDemo } from './LessonDemo';
 import styles from './home.module.css';
 import { marketingMetadata } from '@/src/lib/marketing/marketingMetadata';
@@ -115,28 +116,8 @@ export default async function LandingPage() {
   const finalBlocks = blocks.filter((block) => block.type === 'final_cta');
   const hasBlock = (type: string) => contentBlocks.some((block) => block.type === type);
 
-  const arrow = (
-    <svg
-      aria-hidden="true"
-      width="21"
-      height="21"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M4 12h16m-7-7 7 7-7 7" />
-    </svg>
-  );
-  const features = [
-    'M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',
-    'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6v6h6M8 12h8m-8 4h5',
-    'M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l.8-4L19 1.8l3.2 3.2-9.2 9.2L9 15Z',
-    'M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 11h1',
-  ];
-
+  const arrow = <ArrowRight color="currentColor" size={20} aria-hidden />;
+  const heroActions = hero?.ctas?.filter((cta) => cta.enabled) ?? [];
   return (
     <>
       <JsonLd schema={homeSchema} />
@@ -147,78 +128,45 @@ export default async function LandingPage() {
           data-block-id={hero?.id}
           data-theme={hero?.theme}
         >
-          <div className={styles.wrap}>
-            <div className={styles.copy}>
-              <p className={styles.kicker}>
-                {customHero && hero.eyebrow ? publicBrandCopy(hero.eyebrow) : th('eyebrow')}
-              </p>
-              {customHero && hero.heading ? (
-                <h1>{publicBrandCopy(hero.heading)}</h1>
+          <picture className={styles.scene}>
+            <source media="(max-width: 639px)" srcSet="/forma/school-day-mobile.webp" />
+            <Image
+              src="/forma/school-day.webp"
+              alt=""
+              width={1881}
+              height={836}
+              loading="eager"
+              fetchPriority="high"
+              unoptimized
+            />
+          </picture>
+          <div className={styles.copy}>
+            {customHero && hero.eyebrow && <p>{publicBrandCopy(hero.eyebrow)}</p>}
+            <h1>{customHero && hero.heading ? publicBrandCopy(hero.heading) : th('title')}</h1>
+            <p className={styles.lead}>
+              {customHero && hero.body ? publicBrandCopy(hero.body) : th('body')}
+            </p>
+            <div className={styles.actions}>
+              {heroActions.length ? (
+                <CtaList ctas={heroActions} />
               ) : (
-                <h1>
-                  {th('title')} <span>{th('lineTwo')}</span>{' '}
-                  <em>
-                    {th('accent')}
-                    <svg viewBox="0 0 360 18" preserveAspectRatio="none" aria-hidden>
-                      <path d="M2 14Q135 -5 300 4Q347 6 358 12Q189 3 7 18Z" fill="currentColor" />
-                    </svg>
-                  </em>
-                </h1>
+                <Link href={primaryHref} className={styles.primary}>
+                  {primaryLabel} {arrow}
+                </Link>
               )}
-              <p className={styles.lead}>
-                {customHero && hero.body ? publicBrandCopy(hero.body) : th('body')}
-              </p>
-              <div className={styles.actions}>
-                {hero?.ctas?.length ? (
-                  <CtaList ctas={hero.ctas} />
-                ) : (
-                  <Link href={primaryHref} className={styles.primary}>
-                    {primaryLabel}
-                    {arrow}
-                  </Link>
-                )}
-                {!hero?.ctas?.some((cta) => cta.enabled && cta.href === '#contoh-hasil') && (
-                  <a href="#contoh-hasil" className={styles.watch}>
-                    <svg aria-hidden width="23" height="23" viewBox="0 0 24 24" fill="none">
-                      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.6" />
-                      <path d="M10 7.8v8.4l6.5-4.2z" fill="currentColor" />
-                    </svg>
-                    {th('secondaryCta')}
-                  </a>
-                )}
-              </div>
+              {!heroActions.some((cta) => cta.href === '#contoh-hasil') && (
+                <a href="#contoh-hasil" className={styles.secondary}>
+                  {th('secondaryCta')} <ArrowDown color="currentColor" size={19} aria-hidden />
+                </a>
+              )}
             </div>
-            <PaperBook />
           </div>
         </section>
-        {!hasBlock('product_proof') && (
-          <ul className={styles.strip}>
-            {features.map((path, i) => (
-              <li key={path}>
-                <svg
-                  aria-hidden
-                  width="27"
-                  height="27"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  fill="none"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d={path} />
-                </svg>
-                {th(`features.${i}.title`)}
-              </li>
-            ))}
-          </ul>
-        )}
         <LessonDemo title={hasBlock('workflow') ? th('demo.title') : th('howTitle')} />
         <BlockRenderer blocks={contentBlocks} />
-        <section className={styles.plans}>
+        <section className={styles.plans} id="paket">
           <div className={styles.wrap}>
             <div>
-              <p className={styles.kicker}>{th('packages')}</p>
               <h2>{t(plans.length ? 'title' : 'emptyTitle')}</h2>
             </div>
             <div>
@@ -257,9 +205,16 @@ export default async function LandingPage() {
               ) : (
                 <p>{t('emptyBody')}</p>
               )}
-              <Link href="/harga" className={styles.textLink}>
-                {t(plans.length ? 'details' : 'viewPlans')} {arrow}
-              </Link>
+              <div className={styles.links}>
+                <Link href="/harga" className={styles.textLink}>
+                  {t(plans.length ? 'details' : 'viewPlans')} {arrow}
+                </Link>
+                {!plans.length && (
+                  <Link href="/untuk-sekolah" className={styles.textLink}>
+                    {th('schoolLink')} {arrow}
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
         </section>
@@ -267,7 +222,6 @@ export default async function LandingPage() {
           <section className={styles.faq}>
             <div className={styles.wrap}>
               <div>
-                <p className={styles.kicker}>{th('faqLabel')}</p>
                 <h2>{th('whyTitle')}</h2>
                 <Link href="/faq" className={styles.textLink}>
                   {th('more')} {arrow}
@@ -276,7 +230,10 @@ export default async function LandingPage() {
               <div>
                 {[0, 1, 2, 3].map((i) => (
                   <details key={i}>
-                    <summary>{th(`benefits.${i}.title`)}</summary>
+                    <summary>
+                      {th(`benefits.${i}.title`)}
+                      <Add color="currentColor" size={24} aria-hidden />
+                    </summary>
                     <p>{th(`benefits.${i}.body`)}</p>
                   </details>
                 ))}
@@ -288,12 +245,7 @@ export default async function LandingPage() {
           <BlockRenderer blocks={finalBlocks} />
         ) : (
           <section className={styles.final}>
-            <div className={styles.fold} aria-hidden>
-              <span />
-              <span />
-            </div>
-            <div>
-              <p>{th('tagline')}</p>
+            <div className={styles.wrap}>
               <h2>{th('finalTitle')}</h2>
               <Link href={primaryHref} className={styles.primary}>
                 {session ? th('finalCtaSession') : th('finalCta')}

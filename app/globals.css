@@ -150,3 +150,12 @@
     background-color: #0f3d32;
   }
 }
+
+/* The public demo prints just the student's worksheet. */
+@media print {
+  body:has([data-sample-worksheet]) :is(header, footer, aside, .fixed, button),
+  body:has([data-sample-worksheet]) main > *:not(:has([data-sample-worksheet])),
+  body:has([data-sample-worksheet]) main > div > *:not(:has([data-sample-worksheet])) {
+    display: none !important;
+  }
+}

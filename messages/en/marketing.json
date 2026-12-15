@@ -29,7 +29,7 @@
     "quotaFromCatalog": "Question-creation quota follows the active catalog",
     "popular": "Popular",
     "landing": {
-      "emptyTitle": "For teachers and schools.",
+      "emptyTitle": "Plans for teachers and schools",
       "emptyBody": "Prices and quotas are unavailable. Please check back later.",
       "viewPlans": "View plans",
       "title": "Find your classroom plan.",
@@ -113,7 +113,7 @@
     },
     "footer": {
       "brandAlt": "Forma Class logo",
-      "brandBody": "An AI-powered assessment creation platform built specifically to improve the productivity and teaching quality of educators in Indonesia.",
+      "brandBody": "Draft questions from your lessons, check the answers, then print or share with your class.",
       "sections": {
         "services": "Services",
         "company": "Company",
@@ -144,7 +144,7 @@
       "ariaLabel": "Announcement",
       "close": "Dismiss announcement",
       "fallbackLabel": "Beta",
-      "fallbackMessage": "Forma Class is in beta and keeps improving together with Indonesian teachers.",
+      "fallbackMessage": "Try Forma Class with teachers across Indonesia.",
       "fallbackCtaLabel": "Start exploring"
     },
     "support": {
@@ -172,42 +172,13 @@
         "title": "AI Question Generator for Teachers — Forma Class",
         "description": "AI-powered automatic question generation for Indonesian teachers. Create exam, quiz, and practice drafts from your materials or PDFs, then review before use."
       },
-      "eyebrow": "AI assistant for teachers",
-      "title": "Turn lessons",
-      "body": "Use AI to turn your lesson materials or PDFs into questions. Review and edit each one, then print or share with your class.",
+      "title": "Turn lessons into questions.",
+      "body": "Upload a PDF or pick a topic. AI drafts questions you can edit, print or share with your class.",
       "primaryCta": "Get started",
       "primaryCtaSession": "Open workspace",
-      "secondaryCta": "View demo",
-      "features": {
-        "0": {
-          "title": "Indonesian curricula"
-        },
-        "1": {
-          "title": "PDF materials"
-        },
-        "2": {
-          "title": "Editable questions"
-        },
-        "3": {
-          "title": "Print or share"
-        }
-      },
-      "howTitle": "Try one question.",
-      "steps": {
-        "0": {
-          "title": "Choose a topic",
-          "body": "Pick a sample topic on the sheet to get started."
-        },
-        "1": {
-          "title": "Review the draft",
-          "body": "Check the answer key and adjust the wording for your class."
-        },
-        "2": {
-          "title": "Preview the worksheet",
-          "body": "See the question as your students will. The answer key is only shown during review."
-        }
-      },
-      "whyTitle": "Before you start.",
+      "secondaryCta": "Try the demo",
+      "howTitle": "Edit a sample question.",
+      "whyTitle": "Teachers’ questions",
       "benefits": {
         "0": {
           "title": "Can I use my own materials?",
@@ -226,12 +197,11 @@
           "body": "Print the PDF or share a test link. You can see online assessment results in your workspace."
         }
       },
-      "finalTitle": "Give knowledge a form.",
+      "finalTitle": "What are you teaching tomorrow?",
       "finalCta": "Create your first question",
       "finalCtaSession": "Open workspace",
       "schemaDescription": "Forma Class helps teachers create, review, and share assessments from curriculum materials or PDFs.",
       "schemaPageName": "Forma Class — AI Question Generator for Teachers",
-      "tagline": "Where knowledge takes shape.",
       "preview": {
         "label": "Forma Class assessment workspace example",
         "workspace": "Forma Class · Assessment workspace",
@@ -252,12 +222,8 @@
           "pdf": "PDF",
           "share": "Share link"
         },
-        "caption": "Sample questions only. Your changes stay on this page."
+        "caption": "Edits only last while this page is open."
       },
-      "lineTwo": "into questions",
-      "accent": "that matter.",
-      "packages": "Plans & pricing",
-      "faqLabel": "Questions",
       "more": "All questions",
       "math": {
         "source": "Math · Grade 4 · Fractions",
@@ -279,22 +245,21 @@
         }
       },
       "demo": {
-        "title": "Try an interactive example.",
-        "label": "Interactive demo",
+        "title": "Interactive example",
+        "intro": "Pick a topic, edit the question, then see the worksheet your students will receive.",
+        "choose": "Choose a topic",
         "print": "Print preview",
-        "sample": "Example",
-        "choose": "A topic for your class",
         "name": "Name",
         "edit": "Edit question",
         "required": "Enter a question.",
         "key": "Answer",
         "back": "Back",
-        "next": {
-          "0": "View draft",
-          "1": "Print preview",
-          "2": "Change topic"
-        }
-      }
+        "reset": "Reset",
+        "student": "Student worksheet",
+        "teacher": "Teacher draft",
+        "printAction": "Print question"
+      },
+      "schoolLink": "For schools"
     },
     "generator": {
       "meta": {

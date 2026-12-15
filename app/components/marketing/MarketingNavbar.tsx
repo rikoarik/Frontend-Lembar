@@ -65,7 +65,9 @@ export default function MarketingNavbar({
     <header
       aria-label={t('ariaLabel')}
       style={{ position: 'sticky', top: 0, zIndex: 50 }}
-      className="w-full border-b border-brand-line bg-brand-paper"
+      className={
+        pathname === '/' ? 'w-full bg-white' : 'w-full border-b border-brand-line bg-brand-paper'
+      }
     >
       <div className="mx-auto flex min-h-control-lg max-w-[1240px] w-[calc(100%-32px)] md:w-[88%] items-center justify-between gap-2 py-unit-3 lg:gap-unit-4 lg:py-unit-4">
         <Link
@@ -90,8 +92,8 @@ export default function MarketingNavbar({
                 aria-current={active ? 'page' : undefined}
                 className={
                   active
-                    ? 'relative inline-flex h-control-md items-center rounded-md px-unit-3 text-label-semibold text-brand-accent'
-                    : 'relative inline-flex h-control-md items-center rounded-md px-unit-3 text-label-semibold text-brand-ink hover:text-brand-accent'
+                    ? 'relative inline-flex h-control-lg items-center rounded-md px-unit-3 text-label-semibold text-brand-accent'
+                    : 'relative inline-flex h-control-lg items-center rounded-md px-unit-3 text-label-semibold text-brand-ink hover:text-brand-accent'
                 }
               >
                 {active ? <ActiveNavIndicator /> : null}
@@ -106,7 +108,7 @@ export default function MarketingNavbar({
           {session ? (
             <Link
               href={session.homePath}
-              className="inline-flex h-control-md items-center gap-unit-2 rounded-md bg-brand-accent px-2 max-sm:text-xs max-[365px]:hidden text-label-semibold text-white hover:bg-brand-accent-hover sm:px-unit-4"
+              className="inline-flex h-control-lg items-center gap-unit-2 rounded-md bg-brand-accent px-2 max-sm:text-xs max-[365px]:hidden text-label-semibold text-white hover:bg-brand-accent-hover sm:px-unit-4"
               title={session.displayName}
               onClick={closeMobile}
             >
@@ -122,14 +124,14 @@ export default function MarketingNavbar({
             <>
               <Link
                 href={loginCta.href}
-                className="hidden h-control-md items-center rounded-md px-unit-2 text-label-semibold sm:inline-flex text-brand-ink hover:text-brand-accent sm:px-unit-3"
+                className="hidden h-control-lg items-center rounded-md px-unit-2 text-label-semibold sm:inline-flex text-brand-ink hover:text-brand-accent sm:px-unit-3"
                 onClick={closeMobile}
               >
                 {tCta(loginCta.labelKey)}
               </Link>
               <Link
                 href={tryFreeCta.href}
-                className="inline-flex h-control-md items-center rounded-md bg-brand-accent px-unit-3 max-[365px]:px-2 max-[365px]:text-xs text-label-semibold text-white hover:bg-brand-accent-hover sm:px-unit-4"
+                className="inline-flex h-control-lg items-center rounded-md bg-brand-accent px-unit-3 max-[365px]:px-2 max-[365px]:text-xs text-label-semibold text-white hover:bg-brand-accent-hover sm:px-unit-4"
                 onClick={closeMobile}
               >
                 {tCta(tryFreeCta.labelKey)}
@@ -140,7 +142,7 @@ export default function MarketingNavbar({
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex h-control-md w-control-md items-center justify-center rounded-md border border-brand-line text-brand-ink hover:bg-brand-paper focus-visible:outline-2 focus-visible:outline focus-visible:outline-brand-focus focus-visible:outline-offset-2 lg:hidden"
+            className="inline-flex h-control-lg w-control-lg items-center justify-center rounded-md border border-brand-line text-brand-ink hover:bg-brand-paper focus-visible:outline-2 focus-visible:outline focus-visible:outline-brand-focus focus-visible:outline-offset-2 lg:hidden"
             aria-label={mobileOpen ? t('closeMenu') : t('openMenu')}
             aria-expanded={mobileOpen}
             aria-controls={menuId}
@@ -164,7 +166,7 @@ export default function MarketingNavbar({
             overflowY: 'auto',
             overscrollBehavior: 'contain',
           }}
-          className="border-t border-brand-line bg-brand-paper lg:hidden"
+          className="border-t border-brand-line bg-inherit lg:hidden"
         >
           <nav
             aria-label={t('ariaMobile')}
