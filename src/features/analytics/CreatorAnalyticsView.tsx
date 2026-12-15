@@ -47,7 +47,10 @@ export function CreatorAnalyticsView() {
 
   return (
     <div className="flex w-full flex-col gap-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div
+        data-ws-intro=""
+        className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+      >
         <div>
           <h1 className="text-h1 font-semibold text-brand-ink">{t('title')}</h1>
           <p className="text-body-sm text-brand-ink-muted">{t('subtitle')}</p>
@@ -63,6 +66,7 @@ export function CreatorAnalyticsView() {
             <button
               key={key}
               type="button"
+              aria-pressed={range === key}
               onClick={() => setRange(key)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${range === key ? 'bg-brand-paper shadow-sm' : 'text-brand-ink-muted'}`}
             >
@@ -78,7 +82,7 @@ export function CreatorAnalyticsView() {
       {error ? <Panel title={t('error.title')} description={error} /> : null}
       {!loading && !error ? (
         <>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
             {(
               [
                 ['metric.created', filtered.length],

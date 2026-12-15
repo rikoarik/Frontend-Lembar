@@ -79,7 +79,7 @@ export default function AssessmentResults({ assessmentId }: { assessmentId: stri
     <ErrorBoundary message={t('errorBoundary')}>
       <div className="flex flex-col gap-6">
         {/* Header */}
-        <div className="flex flex-wrap items-start justify-between gap-4">
+        <div data-ws-intro="" className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
             <Link
               href={`/app/output/${encodeURIComponent(assessmentId)}`}
@@ -132,7 +132,7 @@ export default function AssessmentResults({ assessmentId }: { assessmentId: stri
         {/* Table */}
         {!loading && rows.length > 0 && (
           <div className="overflow-x-auto rounded-xl border border-brand-line bg-white">
-            <table className="w-full text-left text-body-sm">
+            <table data-results="" className="w-full text-left text-body-sm">
               <caption className="sr-only">{t('results.caption')}</caption>
               <thead className="border-b border-brand-line bg-brand-paper">
                 <tr>
@@ -152,8 +152,10 @@ export default function AssessmentResults({ assessmentId }: { assessmentId: stri
                     <th scope="row" className="px-4 py-3 font-medium text-brand-ink">
                       {r.guestName}
                     </th>
-                    <td className="px-4 py-3 text-brand-ink-muted">{r.guestClass || '—'}</td>
-                    <td className="px-4 py-3">
+                    <td data-label={columns[1]} className="px-4 py-3 text-brand-ink-muted">
+                      {r.guestClass || '—'}
+                    </td>
+                    <td data-label={columns[2]} className="px-4 py-3">
                       <span
                         className={`inline-flex rounded-full px-2 py-0.5 text-label-xs font-medium ${
                           r.status === 'submitted'
@@ -164,13 +166,13 @@ export default function AssessmentResults({ assessmentId }: { assessmentId: stri
                         {statusLabel(r.status, t)}
                       </span>
                     </td>
-                    <td className="px-4 py-3 font-medium">
+                    <td data-label={columns[3]} className="px-4 py-3 font-medium">
                       {r.rawScore ?? '—'} / {r.maxScore}
                     </td>
-                    <td className="px-4 py-3 text-brand-ink-muted">
+                    <td data-label={columns[4]} className="px-4 py-3 text-brand-ink-muted">
                       {r.needsGrading ? t('results.needsGrading') : t('results.done')}
                     </td>
-                    <td className="px-4 py-3 text-brand-ink-muted">
+                    <td data-label={columns[5]} className="px-4 py-3 text-brand-ink-muted">
                       {r.submittedAt ? dateTime(r.submittedAt) : '—'}
                     </td>
                   </tr>

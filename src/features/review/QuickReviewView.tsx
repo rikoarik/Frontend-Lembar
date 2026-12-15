@@ -305,7 +305,10 @@ export function QuickReviewView({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
+      <div
+        data-ws-intro=""
+        className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between"
+      >
         <div className="flex flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-h1 font-semibold text-brand-ink">{assessment.title}</h1>
@@ -375,6 +378,7 @@ export function QuickReviewView({
           <button
             key={key}
             type="button"
+            aria-pressed={filter === key}
             onClick={() => changeFilter(key)}
             className={`inline-flex min-h-[var(--control-md)] items-center rounded-md border px-3 text-body-sm ${
               filter === key

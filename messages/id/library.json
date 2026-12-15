@@ -1,9 +1,11 @@
 {
   "library": {
     "bank": {
+      "search": "Cari teks soal",
+      "noMatches": "Tidak ada soal yang cocok. Coba kata lain.",
       "loadFailed": "Bank soal gagal dimuat",
       "title": "Bank soal pribadi",
-      "subtitle": "Soal hasil generate tersimpan secara pribadi di workspace aktif.",
+      "subtitle": "Temukan kembali soal yang Anda buat di ruang kerja ini.",
       "collection": "Koleksi",
       "loading": "Memuat…",
       "count": "{count} soal tersimpan",
@@ -15,12 +17,12 @@
       "loadFailed": "Gagal memuat template.",
       "deleteFailed": "Gagal menghapus template.",
       "title": "Template konfigurasi",
-      "subtitle": "Simpan konfigurasi generate yang sering dipakai.",
+      "subtitle": "Gunakan kembali pengaturan soal favorit Anda.",
       "createNew": "Buat template baru",
       "savedTemplates": "Template tersimpan",
       "count": "{count} template di workspace aktif",
       "loading": "Memuat…",
-      "empty": "Belum ada template. Isi konfigurasi generate lalu simpan sebagai template.",
+      "empty": "Belum ada template. Saat membuat lembar, simpan pengaturannya sebagai template.",
       "deleteConfirm": "Hapus “{name}”?",
       "deleting": "Menghapus…",
       "yesDelete": "Ya, hapus",

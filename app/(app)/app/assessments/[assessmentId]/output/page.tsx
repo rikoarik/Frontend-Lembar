@@ -86,8 +86,8 @@ export function OutputCenterContent({ assessmentId }: { assessmentId: string }) 
   const dtoWithMetadata = { ...dto, ...(visible.metadata ? { metadata } : {}) };
 
   return (
-    <main className="flex flex-col gap-4">
-      <header>
+    <div className="flex flex-col gap-4">
+      <header data-ws-intro="">
         <h1 className="text-h1 font-semibold text-brand-ink">{t('outputCenter.title')}</h1>
         <p className="text-body-sm text-brand-ink-muted">
           {dto.title} · {t('outputCenter.questionCount', { count: dto.questionCount })}
@@ -161,7 +161,7 @@ export function OutputCenterContent({ assessmentId }: { assessmentId: string }) 
           ) : null}
         </section>
       </div>
-    </main>
+    </div>
   );
 }
 

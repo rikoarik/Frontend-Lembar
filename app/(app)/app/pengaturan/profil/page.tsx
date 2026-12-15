@@ -49,7 +49,7 @@ export default function ProfileSettingsPage() {
 
   return (
     <div className="flex max-w-3xl flex-col gap-5">
-      <div className="flex flex-col gap-0.5">
+      <div data-ws-intro="" className="flex flex-col gap-0.5">
         <h1 className="text-body-xl font-semibold text-brand-ink">{t('title')}</h1>
         <p className="text-body-sm text-[#6d665d]">{t('description')}</p>
       </div>
@@ -62,9 +62,9 @@ export default function ProfileSettingsPage() {
         </div>
       ) : account ? (
         <>
-          <div className="flex items-center gap-4 rounded-xl border border-[#e6dfd4] bg-white p-4 shadow-xs">
+          <div className="flex items-center gap-4 rounded-xl border border-[#d6e3da] bg-white p-4 shadow-xs">
             <div
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#a3202b] text-[18px] font-bold text-white"
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#105442] text-[18px] font-bold text-white"
               aria-hidden="true"
             >
               {initials}

@@ -25,6 +25,7 @@ export default function A4PreviewFrame({
   return (
     <div
       className={`relative flex flex-col items-center ${className}`}
+      data-sheet-frame=""
       data-testid="a4-preview-frame"
     >
       {showDraftLabel && (

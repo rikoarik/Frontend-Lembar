@@ -98,7 +98,9 @@ export default function WorkspaceSettingsPage() {
   if (loading) {
     return (
       <div className="flex flex-col gap-4">
-        <h1 className="text-brand-ink font-semibold text-body-xl">{t('title')}</h1>
+        <h1 data-settings-heading="" className="text-brand-ink font-semibold text-body-xl">
+          {t('title')}
+        </h1>
         <Panel title={t('membershipTitle')} description={t('loading')}>
           <div className="flex items-center justify-center py-8">
             <span className="text-body-sm text-brand-muted">{t('loading')}</span>
@@ -110,7 +112,9 @@ export default function WorkspaceSettingsPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-brand-ink font-semibold text-body-xl">{t('title')}</h1>
+      <h1 data-settings-heading="" className="text-brand-ink font-semibold text-body-xl">
+        {t('title')}
+      </h1>
 
       {actionStatus && <FormStatus tone="idle" message={actionStatus} />}
 

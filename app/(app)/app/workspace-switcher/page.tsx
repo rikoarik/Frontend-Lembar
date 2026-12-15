@@ -1,16 +1,22 @@
-import { Panel } from '@/app/components/ui';
+'use client';
+import { useTranslations } from 'next-intl';
+import { WorkspaceSwitcher } from '@/app/components/app/WorkspaceSwitcher';
+import { useWorkspace } from '@/src/features/workspace/workspaceContext';
 
 export default function WorkspaceSwitcherPage() {
+  const { activeWorkspace, workspaces, switchWorkspace } = useWorkspace();
+  const t = useTranslations('appShell.workspaceSwitcher');
   return (
-    <div className="flex flex-col gap-4">
-      <Panel
-        title="Daftar workspace"
-        description="Pilih workspace untuk beralih konteks kerja. Workspace aktif ditandai di panel kiri."
-      >
-        <p className="text-body-default text-brand-ink-muted">
-          Gunakan switcher di rel kiri untuk mengganti konteks kerja.
-        </p>
-      </Panel>
+    <div className="flex flex-col gap-5">
+      <div data-ws-intro="">
+        <h1>{t('listLabel')}</h1>
+        <p>{t('currentAria', { name: activeWorkspace.name })}</p>
+      </div>
+      <WorkspaceSwitcher
+        workspaces={workspaces}
+        activeWorkspaceId={activeWorkspace.id}
+        onSelect={switchWorkspace}
+      />
     </div>
   );
 }

@@ -1,6 +1,8 @@
 {
   "library": {
     "bank": {
+      "search": "Search question text",
+      "noMatches": "No questions match. Try different keywords.",
       "loadFailed": "Failed to load question bank",
       "title": "Personal question bank",
       "subtitle": "Generated questions are stored privately in the active workspace.",

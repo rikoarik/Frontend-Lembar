@@ -21,7 +21,6 @@ import type {
   CompositionValues,
   CompositionFieldKey,
   CompositionError,
-  SourceMode,
   AssessmentType,
   Difficulty,
   ReviewMode,
@@ -31,7 +30,6 @@ import type {
 import {
   INITIAL_COMPOSITION_VALUES,
   QUESTION_TYPES,
-  buildEvenQuestionTypeCounts,
   clampImageMaxCount,
   clampQuestionCount,
   ensureCompositionValues,
@@ -637,12 +635,13 @@ export default function ConfigurationCompose() {
       )}
 
       {summaryItems.length > 0 && (
-        <div className="mb-4 md:hidden">
+        <div data-summary="" className="mb-4 lg:hidden">
           <button
             type="button"
             onClick={() => setSummaryOpen(!summaryOpen)}
             className="flex w-full items-center justify-between rounded-md border border-brand-line bg-brand-surface-raised px-4 py-3 text-left"
             aria-expanded={summaryOpen}
+            aria-controls="configuration-summary"
           >
             <span className="text-label-semibold text-brand-ink">
               {t('summary.label', { readiness: readinessLabel })}
@@ -651,16 +650,17 @@ export default function ConfigurationCompose() {
               {summaryOpen ? t('summary.hide') : t('summary.show')}
             </span>
           </button>
-          {summaryOpen && (
-            <div className="mt-2 rounded-md border border-brand-line bg-brand-paper px-4 py-3">
-              <SummaryContent
-                items={summaryItems}
-                readinessLabel={readinessLabel}
-                readiness={t('summary.readiness', { label: readinessLabel })}
-                empty={t('summary.empty')}
-              />
+          <div id="configuration-summary" inert={!summaryOpen} aria-hidden={!summaryOpen}>
+            <div>
+              <div className="mt-2 rounded-md border border-brand-line bg-brand-paper px-4 py-3">
+                <SummaryContent
+                  items={summaryItems}
+                  readiness={t('summary.readiness', { label: readinessLabel })}
+                  empty={t('summary.empty')}
+                />
+              </div>
             </div>
-          )}
+          </div>
         </div>
       )}
 
@@ -1326,12 +1326,10 @@ export default function ConfigurationCompose() {
 
 function SummaryContent({
   items,
-  readinessLabel,
   readiness,
   empty,
 }: {
   items: { label: string; value: string }[];
-  readinessLabel: string;
   readiness: string;
   empty: string;
 }) {

@@ -31,7 +31,7 @@ export default function GeneratePage() {
         {t('page.backToDashboard')}
       </Link>
 
-      <div className="flex flex-col gap-2">
+      <div data-ws-intro="" className="flex flex-col gap-2">
         <h1 className="text-h1 text-brand-ink font-semibold">{t('page.title')}</h1>
         <p className="text-body-sm text-brand-ink-muted">{t('page.subtitle')}</p>
       </div>

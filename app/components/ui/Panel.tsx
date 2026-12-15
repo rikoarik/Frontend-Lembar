@@ -30,7 +30,7 @@ export function Panel({
     ? 'rounded-md bg-brand-surface-raised border border-brand-line shadow-md'
     : 'rounded-md bg-brand-surface-raised border border-brand-line';
   return (
-    <Tag className={[surface, className ?? ''].filter(Boolean).join(' ')} {...rest}>
+    <Tag data-panel="" className={[surface, className ?? ''].filter(Boolean).join(' ')} {...rest}>
       {(title || actions) && (
         <header className="flex items-start justify-between gap-4 border-b border-brand-line px-4 py-3">
           <div className="flex flex-col gap-1">

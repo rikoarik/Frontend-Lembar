@@ -3,6 +3,9 @@
 import { useEffect, useState, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { usePresence } from '../ui/usePresence';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import './workspace.css';
 import styles from './shell.module.css';
 import { LocaleSwitcher } from '@/src/i18n/LocaleSwitcher';
 import { RoleSwitcher } from '@/src/features/admin/RoleSwitcher';
@@ -20,6 +23,13 @@ type AppShellProps = {
 
 export function AppShell({ children }: AppShellProps) {
   const t = useTranslations('appShell');
+  const path = usePathname() || '/app';
+  const [, , view, subpage, detail] = path.split('/');
+  const settings = [
+    ['profil', t('account.profile')],
+    ['workspace', t('workspaceSwitcher.label')],
+    ['langganan', t('account.planAndQuota')],
+  ];
   const { activeWorkspace, workspaces, switchWorkspace, announcement, displayName } =
     useWorkspace();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -181,8 +191,23 @@ export function AppShell({ children }: AppShellProps) {
 
         <main
           id="konten-utama"
+          data-view={view || 'dashboard'}
+          data-section={view === 'pengaturan' ? subpage : detail}
           className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain p-4 md:p-6 lg:p-8"
         >
+          {view === 'pengaturan' && !detail && (
+            <nav className="ws-settings" aria-label={t('titles.settings')}>
+              {settings.map(([slug, label]) => (
+                <Link
+                  key={slug}
+                  href={'/app/pengaturan/' + slug}
+                  aria-current={slug === subpage ? 'page' : undefined}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          )}
           {children}
         </main>
       </div>

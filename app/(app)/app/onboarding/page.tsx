@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Selamat datang — lembar',
+  title: 'Selamat datang — Forma Class',
   robots: { index: false },
 };
 
@@ -14,12 +14,13 @@ export const metadata: Metadata = {
 export default function OnboardingPage() {
   return (
     <div
-      className="flex min-h-screen flex-col items-center justify-center bg-brand-paper px-margin-mobile md:px-margin-desktop"
+      className="flex min-h-full flex-col items-center justify-center bg-brand-paper px-margin-mobile md:px-margin-desktop"
+      data-welcome=""
       data-testid="onboarding-screen"
     >
       <div className="w-full max-w-md">
         <div className="mb-8">
-          <h1 className="text-h1 font-bold text-brand-ink mb-3">Selamat datang di lembar</h1>
+          <h1 className="text-h1 font-bold text-brand-ink mb-3">Selamat datang di Forma Class</h1>
           <p className="text-body-default text-brand-ink-muted">
             Akun Anda sudah siap. Workspace pribadi Anda akan dibuat secara otomatis saat Anda mulai
             menggunakan aplikasi.

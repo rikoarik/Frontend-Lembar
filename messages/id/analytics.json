@@ -1,7 +1,7 @@
 {
   "analytics": {
     "title": "Analitik pembuat",
-    "subtitle": "Ringkasan dari assessment workspace aktif.",
+    "subtitle": "Pantau lembar yang dibuat dan ditinjau di ruang kerja ini.",
     "range": {
       "d7": "7 Hari",
       "d30": "30 Hari",

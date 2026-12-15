@@ -137,7 +137,7 @@ export function HistoryView({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
+      <div data-ws-intro="" className="flex flex-col gap-1">
         <h1 className="text-h1 font-semibold text-brand-ink">{t('history.title')}</h1>
         <p className="text-body-sm text-brand-ink-muted">{t('history.subtitle')}</p>
       </div>

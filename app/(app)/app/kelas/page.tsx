@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
 import { Button, Panel } from '@/app/components/ui';
 
 type ClassRoom = {
@@ -24,6 +24,8 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export default function KelasPage() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [pendingDelete, setPendingDelete] = useState<ClassRoom | null>(null);
   const [classes, setClasses] = useState<ClassRoom[]>([]);
   const [selected, setSelected] = useState<ClassRoom | null>(null);
   const [students, setStudents] = useState<Student[]>([]);
@@ -92,10 +94,6 @@ export default function KelasPage() {
   };
 
   const deleteClass = async (room: ClassRoom) => {
-    if (
-      !confirm(`Hapus kelas "${room.name}" dan semua siswa? Tindakan ini tidak dapat dibatalkan.`)
-    )
-      return;
     setBusy(true);
     setError('');
     try {
@@ -135,10 +133,36 @@ export default function KelasPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div>
+      <dialog
+        ref={dialog}
+        className="ws-dialog"
+        aria-labelledby="delete-class-title"
+        aria-describedby="delete-class-warning"
+      >
+        <h2 id="delete-class-title">Hapus “{pendingDelete?.name}”?</h2>
+        <p id="delete-class-warning">
+          Seluruh daftar siswa di kelas ini juga akan dihapus. Tindakan ini tidak dapat dibatalkan.
+        </p>
+        <div className="flex flex-wrap justify-end gap-3">
+          <Button variant="secondary" onClick={() => dialog.current?.close()}>
+            Batal
+          </Button>
+          <Button
+            variant="danger"
+            disabled={!pendingDelete || busy}
+            onClick={() => {
+              dialog.current?.close();
+              if (pendingDelete) void deleteClass(pendingDelete);
+            }}
+          >
+            Hapus kelas
+          </Button>
+        </div>
+      </dialog>
+      <div data-ws-intro="">
         <h1 className="text-h1 font-semibold text-brand-ink">Kelas</h1>
         <p className="text-body-sm text-brand-ink-muted">
-          Kelola rombel dan daftar siswa workspace aktif.
+          Atur kelas dan daftar siswa di ruang kerja ini.
         </p>
       </div>
       {error ? (
@@ -148,14 +172,15 @@ export default function KelasPage() {
       ) : null}
       <Panel
         title="Tambah kelas"
-        description="Rombel berbeda dari jenjang katalog pada halaman generate."
+        description="Beri nama kelas, lalu tambahkan siswa ke daftar kelas."
       >
-        <form onSubmit={createClass} className="grid gap-3 sm:grid-cols-4">
+        <form onSubmit={createClass} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <input
             required
             maxLength={80}
             value={name}
             onChange={(e) => setName(e.target.value)}
+            aria-label="Nama kelas"
             placeholder="Nama, mis. 5A"
             className="min-h-10 rounded-md border border-brand-line px-3"
           />
@@ -163,6 +188,7 @@ export default function KelasPage() {
             maxLength={80}
             value={gradeLabel}
             onChange={(e) => setGradeLabel(e.target.value)}
+            aria-label="Jenjang kelas"
             placeholder="Jenjang, mis. Kelas 5"
             className="min-h-10 rounded-md border border-brand-line px-3"
           />
@@ -170,6 +196,7 @@ export default function KelasPage() {
             maxLength={20}
             value={schoolYear}
             onChange={(e) => setSchoolYear(e.target.value)}
+            aria-label="Tahun ajaran"
             placeholder="Tahun ajaran"
             className="min-h-10 rounded-md border border-brand-line px-3"
           />
@@ -188,6 +215,7 @@ export default function KelasPage() {
                 <li key={room.id} className="flex gap-2">
                   <button
                     type="button"
+                    aria-pressed={selected?.id === room.id}
                     onClick={() => void openClass(room)}
                     className={`flex-1 rounded-md border p-3 text-left ${selected?.id === room.id ? 'border-brand-accent bg-brand-paper' : 'border-brand-line'}`}
                   >
@@ -196,7 +224,17 @@ export default function KelasPage() {
                       {room.gradeLabel || 'Jenjang belum diisi'} · {room.studentCount} siswa
                     </p>
                   </button>
-                  <Button type="button" onClick={() => void deleteClass(room)} disabled={busy}>
+                  <Button
+                    type="button"
+                    variant="quiet"
+                    className="self-center text-red-800"
+                    aria-label={'Hapus ' + room.name}
+                    onClick={() => {
+                      setPendingDelete(room);
+                      dialog.current?.showModal();
+                    }}
+                    disabled={busy}
+                  >
                     Hapus
                   </Button>
                 </li>
@@ -207,17 +245,20 @@ export default function KelasPage() {
         <Panel
           title={selected ? `Siswa ${selected.name}` : 'Daftar siswa'}
           description={
-            selected ? `${students.length} siswa terdaftar` : 'Pilih kelas untuk membuka roster.'
+            selected
+              ? `${students.length} siswa terdaftar`
+              : 'Pilih kelas untuk melihat daftar siswa.'
           }
         >
           {selected ? (
             <div className="space-y-4">
-              <form onSubmit={addStudent} className="flex flex-col gap-2 sm:flex-row">
+              <form onSubmit={addStudent} className="grid gap-2 sm:grid-cols-2">
                 <input
                   required
                   maxLength={120}
                   value={studentName}
                   onChange={(e) => setStudentName(e.target.value)}
+                  aria-label="Nama siswa"
                   placeholder="Nama siswa"
                   className="min-h-10 flex-1 rounded-md border border-brand-line px-3"
                 />
@@ -225,6 +266,7 @@ export default function KelasPage() {
                   maxLength={50}
                   value={studentNumber}
                   onChange={(e) => setStudentNumber(e.target.value)}
+                  aria-label="Nomor induk siswa"
                   placeholder="NIS (opsional)"
                   className="min-h-10 rounded-md border border-brand-line px-3"
                 />

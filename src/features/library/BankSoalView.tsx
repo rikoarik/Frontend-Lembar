@@ -16,10 +16,14 @@ type BankQuestion = {
 
 export function BankSoalView() {
   const t = useTranslations('library');
+  const [search, setSearch] = useState('');
   const [items, setItems] = useState<BankQuestion[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  const filtered = items.filter((item) =>
+    item.stem.toLowerCase().includes(search.trim().toLowerCase()),
+  );
   useEffect(() => {
     void fetch('/v1/bank/questions', { credentials: 'include' })
       .then(async (response) => {
@@ -35,22 +39,35 @@ export function BankSoalView() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
+      <div data-ws-intro="" className="flex flex-col gap-1">
         <h1 className="text-h1 font-semibold text-brand-ink">{t('bank.title')}</h1>
         <p className="text-body-sm text-brand-ink-muted">{t('bank.subtitle')}</p>
       </div>
 
       <Panel
         title={t('bank.collection')}
-        description={loading ? t('bank.loading') : t('bank.count', { count: items.length })}
+        description={
+          error ? undefined : loading ? t('bank.loading') : t('bank.count', { count: items.length })
+        }
       >
+        {items.length > 0 && (
+          <input
+            className="w-full mb-4 border border-brand-line min-h-11 px-3"
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            aria-label={t('bank.search')}
+            placeholder={t('bank.search')}
+          />
+        )}
+        {items.length > 0 && filtered.length === 0 && <p role="status">{t('bank.noMatches')}</p>}
         {error ? (
           <p className="text-body-sm text-brand-danger" role="alert">
             {error}
           </p>
         ) : null}
         {!loading && !error && items.length === 0 ? (
-          <div className="space-y-3">
+          <div data-ws-empty="" className="space-y-3">
             <p className="text-body-sm text-brand-ink-muted">{t('bank.empty')}</p>
             <Link
               href="/app/generate"
@@ -61,7 +78,7 @@ export function BankSoalView() {
           </div>
         ) : (
           <ul className="flex flex-col gap-3" role="list">
-            {items.map((item) => (
+            {filtered.map((item) => (
               <li
                 key={item.id}
                 className="rounded-md border border-brand-line bg-brand-paper px-3 py-3"

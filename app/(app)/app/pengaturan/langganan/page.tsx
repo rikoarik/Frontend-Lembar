@@ -121,10 +121,12 @@ export default function PlanUsageSettingsPage() {
     return (
       <div className="flex flex-col gap-6 w-full">
         <div className="flex flex-col gap-1">
-          <h1 className="text-brand-ink font-semibold text-body-xl">{t('title')}</h1>
+          <h1 data-settings-heading="" className="text-brand-ink font-semibold text-body-xl">
+            {t('title')}
+          </h1>
         </div>
-        <div className="h-40 animate-pulse rounded-2xl bg-[#efe8dc]" aria-busy="true" />
-        <div className="h-60 animate-pulse rounded-2xl bg-[#efe8dc]" aria-busy="true" />
+        <div className="h-40 animate-pulse rounded-2xl bg-[#dceae0]" aria-busy="true" />
+        <div className="h-60 animate-pulse rounded-2xl bg-[#dceae0]" aria-busy="true" />
       </div>
     );
   }
@@ -132,7 +134,9 @@ export default function PlanUsageSettingsPage() {
   if (error || !plan) {
     return (
       <div className="flex flex-col gap-6 w-full">
-        <h1 className="text-brand-ink font-semibold text-body-xl">{t('title')}</h1>
+        <h1 data-settings-heading="" className="text-brand-ink font-semibold text-body-xl">
+          {t('title')}
+        </h1>
         <div
           className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
           role="alert"
@@ -165,8 +169,10 @@ export default function PlanUsageSettingsPage() {
   return (
     <div className="flex flex-col gap-6 w-full">
       <div className="flex flex-col gap-1">
-        <h1 className="text-brand-ink font-semibold text-body-xl">{t('title')}</h1>
-        <p className="text-body-sm text-[#6d665d]">{t('description')}</p>
+        <h1 data-settings-heading="" className="text-brand-ink font-semibold text-body-xl">
+          {t('title')}
+        </h1>
+        <p className="text-body-sm text-[#50665d]">{t('description')}</p>
       </div>
 
       {/* Current plan status */}
@@ -177,10 +183,10 @@ export default function PlanUsageSettingsPage() {
               <p className="font-semibold text-body-lead text-brand-ink">
                 {t(`states.${state}.heading`)}
               </p>
-              <p className="text-body-sm text-[#6d665d] mt-0.5">{planLabel}</p>
+              <p className="text-body-sm text-[#50665d] mt-0.5">{planLabel}</p>
             </div>
           </div>
-          <p className="text-body-sm text-[#6d665d]">
+          <p className="text-body-sm text-[#50665d]">
             {t(`states.${state}.body`, { whatsapp: WA_LINK })}
           </p>
         </div>
@@ -191,7 +197,7 @@ export default function PlanUsageSettingsPage() {
         <div className="flex flex-col gap-4">
           <p className="font-semibold text-body-lead text-brand-ink">{t('token.usageTitle')}</p>
           <TokenMeter used={tokenUsed} limit={tokenLimit} />
-          <p className="text-body-xs text-[#6d665d]">
+          <p className="text-body-xs text-[#50665d]">
             {t('token.quotaNote', { quota: formatTokenLimit(tokenLimit, number) })}
           </p>
         </div>
@@ -203,7 +209,7 @@ export default function PlanUsageSettingsPage() {
           <div className="flex flex-col gap-4">
             <div>
               <p className="font-semibold text-body-lead text-brand-ink">{t('upgrade.title')}</p>
-              <p className="text-body-sm text-[#6d665d] mt-0.5">{t('upgrade.description')}</p>
+              <p className="text-body-sm text-[#50665d] mt-0.5">{t('upgrade.description')}</p>
             </div>
             <div
               className="grid grid-cols-1 gap-2 sm:grid-cols-2"
@@ -220,19 +226,19 @@ export default function PlanUsageSettingsPage() {
                   className={`rounded-lg border p-3 text-left transition-colors ${
                     upgradePlan === option
                       ? 'border-brand-accent bg-brand-accent/5'
-                      : 'border-[#e6dfd4] bg-white hover:bg-[#f3eee6]'
+                      : 'border-[#d6e3da] bg-white hover:bg-[#eff7f1]'
                   }`}
                 >
                   <span className="block text-body-sm font-semibold text-brand-ink">
                     {t(`upgrade.plans.${option}.label`)}
                   </span>
-                  <span className="block text-body-xs text-[#6d665d]">
+                  <span className="block text-body-xs text-[#50665d]">
                     {upgradePrice(option) ?? t('upgrade.priceFromCatalog')}
                   </span>
                 </button>
               ))}
             </div>
-            <p className="text-body-sm text-[#6d665d]">{t('upgrade.error.notConfigured')}</p>
+            <p className="text-body-sm text-[#50665d]">{t('upgrade.error.notConfigured')}</p>
             <Link
               href={WA_LINK}
               target="_blank"

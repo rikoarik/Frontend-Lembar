@@ -99,7 +99,10 @@ export default function OutputPrintPage({ params }: { params: Promise<{ assessme
   return (
     <div className="flex flex-col gap-4">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+      <div
+        data-ws-intro=""
+        className="flex flex-wrap items-center justify-between gap-3 print:hidden"
+      >
         <div>
           <h1 className="text-h1 font-semibold text-brand-ink">{t('print.title')}</h1>
           <p className="text-body-sm text-brand-ink-muted">

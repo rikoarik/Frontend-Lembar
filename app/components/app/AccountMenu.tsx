@@ -1,5 +1,6 @@
 'use client';
 
+import { usePresence } from '../ui/usePresence';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -15,6 +16,7 @@ export function AccountMenu({ displayName, planLabel, compact = false }: Account
   const t = useTranslations('appShell');
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const present = usePresence(open);
   const [busy, setBusy] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -89,8 +91,11 @@ export function AccountMenu({ displayName, planLabel, compact = false }: Account
           </>
         )}
       </button>
-      {open ? (
+      {present ? (
         <div
+          data-account-popup=""
+          inert={!open}
+          aria-hidden={!open}
           className={[
             'absolute bottom-full z-[var(--z-popover,50)] mb-2 max-h-[65dvh] overflow-auto rounded-xl border border-[#d6e1da] bg-white shadow-[0_12px_40px_rgba(23,23,23,0.12)]',
             compact ? 'left-0 w-56' : 'left-0 right-0',
@@ -107,6 +112,13 @@ export function AccountMenu({ displayName, planLabel, compact = false }: Account
               className="rounded-lg px-2.5 py-2 text-[#112e24] hover:bg-[#eaf5ed]"
             >
               {t('account.profile')}
+            </Link>
+            <Link
+              href="/app/pengaturan/workspace"
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-2.5 py-2 text-[#112e24] hover:bg-[#eaf5ed]"
+            >
+              {t('workspaceSwitcher.label')}
             </Link>
             <Link
               href="/app/pengaturan/langganan"
