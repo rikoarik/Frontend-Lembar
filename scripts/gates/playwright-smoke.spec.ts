@@ -10,19 +10,19 @@ const ROUTES = [
   {
     name: 'home',
     path: '/',
-    heading: /Buat soal dari materi Anda\./i,
-    cta: /Mulai membuat soal/i,
+    heading: /Dari PDF jadi soal\./i,
+    cta: /Buat soal gratis/i,
   },
   {
     name: 'untuk-sekolah',
     path: '/untuk-sekolah',
-    heading: /Workspace Organisasi untuk Institusi Sekolah/i,
-    cta: /Diskusikan kebutuhan sekolah/i,
+    heading: /Satu ruang untuk semua guru\./i,
+    cta: /Konsultasi sekolah/i,
   },
   {
     name: 'harga',
     path: '/harga',
-    heading: /Pilih paket yang sesuai dengan cara Anda mengajar\./i,
+    heading: /Paket untuk guru dan sekolah\./i,
     cta: /Daftar Sekarang/i,
   },
 ] as const;
@@ -70,32 +70,70 @@ for (const route of ROUTES) {
 test('home worksheet preview prints only the student copy', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Coba demo' }).click();
-  const demo = page.getByRole('region', { name: 'Coba edit satu soal.' });
-  await demo.getByLabel(/Matematika/).check();
+  const demo = page.getByRole('region', { name: 'Coba buat soal.' });
+  await demo.getByLabel('Mata pelajaran').selectOption('math');
+  await demo.getByRole('button', { name: 'Buat draf soal' }).click();
+  await demo.getByRole('button', { name: 'Edit soal' }).click();
   const editor = demo.getByRole('textbox');
   const question = 'Pecahan mana yang sama dengan 1/2?';
   await editor.fill(question);
-  await demo.getByRole('button', { name: 'Pratinjau cetak' }).click();
+  await demo.getByRole('button', { name: 'Pratinjau' }).click();
   await expect(demo.getByText('Kunci')).toHaveCount(0);
   await expect(demo.getByRole('button', { name: 'Cetak soal' })).toBeVisible();
   await page.emulateMedia({ media: 'print' });
   await expect(page.getByRole('heading', { level: 1 })).toBeHidden();
   await expect(page.locator('footer')).toBeHidden();
   await expect(demo.getByText('1. ' + question)).toBeVisible();
-  await expect(demo.getByRole('listitem')).toHaveCount(4);
+  await expect(demo.getByRole('listitem')).toHaveCount(12);
   await expect(page.getByRole('button')).toHaveCount(0);
   await page.emulateMedia({ media: 'screen' });
   await demo.getByRole('button', { name: 'Kembali' }).click();
+  await demo.getByRole('button', { name: 'Edit soal' }).click();
   await expect(editor).toHaveValue(question);
 });
 
 test('home switches to English on desktop and mobile', async ({ page }) => {
   await page.goto('/');
   const menu = page.getByRole('button', { name: 'Buka menu navigasi' });
-  if (await menu.isVisible()) await menu.click();
-  await page.getByRole('button', { name: 'English' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Turn lessons into questions.');
+  if (await menu.isVisible()) {
+    await menu.click();
+    await page.getByRole('button', { name: 'English' }).click();
+  } else {
+    await page.getByRole('combobox', { name: 'Bahasa', exact: true }).selectOption('en');
+  }
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('From PDF to quiz.');
+  await page.getByRole('button', { name: 'Edit question' }).click();
   await expect(page.getByRole('textbox', { name: 'Edit question' })).toHaveValue(
-    'What role do plants play in a food chain?',
+    'What role does rice play in a food chain?',
+  );
+});
+
+test('school bank changes grade and keeps contact accessible with reduced motion', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/untuk-sekolah');
+  await page.getByRole('link', { name: 'Lihat contoh' }).click();
+  const grade = page.getByRole('button', { name: 'Kelas 9' });
+  await grade.focus();
+  await page.keyboard.press('Enter');
+  await expect(grade).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('94 soal')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Hubungi tim Forma' })).toHaveAttribute(
+    'href',
+    '/kontak',
+  );
+  await expect(page.locator('main img').first()).toHaveCSS('animation-name', 'none');
+});
+
+test('pricing FAQ opens with a keyboard and routes to signup', async ({ page }) => {
+  await page.goto('/harga');
+  const billing = page.getByText('Apakah ada biaya tersembunyi?');
+  await billing.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText(/Detail harga dan metode pembayaran/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Daftar sekarang' }).first()).toHaveAttribute(
+    'href',
+    '/daftar',
   );
 });

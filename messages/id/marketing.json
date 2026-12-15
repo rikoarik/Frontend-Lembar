@@ -1,14 +1,14 @@
 {
   "pricing": {
     "badge": "Paket harga",
-    "title": "Pilih paket yang sesuai dengan cara Anda mengajar.",
-    "description": "Mulai dengan Gratis, tingkatkan saat kuota bertambah, atau diskusikan kebutuhan sekolah bersama tim kami.",
-    "catalogUnavailableTitle": "Katalog harga sedang tidak tersedia",
-    "catalogUnavailableBody": "Kami tidak menampilkan harga atau kuota fallback. Coba lagi nanti atau hubungi tim untuk informasi paket yang sudah diverifikasi.",
+    "title": "Paket untuk guru",
+    "description": "Mulai sendiri atau gunakan ruang kerja bersama guru lain.",
+    "catalogUnavailableTitle": "Harga belum bisa dimuat.",
+    "catalogUnavailableBody": "Coba lagi atau hubungi kami untuk informasi paket.",
     "plans": {
       "free": {
         "name": "Gratis",
-        "subtitle": "Untuk mencoba fitur dasar kami.",
+        "subtitle": "Untuk mencoba membuat soal pertama.",
         "cta": "Mulai Gratis"
       },
       "plus": {
@@ -18,7 +18,7 @@
       },
       "pro": {
         "name": "Pro",
-        "subtitle": "Untuk guru yang membuat soal setiap minggu: kuota lebih besar, hasil lebih cepat ditinjau.",
+        "subtitle": "Untuk latihan dan ulangan rutin.",
         "cta": "Mulai Pro"
       }
     },
@@ -58,8 +58,9 @@
       "subtitle": "Untuk tim sekolah dan institusi pendidikan.",
       "headline": "Mari bicara",
       "price": "Penawaran disesuaikan kebutuhan.",
-      "body": "Kapasitas, dukungan, dan ketentuan layanan dikonfirmasi sesuai kebutuhan institusi sebelum penawaran dibuat.",
-      "cta": "Hubungi tim sekolah"
+      "body": "Gunakan bank soal dan format ujian bersama. Hubungi kami untuk penawaran sesuai jumlah guru dan kebutuhan sekolah.",
+      "cta": "Hubungi tim sekolah",
+      "more": "Untuk sekolah"
     },
     "faq": {
       "title": "Pertanyaan umum",
@@ -67,11 +68,11 @@
       "quotaAnswer": "Kuota terpakai setiap kali Anda membuat draft soal. Batas tiap paket mengikuti katalog aktif yang ditampilkan di halaman ini.",
       "billingQuestion": "Apakah ada biaya tersembunyi?",
       "billingAnswer": "Detail harga dan metode pembayaran mengikuti informasi yang ditampilkan pada saat transaksi. Periksa ringkasan sebelum melanjutkan pembayaran.",
-      "upgradeQuestion": "Bagaimana cara upgrade ke Plus?",
-      "upgradeAnswer": "Masuk ke akun Anda → Pengaturan → Paket & Kuota, lalu pilih paket untuk melakukan pembayaran."
+      "upgradeQuestion": "Bagaimana cara berganti paket?",
+      "upgradeAnswer": "Masuk ke akun Anda, buka Pengaturan, lalu pilih Paket & Kuota untuk melihat pilihan yang tersedia."
     },
     "cta": {
-      "title": "Siap untuk mulai merancang asesmen lebih baik?",
+      "title": "Siap membuat soal?",
       "register": "Daftar sekarang",
       "contact": "Jadwalkan demo"
     },
@@ -82,7 +83,21 @@
     "schema": {
       "webPageName": "Harga Forma Class — paket untuk guru dan sekolah",
       "webPageDescription": "Katalog paket Forma Class untuk guru dan kebutuhan institusi."
-    }
+    },
+    "accent": "dan sekolah.",
+    "retry": "Coba lagi",
+    "individual": "Guru",
+    "individualBody": "Siapkan latihan dari materi sendiri, periksa kunci jawaban, lalu bagikan ke kelas.",
+    "compare": "Bandingkan paket.",
+    "period": "Periode pembayaran",
+    "monthly": "Bulanan",
+    "yearly": "Tahunan",
+    "priceLabel": "Harga",
+    "quotaLabel": "Kuota bulanan",
+    "featureLabel": "Fitur",
+    "perYear": "per tahun",
+    "unlisted": "Tidak tercantum",
+    "included": "Termasuk"
   },
   "marketing": {
     "nav": {
@@ -97,7 +112,8 @@
       },
       "openMenu": "Buka menu navigasi",
       "closeMenu": "Tutup menu navigasi",
-      "openWorkspace": "Buka workspace"
+      "openWorkspace": "Buka workspace",
+      "skip": "Lewati ke konten"
     },
     "cta": {
       "login": "Masuk",
@@ -172,13 +188,13 @@
         "title": "Generator Soal AI untuk Guru — Forma Class",
         "description": "Generator soal otomatis berbasis AI untuk guru Indonesia. Buat draft ujian, ulangan, dan latihan dari materi atau PDF, lalu tinjau sebelum digunakan."
       },
-      "title": "Buat soal dari materi Anda.",
-      "body": "Unggah PDF atau pilih materi pelajaran. AI menyusun draf soal yang bisa Anda edit, cetak, atau bagikan ke siswa.",
-      "primaryCta": "Mulai membuat soal",
+      "title": "Dari PDF",
+      "body": "AI menyusun draf dari materi Anda. Pilih jenis soal, cek jawabannya, lalu bagikan ke kelas.",
+      "primaryCta": "Buat soal gratis",
       "primaryCtaSession": "Buka workspace",
       "secondaryCta": "Coba demo",
-      "howTitle": "Coba edit satu soal.",
-      "whyTitle": "Pertanyaan guru",
+      "howTitle": "Coba buat soal.",
+      "whyTitle": "Pertanyaan umum.",
       "benefits": {
         "0": {
           "title": "Bisakah saya memakai materi sendiri?",
@@ -197,58 +213,16 @@
           "body": "Cetak soal dari PDF atau bagikan tautan ujian. Untuk ujian daring, Anda bisa melihat hasilnya di ruang kerja."
         }
       },
-      "finalTitle": "Apa yang Anda ajarkan besok?",
+      "finalTitle": "Sudah punya materi?",
       "finalCta": "Buat soal pertama",
       "finalCtaSession": "Buka workspace",
       "schemaDescription": "Forma Class membantu guru membuat, meninjau, dan membagikan soal dari materi kurikulum atau PDF.",
       "schemaPageName": "Forma Class — Generator Soal AI untuk Guru",
-      "preview": {
-        "label": "Contoh tampilan pembuatan soal Forma Class",
-        "workspace": "Forma Class · Workspace asesmen",
-        "draft": "Draft",
-        "sourceLabel": "Materi sumber",
-        "source": "IPA · Kelas 5 · Ekosistem",
-        "questionLabel": "Contoh soal 01",
-        "questionType": "Pilihan ganda",
-        "question": "Apa peran tumbuhan dalam rantai makanan?",
-        "options": {
-          "0": "Konsumen tingkat pertama",
-          "1": "Produsen",
-          "2": "Pengurai",
-          "3": "Konsumen tingkat kedua"
-        },
-        "outputs": {
-          "print": "Cetak",
-          "pdf": "PDF",
-          "share": "Bagikan link"
-        },
-        "caption": "Contoh ini hanya tersimpan selama halaman terbuka."
-      },
       "more": "Semua pertanyaan",
-      "math": {
-        "source": "Matematika · Kelas 4 · Pecahan",
-        "question": "Pecahan mana yang senilai dengan setengah?",
-        "options": {
-          "0": "1/4",
-          "1": "1/3",
-          "2": "2/4",
-          "3": "3/4"
-        }
-      },
-      "language": {
-        "source": "Bahasa Indonesia · Kelas 3 · Kata sifat",
-        "question": "Manakah kata sifat dalam kalimat “Langit tampak cerah”?",
-        "options": {
-          "0": "Cerah",
-          "1": "Langit",
-          "2": "Tampak"
-        }
-      },
       "demo": {
         "title": "Contoh soal interaktif",
-        "intro": "Pilih materi, ubah kalimat soal, lalu lihat lembar yang akan diterima siswa.",
-        "choose": "Pilih materi",
-        "print": "Pratinjau cetak",
+        "choose": "Contoh materi",
+        "print": "Pratinjau",
         "name": "Nama",
         "edit": "Edit pertanyaan",
         "required": "Pertanyaan perlu diisi.",
@@ -256,10 +230,157 @@
         "back": "Kembali",
         "reset": "Atur ulang",
         "student": "Lembar siswa",
-        "teacher": "Draf guru",
-        "printAction": "Cetak soal"
+        "teacher": "Draf soal",
+        "printAction": "Cetak soal",
+        "grade": "Kelas",
+        "subject": "Mata pelajaran",
+        "kind": "Jenis soal",
+        "mc": "Pilihan ganda",
+        "essay": "Esai",
+        "make": "Buat draf soal",
+        "prev": "Soal sebelumnya",
+        "next": "Soal berikutnya",
+        "editButton": "Edit soal",
+        "done": "Selesai",
+        "note": "Demo ini memakai contoh materi. Perubahan hanya tersimpan selama halaman terbuka."
       },
-      "schoolLink": "Untuk sekolah"
+      "schoolLink": "Untuk sekolah",
+      "accent": "jadi soal.",
+      "shareTitle": "Cetak atau bagikan.",
+      "shareText": "Unduh PDF untuk latihan di kelas atau bagikan tautan ujian ke siswa.",
+      "shareLink": "Lihat cara membuat soal",
+      "plansTitle": "Mengajar sendiri atau bersama tim?",
+      "plansText": "Pilih akun guru untuk kelas Anda atau ruang kerja bersama untuk satu sekolah.",
+      "samples": {
+        "science": {
+          "file": "Ekosistem.pdf",
+          "grade": "Kelas 5",
+          "subject": "IPA",
+          "items": {
+            "0": {
+              "question": "Apa peran padi dalam rantai makanan?",
+              "options": {
+                "0": "Produsen",
+                "1": "Konsumen",
+                "2": "Pengurai",
+                "3": "Pemangsa"
+              },
+              "answer": "Padi adalah produsen karena membuat makanan sendiri melalui fotosintesis."
+            },
+            "1": {
+              "question": "Hewan apa yang memakan daun padi?",
+              "options": {
+                "0": "Elang",
+                "1": "Belalang",
+                "2": "Ular",
+                "3": "Katak"
+              },
+              "answer": "Belalang memakan daun padi dan berperan sebagai konsumen tingkat pertama."
+            },
+            "2": {
+              "question": "Apa sumber energi utama bagi padi?",
+              "options": {
+                "0": "Air",
+                "1": "Tanah",
+                "2": "Matahari",
+                "3": "Angin"
+              },
+              "answer": "Padi menggunakan energi cahaya matahari untuk berfotosintesis."
+            },
+            "3": {
+              "question": "Apa peran jamur saat jerami membusuk?",
+              "options": {
+                "0": "Produsen",
+                "1": "Pemangsa",
+                "2": "Penyerbuk",
+                "3": "Pengurai"
+              },
+              "answer": "Jamur menguraikan jerami dan mengembalikan unsur hara ke tanah."
+            },
+            "4": {
+              "question": "Apa yang bisa terjadi jika jumlah katak di sawah berkurang?",
+              "options": {
+                "0": "Belalang bertambah",
+                "1": "Belalang punah",
+                "2": "Padi berhenti tumbuh",
+                "3": "Ular kehilangan semua makanan"
+              },
+              "answer": "Jumlah belalang bisa bertambah karena lebih sedikit katak yang memangsanya."
+            }
+          }
+        },
+        "math": {
+          "file": "Pecahan.pdf",
+          "grade": "Kelas 4",
+          "subject": "Matematika",
+          "items": {
+            "0": {
+              "question": "Pecahan mana yang senilai dengan setengah?",
+              "options": {
+                "0": "1/4",
+                "1": "1/3",
+                "2": "2/4",
+                "3": "3/4"
+              },
+              "answer": "2/4 senilai dengan 1/2 karena pembilang dan penyebutnya bisa dibagi dua."
+            },
+            "1": {
+              "question": "Berapa hasil penjumlahan 1/4 dan 2/4?",
+              "options": {
+                "0": "2/8",
+                "1": "3/4",
+                "2": "3/8",
+                "3": "1/4"
+              },
+              "answer": "Dengan penyebut yang sama, jumlahkan pembilangnya. Hasilnya 3/4."
+            },
+            "2": {
+              "question": "Berapa seperempat dari 12 jeruk?",
+              "options": {
+                "0": "2 jeruk",
+                "1": "4 jeruk",
+                "2": "6 jeruk",
+                "3": "3 jeruk"
+              },
+              "answer": "Bagilah 12 jeruk menjadi empat kelompok sama besar. Tiap kelompok berisi 3 jeruk."
+            }
+          }
+        },
+        "language": {
+          "file": "Kata sifat.pdf",
+          "grade": "Kelas 3",
+          "subject": "Bahasa Indonesia",
+          "items": {
+            "0": {
+              "question": "Manakah kata sifat dalam kalimat “Langit tampak cerah”?",
+              "options": {
+                "0": "Cerah",
+                "1": "Langit",
+                "2": "Tampak"
+              },
+              "answer": "Kata “cerah” menerangkan keadaan langit."
+            },
+            "1": {
+              "question": "Apa lawan kata “tinggi”?",
+              "options": {
+                "0": "Besar",
+                "1": "Rendah",
+                "2": "Luas"
+              },
+              "answer": "Lawan kata “tinggi” adalah “rendah”."
+            },
+            "2": {
+              "question": "Kata mana yang menggambarkan rasa mangga?",
+              "options": {
+                "0": "Buah",
+                "1": "Jatuh",
+                "2": "Manis"
+              },
+              "answer": "Kata “manis” menggambarkan rasa mangga."
+            }
+          }
+        }
+      }
     },
     "generator": {
       "meta": {
@@ -388,85 +509,58 @@
         "title": "Untuk sekolah — workspace asesmen terkelola",
         "description": "Workspace organisasi Forma Class untuk sekolah: manajemen akun guru, bank soal internal, template bersama, dan audit trail. Program pilot untuk institusi pendidikan."
       },
-      "heroTitle": "Workspace Organisasi untuk Institusi Sekolah",
-      "heroBody": "Sentralisasi pembuatan soal, manajemen akun guru, dan berbagi kuota AI dalam satu dasbor yang aman. Memastikan kualitas standar asesmen di seluruh departemen.",
-      "heroCta": "Diskusikan kebutuhan sekolah",
-      "mockup": {
-        "dashboard": "Dashboard Sekolah",
-        "schoolName": "SMA Nusantara Raya",
-        "activeTeachers": "Aktif: 42 Guru",
-        "quotaLabel": "Kuota AI Terpakai",
-        "quotaValue": "6,500 / 10,000 unit",
-        "bankLabel": "Total Bank Soal",
-        "bankValue": "1,248",
-        "bankUnit": "soal",
-        "activityTitle": "Aktivitas Terkini",
-        "activity1": "Bu Rina (Matematika) mengekspor 40 soal",
-        "activity1Time": "2 menit lalu",
-        "activity2": "Pak Budi menambahkan Template UAS Ganjil",
-        "activity2Time": "1 jam lalu"
-      },
-      "featuresEyebrow": "Fitur Enterprise",
-      "featuresTitle": "Kendali Penuh di Tangan Pendidik",
+      "heroTitle": "Satu ruang",
+      "heroBody": "Kumpulkan soal dari tiap guru, gunakan format ujian yang sama, dan pantau kuota sekolah di satu tempat.",
+      "heroCta": "Konsultasi sekolah",
+      "featuresTitle": "Lihat isi bank soal.",
       "features": {
         "0": {
-          "title": "Manajemen Akun & Kuota",
-          "body": "Tambahkan atau hapus akses guru dengan mudah. Alokasikan kuota AI sesuai kebutuhan mata pelajaran."
+          "title": "Bank soal bersama",
+          "body": "Guru bisa memakai kembali soal yang sudah disimpan oleh tim."
         },
         "1": {
-          "title": "Bank Soal Internal",
-          "body": "Simpan aset intelektual sekolah dalam repositori pribadi yang terenkripsi dan hanya dapat diakses staf internal."
+          "title": "Format ujian",
+          "body": "Gunakan kop dan tata letak sekolah untuk setiap lembar ujian."
         },
         "2": {
-          "title": "Template Bersama",
-          "body": "Samakan format header, font, dan branding ujian untuk seluruh kelas guna menjaga kredibilitas sekolah."
-        },
-        "3": {
-          "title": "Audit Trail",
-          "body": "Pantau log aktivitas pembuatan dan ekspor soal secara transparan untuk meminimalisir kebocoran data."
+          "title": "Akun dan kuota",
+          "body": "Atur akses guru dan cek pemakaian kuota sekolah."
         }
       },
-      "insight": {
-        "badge": "Visual Insight",
-        "title": "Pantau Progress Asesmen Secara Real-time",
-        "fileName": "dashboard_kelas_10.xlsx",
-        "statTotalLabel": "Total Soal",
-        "statTotalValue": "60",
-        "statTotalUnit": "Butir",
-        "statAverageLabel": "Rata-rata Progress",
-        "statAverageValue": "73%",
-        "barMatematikaLabel": "MTK",
-        "barMatematikaTooltip": "85% • 17/20 Soal",
-        "barInggrisLabel": "ING",
-        "barInggrisTooltip": "42% • 8/20 Soal",
-        "barFisikaLabel": "FIS",
-        "barFisikaTooltip": "92% • 18/20 Soal",
-        "teacherName": "Pak Budi (Fisika)",
-        "teacherAction": "Mengekspor 18 Soal ke PDF",
-        "securityTitle": "Keamanan Data Prioritas Utama",
-        "securityBody": "Enkripsi tingkat bank untuk setiap butir soal yang dibuat. Data sekolah Anda tetap menjadi milik sekolah Anda.",
-        "securityBadge": "ISO 27001 Certified Infrastructure"
-      },
-      "pilotTitle": "Program Sekolah (Pilot)",
+      "pilotTitle": "Coba di satu kelas dulu.",
       "pilotSteps": {
         "0": {
-          "title": "Konsultasi Kebutuhan",
-          "body": "Tim kami akan membantu memetakan kebutuhan jumlah guru dan volume asesmen bulanan sekolah Anda."
+          "title": "Ceritakan kebutuhan kelas",
+          "body": "Tentukan jumlah guru, mata pelajaran, dan jenis ujian yang akan dicoba."
         },
         "1": {
-          "title": "Onboarding & Pelatihan",
-          "body": "Sesi workshop eksklusif untuk guru agar mahir menggunakan asisten AI Forma Class dalam hitungan menit."
+          "title": "Siapkan ruang kerja",
+          "body": "Undang guru dan siapkan format soal yang biasa dipakai sekolah."
         },
         "2": {
-          "title": "Implementasi Bertahap",
-          "body": "Mulai dengan satu departemen atau jenjang kelas sebelum diperluas ke seluruh institusi."
+          "title": "Evaluasi bersama",
+          "body": "Tinjau hasil uji coba sebelum mengajak kelas atau guru lain."
         }
       },
-      "finalTitle": "Siap untuk digitalisasi asesmen sekolah?",
-      "finalBody": "Bergabunglah dengan puluhan institusi yang telah meningkatkan efisiensi guru hingga 70%.",
-      "finalCta": "Diskusikan kebutuhan sekolah",
+      "finalTitle": "Bahas kebutuhan sekolah Anda.",
+      "finalCta": "Hubungi tim Forma",
       "schemaName": "Forma Class untuk sekolah — workspace organisasi guru",
-      "schemaDescription": "Sentralisasi pembuatan soal dan manajemen akun guru dalam satu dasbor sekolah."
+      "schemaDescription": "Sentralisasi pembuatan soal dan manajemen akun guru dalam satu dasbor sekolah.",
+      "heroEnd": "untuk semua guru.",
+      "demo": "Contoh bank soal",
+      "grade": "Kelas {grade}",
+      "grades": "Pilih kelas",
+      "count": "{count} soal",
+      "view": "Lihat contoh",
+      "pilotBody": "Program uji coba sekolah dimulai dari kebutuhan guru di kelas.",
+      "bankHint": "Pilih kelas untuk melihat jumlah soal per mata pelajaran.",
+      "progress": "Jumlah soal per mata pelajaran",
+      "subjects": {
+        "0": "Matematika",
+        "1": "IPA",
+        "2": "Bahasa Indonesia",
+        "3": "Bahasa Inggris"
+      }
     },
     "help": {
       "title": "Mulai dari sini.",

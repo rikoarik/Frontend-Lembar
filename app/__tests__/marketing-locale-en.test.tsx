@@ -93,9 +93,9 @@ describe('marketing routes render English copy', () => {
   });
 
   it('/untuk-sekolah', async () => {
-    const { container } = await mountSubPage(UntukSekolahPage);
+    const { container } = render(await UntukSekolahPage());
     expect(
-      screen.getByRole('heading', { level: 1, name: /Organisation Workspace/i }),
+      screen.getByRole('heading', { level: 1, name: /One space for every teacher/i }),
     ).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/Workspace Organisasi untuk Institusi Sekolah/);
   });
@@ -132,6 +132,6 @@ describe('marketing routes render English copy', () => {
   it('/ (home)', async () => {
     const { container } = render(await HomePage());
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(container.textContent).toContain('Turn lessons into questions.');
+    expect(container.textContent).toContain('From PDF to quiz.');
   });
 });

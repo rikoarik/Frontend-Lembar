@@ -1,11 +1,15 @@
 'use client';
 
+import { isProductPage } from '@/src/lib/marketing/navigation';
+
+import { usePathname } from 'next/navigation';
 import { CloseCircle, Notification } from 'iconsax-react';
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 type Announcement = {
+  fallback?: boolean;
   enabled: boolean;
   label: string;
   message: string;
@@ -40,6 +44,7 @@ export default function AnnouncementBanner() {
   useEffect(() => {
     let active = true;
     const fallback = (): Announcement => ({
+      fallback: true,
       enabled: true,
       label: tRef.current('fallbackLabel'),
       message: tRef.current('fallbackMessage'),
@@ -90,7 +95,8 @@ export default function AnnouncementBanner() {
     window.localStorage.setItem(DISMISSED_KEY, String(announcement.revision));
   };
 
-  if (!isVisible) return null;
+  const pathname = usePathname();
+  if (!isVisible || (announcement.fallback && isProductPage(pathname))) return null;
 
   return (
     <aside

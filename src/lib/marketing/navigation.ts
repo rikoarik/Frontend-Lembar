@@ -10,3 +10,7 @@ export const marketingNavigation: readonly MarketingNavItem[] = [
   { id: 'school', labelKey: 'school', href: '/untuk-sekolah' },
   { id: 'pricing', labelKey: 'pricing', href: '/harga' },
 ];
+
+export function isProductPage(pathname: string | null) {
+  return marketingNavigation.some((item) => item.href === pathname);
+}

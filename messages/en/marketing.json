@@ -1,14 +1,14 @@
 {
   "pricing": {
     "badge": "Pricing",
-    "title": "Choose a plan that fits the way you teach.",
-    "description": "Start with Free, upgrade as your usage grows, or discuss your school's needs with our team.",
-    "catalogUnavailableTitle": "The pricing catalog is unavailable",
-    "catalogUnavailableBody": "We do not show fallback prices or quotas. Try again later or contact our team for verified plan information.",
+    "title": "Plans for teachers",
+    "description": "Get started on your own or set up a shared workspace for teachers.",
+    "catalogUnavailableTitle": "Prices are unavailable.",
+    "catalogUnavailableBody": "Try again or contact us for plan details.",
     "plans": {
       "free": {
         "name": "Free",
-        "subtitle": "For trying the core features.",
+        "subtitle": "For your first set of questions.",
         "cta": "Start Free"
       },
       "plus": {
@@ -18,7 +18,7 @@
       },
       "pro": {
         "name": "Pro",
-        "subtitle": "For teachers who create questions every week: more quota, faster review.",
+        "subtitle": "For regular quizzes and tests.",
         "cta": "Start Pro"
       }
     },
@@ -58,8 +58,9 @@
       "subtitle": "For school teams and education institutions.",
       "headline": "Let's talk",
       "price": "A proposal tailored to your needs.",
-      "body": "Capacity, support, and service terms are confirmed based on your institution's needs before a proposal is made.",
-      "cta": "Contact the school team"
+      "body": "Share a question bank and exam templates. Contact us for a quote based on your team and school needs.",
+      "cta": "Contact our school team",
+      "more": "Explore schools"
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -67,11 +68,11 @@
       "quotaAnswer": "Quota is used each time you create a question draft. Each plan limit follows the active catalog shown on this page.",
       "billingQuestion": "Are there hidden fees?",
       "billingAnswer": "Pricing and payment methods follow the information shown at checkout. Review the summary before continuing payment.",
-      "upgradeQuestion": "How do I upgrade to Plus?",
-      "upgradeAnswer": "Sign in, open Settings → Plan & Quota, then choose a plan to continue to payment."
+      "upgradeQuestion": "How do I change my plan?",
+      "upgradeAnswer": "Sign in, open Settings, then go to Plans & Quota to see available options."
     },
     "cta": {
-      "title": "Ready to design better assessments?",
+      "title": "Ready to create a quiz?",
       "register": "Register now",
       "contact": "Schedule a demo"
     },
@@ -82,7 +83,21 @@
     "schema": {
       "webPageName": "Forma Class pricing — plans for teachers and schools",
       "webPageDescription": "The Forma Class plan catalog for teachers and institutional needs."
-    }
+    },
+    "accent": "and schools.",
+    "retry": "Retry",
+    "individual": "Individual teachers",
+    "individualBody": "Use your own material to draft a quiz, check the answers, and share it with your class.",
+    "compare": "Compare plans.",
+    "period": "Billing period",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "priceLabel": "Price",
+    "quotaLabel": "Monthly quota",
+    "featureLabel": "Features",
+    "perYear": "per year",
+    "unlisted": "Not listed",
+    "included": "Included"
   },
   "marketing": {
     "nav": {
@@ -97,7 +112,8 @@
       },
       "openMenu": "Open navigation menu",
       "closeMenu": "Close navigation menu",
-      "openWorkspace": "Open workspace"
+      "openWorkspace": "Open workspace",
+      "skip": "Skip to content"
     },
     "cta": {
       "login": "Sign in",
@@ -172,13 +188,13 @@
         "title": "AI Question Generator for Teachers — Forma Class",
         "description": "AI-powered automatic question generation for Indonesian teachers. Create exam, quiz, and practice drafts from your materials or PDFs, then review before use."
       },
-      "title": "Turn lessons into questions.",
-      "body": "Upload a PDF or pick a topic. AI drafts questions you can edit, print or share with your class.",
-      "primaryCta": "Get started",
+      "title": "From PDF",
+      "body": "AI drafts questions from your material. Choose a format, check the answers, then share with your class.",
+      "primaryCta": "Create a free quiz",
       "primaryCtaSession": "Open workspace",
       "secondaryCta": "Try the demo",
-      "howTitle": "Edit a sample question.",
-      "whyTitle": "Teachers’ questions",
+      "howTitle": "Try making a quiz.",
+      "whyTitle": "Common questions.",
       "benefits": {
         "0": {
           "title": "Can I use my own materials?",
@@ -197,58 +213,16 @@
           "body": "Print the PDF or share a test link. You can see online assessment results in your workspace."
         }
       },
-      "finalTitle": "What are you teaching tomorrow?",
-      "finalCta": "Create your first question",
+      "finalTitle": "Have a PDF ready?",
+      "finalCta": "Create your first quiz",
       "finalCtaSession": "Open workspace",
       "schemaDescription": "Forma Class helps teachers create, review, and share assessments from curriculum materials or PDFs.",
       "schemaPageName": "Forma Class — AI Question Generator for Teachers",
-      "preview": {
-        "label": "Forma Class assessment workspace example",
-        "workspace": "Forma Class · Assessment workspace",
-        "draft": "Draft",
-        "sourceLabel": "Source material",
-        "source": "Science · Grade 5 · Ecosystems",
-        "questionLabel": "Sample question 01",
-        "questionType": "Multiple choice",
-        "question": "What role do plants play in a food chain?",
-        "options": {
-          "0": "Primary consumers",
-          "1": "Producers",
-          "2": "Decomposers",
-          "3": "Secondary consumers"
-        },
-        "outputs": {
-          "print": "Print",
-          "pdf": "PDF",
-          "share": "Share link"
-        },
-        "caption": "Edits only last while this page is open."
-      },
       "more": "All questions",
-      "math": {
-        "source": "Math · Grade 4 · Fractions",
-        "question": "Which fraction is equivalent to one half?",
-        "options": {
-          "0": "1/4",
-          "1": "1/3",
-          "2": "2/4",
-          "3": "3/4"
-        }
-      },
-      "language": {
-        "source": "English · Grade 3 · Adjectives",
-        "question": "Which word is an adjective in “The sky looks bright”?",
-        "options": {
-          "0": "Bright",
-          "1": "Sky",
-          "2": "Looks"
-        }
-      },
       "demo": {
         "title": "Interactive example",
-        "intro": "Pick a topic, edit the question, then see the worksheet your students will receive.",
-        "choose": "Choose a topic",
-        "print": "Print preview",
+        "choose": "Sample material",
+        "print": "Preview",
         "name": "Name",
         "edit": "Edit question",
         "required": "Enter a question.",
@@ -256,10 +230,157 @@
         "back": "Back",
         "reset": "Reset",
         "student": "Student worksheet",
-        "teacher": "Teacher draft",
-        "printAction": "Print question"
+        "teacher": "Quiz draft",
+        "printAction": "Print worksheet",
+        "grade": "Grade",
+        "subject": "Subject",
+        "kind": "Question type",
+        "mc": "Multiple choice",
+        "essay": "Written",
+        "make": "Draft questions",
+        "prev": "Previous question",
+        "next": "Next question",
+        "editButton": "Edit question",
+        "done": "Done",
+        "note": "This demo uses sample material. Edits only last while this page is open."
       },
-      "schoolLink": "For schools"
+      "schoolLink": "For schools",
+      "accent": "to quiz.",
+      "shareTitle": "Print or share.",
+      "shareText": "Download a PDF for class or send students a link to their quiz.",
+      "shareLink": "See how it works",
+      "plansTitle": "Teaching solo or as a team?",
+      "plansText": "Choose a personal account or a shared workspace for your school.",
+      "samples": {
+        "science": {
+          "file": "Ecosystems.pdf",
+          "grade": "Grade 5",
+          "subject": "Science",
+          "items": {
+            "0": {
+              "question": "What role does rice play in a food chain?",
+              "options": {
+                "0": "Producer",
+                "1": "Consumer",
+                "2": "Decomposer",
+                "3": "Predator"
+              },
+              "answer": "Rice is a producer because it makes its own food through photosynthesis."
+            },
+            "1": {
+              "question": "Which animal eats rice leaves?",
+              "options": {
+                "0": "Eagle",
+                "1": "Grasshopper",
+                "2": "Snake",
+                "3": "Frog"
+              },
+              "answer": "Grasshoppers eat rice leaves and act as primary consumers."
+            },
+            "2": {
+              "question": "What is the main source of energy for rice plants?",
+              "options": {
+                "0": "Water",
+                "1": "Soil",
+                "2": "The sun",
+                "3": "Wind"
+              },
+              "answer": "Rice plants use sunlight for photosynthesis."
+            },
+            "3": {
+              "question": "What role do fungi play when straw decays?",
+              "options": {
+                "0": "Producer",
+                "1": "Predator",
+                "2": "Pollinator",
+                "3": "Decomposer"
+              },
+              "answer": "Fungi decompose straw and return nutrients to the soil."
+            },
+            "4": {
+              "question": "What might happen if there are fewer frogs in a rice field?",
+              "options": {
+                "0": "More grasshoppers",
+                "1": "No grasshoppers",
+                "2": "Rice stops growing",
+                "3": "Snakes lose all food"
+              },
+              "answer": "The number of grasshoppers could increase because fewer frogs eat them."
+            }
+          }
+        },
+        "math": {
+          "file": "Fractions.pdf",
+          "grade": "Grade 4",
+          "subject": "Math",
+          "items": {
+            "0": {
+              "question": "Which fraction is equal to one half?",
+              "options": {
+                "0": "1/4",
+                "1": "1/3",
+                "2": "2/4",
+                "3": "3/4"
+              },
+              "answer": "2/4 equals 1/2 because both the numerator and denominator can be divided by two."
+            },
+            "1": {
+              "question": "What is the sum of 1/4 and 2/4?",
+              "options": {
+                "0": "2/8",
+                "1": "3/4",
+                "2": "3/8",
+                "3": "1/4"
+              },
+              "answer": "The denominators match, so add the numerators. The answer is 3/4."
+            },
+            "2": {
+              "question": "What is a quarter of 12 oranges?",
+              "options": {
+                "0": "2 oranges",
+                "1": "4 oranges",
+                "2": "6 oranges",
+                "3": "3 oranges"
+              },
+              "answer": "Divide 12 oranges into four equal groups. Each group has 3 oranges."
+            }
+          }
+        },
+        "language": {
+          "file": "Adjectives.pdf",
+          "grade": "Grade 3",
+          "subject": "English",
+          "items": {
+            "0": {
+              "question": "Which word is an adjective in “Skies look clear”?",
+              "options": {
+                "0": "Clear",
+                "1": "Skies",
+                "2": "Look"
+              },
+              "answer": "“Clear” describes the skies."
+            },
+            "1": {
+              "question": "What is the opposite of “high”?",
+              "options": {
+                "0": "Big",
+                "1": "Low",
+                "2": "Wide"
+              },
+              "answer": "The opposite of “high” is “low”."
+            },
+            "2": {
+              "question": "Which word describes the taste of a mango?",
+              "options": {
+                "0": "Fruit",
+                "1": "Fall",
+                "2": "Sweet"
+              },
+              "answer": "“Sweet” describes the taste of a mango."
+            }
+          }
+        }
+      }
     },
     "generator": {
       "meta": {
@@ -388,85 +509,58 @@
         "title": "For schools — a managed assessment workspace",
         "description": "The Forma Class organisation workspace for schools: teacher account management, internal question bank, shared templates, and audit trail. A pilot programme for education institutions."
       },
-      "heroTitle": "An Organisation Workspace for School Institutions",
-      "heroBody": "Centralise question creation, teacher account management, and AI quota sharing in one secure dashboard. Ensure consistent assessment quality across every department.",
-      "heroCta": "Discuss your school's needs",
-      "mockup": {
-        "dashboard": "School Dashboard",
-        "schoolName": "SMA Nusantara Raya",
-        "activeTeachers": "Active: 42 Teachers",
-        "quotaLabel": "AI Quota Used",
-        "quotaValue": "6,500 / 10,000 units",
-        "bankLabel": "Total Question Bank",
-        "bankValue": "1,248",
-        "bankUnit": "questions",
-        "activityTitle": "Recent Activity",
-        "activity1": "Ms Rina (Mathematics) exported 40 questions",
-        "activity1Time": "2 minutes ago",
-        "activity2": "Mr Budi added the Odd-Semester Final Exam Template",
-        "activity2Time": "1 hour ago"
-      },
-      "featuresEyebrow": "Enterprise Features",
-      "featuresTitle": "Full Control in the Educator's Hands",
+      "heroTitle": "One space",
+      "heroBody": "Keep questions from every teacher together, share exam templates and track school usage in one place.",
+      "heroCta": "Talk to our team",
+      "featuresTitle": "Explore the question bank.",
       "features": {
         "0": {
-          "title": "Account & Quota Management",
-          "body": "Add or remove teacher access easily. Allocate AI quota according to each subject's needs."
+          "title": "Shared question bank",
+          "body": "Teachers can reuse questions saved by colleagues."
         },
         "1": {
-          "title": "Internal Question Bank",
-          "body": "Store the school's intellectual assets in a private, encrypted repository accessible only to internal staff."
+          "title": "Exam templates",
+          "body": "Use your school header and layout for every test."
         },
         "2": {
-          "title": "Shared Templates",
-          "body": "Standardise exam header formats, fonts, and branding across all classes to protect the school's credibility."
-        },
-        "3": {
-          "title": "Audit Trail",
-          "body": "Monitor question creation and export activity transparently to minimise data leakage."
+          "title": "Accounts and usage",
+          "body": "Manage teacher access and check school usage."
         }
       },
-      "insight": {
-        "badge": "Visual Insight",
-        "title": "Track Assessment Progress in Real Time",
-        "fileName": "grade_10_dashboard.xlsx",
-        "statTotalLabel": "Total Questions",
-        "statTotalValue": "60",
-        "statTotalUnit": "items",
-        "statAverageLabel": "Average Progress",
-        "statAverageValue": "73%",
-        "barMatematikaLabel": "MATH",
-        "barMatematikaTooltip": "85% • 17/20 questions",
-        "barInggrisLabel": "ENG",
-        "barInggrisTooltip": "42% • 8/20 questions",
-        "barFisikaLabel": "PHY",
-        "barFisikaTooltip": "92% • 18/20 questions",
-        "teacherName": "Mr Budi (Physics)",
-        "teacherAction": "Exported 18 questions to PDF",
-        "securityTitle": "Data Security Is the Top Priority",
-        "securityBody": "Bank-grade encryption for every question created. Your school's data remains your school's property.",
-        "securityBadge": "ISO 27001 Certified Infrastructure"
-      },
-      "pilotTitle": "School Programme (Pilot)",
+      "pilotTitle": "Start with one class.",
       "pilotSteps": {
         "0": {
-          "title": "Needs Consultation",
-          "body": "Our team will help map your school's required number of teachers and monthly assessment volume."
+          "title": "Tell us about the class",
+          "body": "Choose the teachers, subjects and assessments to include."
         },
         "1": {
-          "title": "Onboarding & Training",
-          "body": "An exclusive workshop session so teachers master the Forma Class AI assistant within minutes."
+          "title": "Set up your workspace",
+          "body": "Invite teachers and prepare your usual exam templates."
         },
         "2": {
-          "title": "Phased Rollout",
-          "body": "Start with one department or grade level before expanding across the whole institution."
+          "title": "Review the pilot",
+          "body": "Review the trial with teachers before adding more classes."
         }
       },
-      "finalTitle": "Ready to digitalise your school's assessments?",
-      "finalBody": "Join the dozens of institutions that have improved teacher efficiency by up to 70%.",
-      "finalCta": "Discuss your school's needs",
+      "finalTitle": "Plan your school pilot.",
+      "finalCta": "Contact Forma",
       "schemaName": "Forma Class for schools — a teacher organisation workspace",
-      "schemaDescription": "Centralised question creation and teacher account management in one school dashboard."
+      "schemaDescription": "Centralised question creation and teacher account management in one school dashboard.",
+      "heroEnd": "for every teacher.",
+      "demo": "Sample question bank",
+      "grade": "Grade {grade}",
+      "grades": "Choose grade",
+      "count": "{count} questions",
+      "view": "See example",
+      "pilotBody": "The school pilot starts with what teachers need in their classrooms.",
+      "bankHint": "Choose a grade to see question counts by subject.",
+      "progress": "Questions by subject",
+      "subjects": {
+        "0": "Math",
+        "1": "Science",
+        "2": "Indonesian",
+        "3": "English"
+      }
     },
     "help": {
       "title": "Start here.",
