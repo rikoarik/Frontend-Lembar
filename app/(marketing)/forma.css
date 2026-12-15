@@ -126,27 +126,133 @@
 .fc-topbar :is(button:hover, a:not(.fc-btn):hover, [aria-current]) {
   color: #197152;
 }
+
+.fc-desktop button[aria-expanded='true'] {
+  color: #11684b;
+}
+.fc-chevron {
+  transform-origin: center;
+}
+.fc-desktop button[aria-expanded='true'] .fc-chevron {
+  transform: rotate(180deg);
+}
 .fc-pop {
   position: absolute;
-  top: 100%;
-  left: -18px;
+  top: calc(100% + 10px);
+  left: -20px;
+  width: 284px;
   padding: 8px;
-  width: max-content;
-  min-width: 200px;
-  border-radius: 12px;
-  border: 1px solid var(--rule);
+  max-height: calc(100dvh - 105px);
+  overflow: auto;
+  border: 1px solid #d6e3d9;
+  border-radius: 18px;
   background: white;
-  box-shadow: 0 12px 32px #0c47361c;
+  box-shadow:
+    0 18px 48px #0a30241c,
+    0 4px 10px #073f340a;
+  transform-origin: 44px top;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-9px) scale(0.965);
 }
-.fc-pop a,
+.fc-pop[aria-hidden='false'] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
 .fc-mobile a,
 .fc-mobile strong {
   display: block;
   padding: 10px 14px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
-.fc-pop a:hover {
-  background: var(--mint);
+.fc-pop a,
+.fc-mobile a:has(.fc-item-icon) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14.5px;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  padding: 7px 10px;
+  border-radius: 11px;
+}
+.fc-item-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  background: #edf6ef;
+  color: #186347;
+  border-radius: 10px;
+}
+.fc-item-arrow {
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-5px);
+}
+.fc-pop a:is(:hover, :focus-visible, [aria-current]) {
+  color: #10543d;
+  background: #eff7ee;
+  outline-offset: -2px;
+}
+.fc-pop a:is(:hover, :focus-visible, [aria-current]) .fc-item-icon {
+  background: #10543d;
+  color: #e4fbad;
+}
+.fc-pop a:is(:hover, :focus-visible, [aria-current]) .fc-item-arrow {
+  opacity: 1;
+  transform: none;
+}
+.fc-mobile .fc-item-arrow {
+  opacity: 1;
+  color: #69877c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fc-chevron {
+    transition: transform 0.32s cubic-bezier(0.22, 1.35, 0.36, 1);
+  }
+  .fc-pop {
+    transition:
+      opacity 0.15s ease,
+      transform 0.18s ease,
+      visibility 0s 0.18s;
+  }
+  .fc-pop[aria-hidden='false'] {
+    transition:
+      opacity 0.2s ease,
+      transform 0.3s cubic-bezier(0.18, 0.85, 0.25, 1),
+      visibility 0s;
+  }
+  .fc-item-icon,
+  .fc-item-arrow {
+    transition:
+      background 0.18s,
+      color 0.18s,
+      opacity 0.18s,
+      transform 0.22s;
+  }
+  .fc-pop[aria-hidden='false'] a {
+    animation: fc-link-enter 0.25s cubic-bezier(0.18, 0.85, 0.25, 1) backwards;
+  }
+  .fc-pop a:nth-child(2) {
+    animation-delay: 25ms !important;
+  }
+  .fc-pop a:nth-child(3) {
+    animation-delay: 50ms !important;
+  }
+  .fc-pop a:nth-child(n + 4) {
+    animation-delay: 75ms !important;
+  }
+  @keyframes fc-link-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+  }
 }
 .fc-toggle,
 .fc-mobile {
@@ -505,8 +611,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .fc-flip,
-  .forma [data-arrived],
-  .fc-pop:not([hidden]) {
+  .forma [data-arrived] {
     animation: fc-arrive 0.45s ease-out both;
   }
   @keyframes fc-arrive {

@@ -1,5 +1,23 @@
 'use client';
-import { ArrowDown2, ArrowRight, HambergerMenu, CloseCircle } from 'iconsax-react';
+import {
+  Magicpen,
+  DocumentText,
+  Edit2,
+  Printer,
+  Monitor,
+  ArchiveBook,
+  Chart,
+  Teacher,
+  Buildings,
+  People,
+  Book1,
+  MessageQuestion,
+  MessageText,
+  Call,
+  ArrowRight,
+  HambergerMenu,
+  CloseCircle,
+} from 'iconsax-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -8,6 +26,22 @@ import { LocaleSwitcher } from '@/src/i18n/LocaleSwitcher';
 import { menu, pages } from '@/src/lib/marketing/menu';
 import Logo from './Logo';
 
+const icons: Record<string, typeof Magicpen> = {
+  generator: Magicpen,
+  pdf: DocumentText,
+  review: Edit2,
+  print: Printer,
+  exam: Monitor,
+  bank: ArchiveBook,
+  report: Chart,
+  teacher: Teacher,
+  school: Buildings,
+  bimbel: People,
+  blog: Book1,
+  help: MessageText,
+  faq: MessageQuestion,
+  contact: Call,
+};
 export default function MarketingNavbar({
   session,
 }: {
@@ -52,12 +86,26 @@ export default function MarketingNavbar({
       document.removeEventListener('focusin', outside);
     };
   }, [open, mobile]);
-  const links = (group: keyof typeof menu) =>
-    Object.entries(menu[group]).map(([key, href]) => (
-      <Link key={key} href={href} aria-current={path === href ? 'page' : undefined} onClick={close}>
-        {t(key)}
-      </Link>
-    ));
+  const links = (group: 'products' | 'solutions' | 'resources') =>
+    Object.entries(menu[group]).map(([key, href]) => {
+      const Icon = icons[key];
+      return (
+        <Link
+          key={key}
+          href={href}
+          aria-current={path === href ? 'page' : undefined}
+          onClick={close}
+        >
+          {Icon && (
+            <span className="fc-item-icon">
+              <Icon size={19} color="currentColor" aria-hidden />
+            </span>
+          )}
+          {t(key)}
+          <ArrowRight className="fc-item-arrow" size={16} color="currentColor" aria-hidden />
+        </Link>
+      );
+    });
   const primary = (
     <Link href={session?.homePath ?? '/daftar'} onClick={close} className="fc-btn">
       {session ? nav('openWorkspace') : t('start')}{' '}
@@ -97,15 +145,54 @@ export default function MarketingNavbar({
                 {t(k)}
               </Link>
             ) : (
-              <div key={k}>
+              <div
+                key={k}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node) && open === k) set('');
+                }}
+                onKeyDown={(e) => {
+                  if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+                  e.preventDefault();
+                  const items = Array.from(e.currentTarget.querySelectorAll('a'));
+                  const index = items.indexOf(e.target as HTMLAnchorElement);
+                  const next =
+                    e.key === 'Home'
+                      ? 0
+                      : e.key === 'End'
+                        ? items.length - 1
+                        : e.key === 'ArrowDown'
+                          ? (index + 1) % items.length
+                          : index <= 0
+                            ? items.length - 1
+                            : index - 1;
+                  set(k);
+                  requestAnimationFrame(() => items[next]?.focus());
+                }}
+              >
                 <button
                   aria-controls={'fc-' + k}
                   aria-expanded={open === k}
                   onClick={() => set(open === k ? '' : k)}
                 >
-                  {t(k)} <ArrowDown2 color="currentColor" size={14} aria-hidden />
+                  {t(k)}{' '}
+                  <svg
+                    className="fc-chevron"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="m3.5 6 4.5 4.5L12.5 6"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
-                <div id={'fc-' + k} className="fc-pop" hidden={open !== k}>
+                <div id={'fc-' + k} className="fc-pop" inert={open !== k} aria-hidden={open !== k}>
                   {links(k)}
                 </div>
               </div>
