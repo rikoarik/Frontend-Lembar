@@ -1,119 +1,44 @@
-# Brand Specification — `lembar`
+# Brand Specification — Forma Class
 
-Status: baseline untuk product design dan implementation. Final trademark/domain clearance
-tetap D-001.
+Status: frontend rebrand proposal. Trademark and domain clearance remain open.
 
-## Brand idea
+## Name and meaning
 
-`lembar` terasa seperti alat kerja guru yang tenang, teliti, dan siap dipakai. Bukan karakter AI,
-bukan platform anak-anak, dan bukan dashboard korporat yang dingin.
+Forma means shape, form or manifestation; Class represents the learning space.
+Forma Class gives structured form to knowledge and assessment materials.
 
-Tiga sifat:
+- Public name: **Forma Class**.
+- Tagline: **Where knowledge takes shape.**
+- Endorsement: **A product by Dexotic Software Factory**.
+- Preserve repository names, production domains, API paths, cookies and storage keys until a separate migration is approved.
 
-- **Jelas:** hierarchy dan copy membantu keputusan.
-- **Terpercaya:** menunjukkan sumber, status draft, dan batas AI.
-- **Praktis:** membawa pengguna ke hasil cetak, bukan demo teknologi.
+## Logo
 
-## Name
+The F monogram combines two curved folded-paper shapes. Forest is the upper layer and Moss is the lower layer. They represent creation, organization and learning.
 
-- Public wordmark: lowercase `lembar`.
-- Sentence start tetap boleh `Lembar` bila grammar memerlukan.
-- Repository/package/internal code dapat memakai `lembar` lowercase.
-- Jangan memakai `LembarAI`, `Lembar.AI`, `UjianSD`, atau singkatan baru tanpa keputusan.
-
-## Logo concept
-
-Konsep yang dipilih: monogram `L` berbentuk sudut lembar terlipat—batang vertikal merah dan
-alas hitam—dipasangkan dengan wordmark lowercase hitam.
-
-### Construction intent
-
-- Bentuk harus dapat dibaca sebagai `L` pada 16–24 px.
-- Sudut lipatan boleh memberi satu diagonal kecil; jangan menjadi ilustrasi origami kompleks.
-- Ujung, ketebalan, dan optical alignment dibuat konsisten pada vector master.
-- Wordmark memakai custom spacing; jangan mengetik `lembar` dengan font default lalu dianggap
-  logo final.
-
-### Lockups
-
-1. Horizontal: mark + wordmark; default header/marketing.
-2. Mark only: favicon, avatar aplikasi, loading mark.
-3. Monochrome: satu warna untuk print/legal/small size.
-
-### Clear space and minimum size
-
-- Clear space minimal = ketebalan batang `L` di semua sisi.
-- Horizontal lockup minimum 96 px digital.
-- Mark minimum 16 px; gunakan simplified SVG tanpa fine detail.
-- Jangan menambahkan tagline di bawah lockup kecil.
-
-### Misuse
-
-- tidak memutar, stretch, skew, bevel, glow, atau drop shadow;
-- tidak mengubah mark menjadi gradient;
-- tidak menaruh di shape acak sebagai badge;
-- tidak memakai merah untuk seluruh wordmark;
-- tidak menganimasikan seperti robot/magic sparkle;
-- tidak memakai logo pemerintah/sekolah sebagai endorsement tanpa izin.
+SVG assets are in `public/forma/`: mark, inverse, monochrome and wordmark variants.
+Use the inverse mark on dark backgrounds. Preserve clear space and proportions.
+Do not add gradients, rotate, stretch or recolor arbitrarily. The SVG wordmark is a type approximation, pending final outlined typography. Parent artwork remains separate; the endorsement is rendered as text.
 
 ## Core palette
 
-| Token      | Value     | Use                             |
-| ---------- | --------- | ------------------------------- |
-| Paper      | `#F7F3EC` | marketing/app background        |
-| Surface    | `#FFFCF7` | card/panel                      |
-| Ink        | `#171717` | primary text/black logo segment |
-| Muted ink  | `#625D55` | secondary text                  |
-| Line       | `#D8D0C5` | borders/dividers                |
-| Lembar red | `#A3202B` | logo/accent/primary action      |
-| Red hover  | `#851925` | primary hover                   |
-| Red soft   | `#F5E4E5` | selected/notice background      |
+| Token | Value | Use |
+| --- | --- | --- |
+| Forest | `#0F3D32` | Logo, primary action, headings |
+| Sage | `#2F6B58` | Secondary accent, focus |
+| Moss | `#A8C7A1` | Secondary logo, illustration |
+| Cream | `#F5F2E9` | Main background |
+| Paper | `#FFFFFF` | Raised panels |
+| Ink | `#0F172A` | Primary text |
+| Forest hover | `#0B2F26` | Hover |
+| Forest soft | `#E5EDE0` | Selection |
 
-Semantic colors hidup di `DESIGN-SYSTEM.md`; logo hanya memakai Ink, Lembar red, white, atau
-monochrome.
+Semantic danger, warning, success and info colors remain distinct. Use Forest or Ink on Moss or Cream; use white on Forest. Keep Tailwind and CSS tokens synchronized.
 
-## Typography character
+## Typography
 
-- UI/body baseline: `Inter` with system fallback.
-- Logo wordmark: custom vector; do not substitute UI font in production asset.
-- Tabular numbers enabled for quota, dates, and metrics.
-- Hindari uppercase tracking lebar untuk body, gradient text, dan display type yang ornamental.
+Manrope for headlines and brand; Inter for interface and body. Use the loaded font variables.
 
-## Imagery
+## Voice and rollout
 
-Prioritas:
-
-1. Output lembar nyata dengan dummy/synthetic content.
-2. Close-up workflow guru yang punya consent dan release.
-3. Diagram sederhana atau crop product UI.
-
-Jangan memakai 3D blob, floating glass cards, AI brain, robot teacher, neon gradient, random
-sparkle, atau stock classroom yang dipakai sebagai bukti pelanggan.
-
-## Voice
-
-- Gunakan Bahasa Indonesia natural, aktif, dan singkat.
-- Sebut “buat draft”, “tinjau”, “finalkan”, dan “siap cetak”.
-- Jangan menyebut AI sebagai sulap atau pengganti guru.
-- Acknowledge uncertainty dengan tindakan yang jelas.
-- Guru disapa netral pada product UI; nama/sapaan personal hanya jika data tersedia.
-
-Contoh:
-
-- Baik: `Buat draft 20 soal dari materi yang Anda pilih.`
-- Buruk: `Biarkan kecerdasan ajaib kami merevolusi ujian Anda!`
-- Baik: `3 soal perlu ditinjau karena dukungan sumbernya lemah.`
-- Buruk: `AI gagal. Coba lagi.`
-
-## Asset checklist
-
-Sebelum F1 landing:
-
-- vector master SVG horizontal dan mark-only;
-- monochrome SVG;
-- favicon 16/32, mask icon, Apple touch icon, OG mark;
-- light/dark-on-image rules;
-- copyright/owner metadata;
-- visual regression snapshots pada 16, 24, 32, dan header size.
-
-`references/visual/logo-concept.png` adalah eksplorasi, bukan production asset.
+Use natural Indonesian or English. Keep teachers in control of review and finalization. Label synthetic output examples clearly. Never fabricate customer proof or prices; use the active plan catalog. Preserve existing user sessions and share links. Verify desktop/mobile navigation, CMS/fallback homepage, authentication and logo sizes before release.

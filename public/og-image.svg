@@ -1,30 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="og-title">
-  <title id="og-title">lembar</title>
-  <!-- Paper background -->
-  <rect width="1200" height="630" fill="#FBF9F4" />
-
-  <!-- Subtle sheet outline referencing the product output (no fabricated copy) -->
-  <g transform="translate(720,120)" fill="#FFFFFF" stroke="#DEDED8" stroke-width="1">
-    <rect width="320" height="390" rx="8" ry="8" />
-    <line x1="40" y1="80" x2="280" y2="80" stroke="#DEDED8" stroke-width="2" />
-    <line x1="40" y1="130" x2="280" y2="130" stroke="#E8E5DE" stroke-width="2" />
-    <line x1="40" y1="180" x2="280" y2="180" stroke="#E8E5DE" stroke-width="2" />
-    <line x1="40" y1="230" x2="280" y2="230" stroke="#E8E5DE" stroke-width="2" />
-    <line x1="40" y1="280" x2="280" y2="280" stroke="#E8E5DE" stroke-width="2" />
-    <line x1="40" y1="330" x2="200" y2="330" stroke="#E8E5DE" stroke-width="2" />
+  <title id="og-title">Forma Class — Where knowledge takes shape.</title>
+  <rect width="1200" height="630" fill="#F5F2E9" />
+  <path d="M790 630C835 365 970 285 1200 270V630Z" fill="#A8C7A1" />
+  <path d="M920 630C970 490 1080 430 1200 418V630Z" fill="#2F6B58" />
+  <g transform="translate(86 80) scale(1.25)">
+  <path d="M5 36V27C5 13 16 4 31 4H59C58 17 49 24 36 24H32C20 24 11 28 5 36Z" fill="#0F3D32" />
+  <path d="M5 60V55C5 39 16 31 30 31H47C46 42 39 48 28 48C17 48 10 53 5 60Z" fill="#A8C7A1" />
   </g>
-
-  <!-- Brand mark: monogram block referencing the burgundy mark color -->
-  <g transform="translate(120,240)">
-    <rect width="120" height="120" rx="14" ry="14" fill="#A1262F" />
-    <text x="60" y="92" font-family="Inter, system-ui, sans-serif" font-weight="700"
-          font-size="96" fill="#FBF9F4" text-anchor="middle">l</text>
-  </g>
-
-  <!-- Wordmark, lowercase per brand rule -->
-  <text x="120" y="470" font-family="Inter, system-ui, sans-serif" font-weight="600"
-        font-size="96" fill="#171717">lembar</text>
-
-  <!-- Accent rule -->
-  <line x1="120" y1="500" x2="320" y2="500" stroke="#A1262F" stroke-width="4" />
+  <text x="184" y="137" font-family="Manrope, Arial, sans-serif" font-size="42" font-weight="700" fill="#0F3D32">Forma Class</text>
+  <text x="86" y="263" font-family="Manrope, Arial, sans-serif" font-size="62" font-weight="700" fill="#0F3D32">Where knowledge</text>
+  <text x="86" y="337" font-family="Manrope, Arial, sans-serif" font-size="62" font-weight="700" fill="#0F3D32">takes shape.</text>
+  <text x="86" y="410" font-family="Inter, Arial, sans-serif" font-size="27" fill="#52615A">Create, review and share assessments.</text>
+  <text x="86" y="548" font-family="Inter, Arial, sans-serif" font-size="21" fill="#52615A">A product by Dexotic Software Factory</text>
 </svg>

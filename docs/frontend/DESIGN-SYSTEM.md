@@ -25,18 +25,20 @@ mengubah brand membutuhkan owner approval.
 
 ```css
 :root {
-  --color-paper: #f7f3ec;
-  --color-surface: #fffcf7;
+  --color-paper: #F5F2E9;
+  --color-surface: #FAF9F5;
   --color-surface-raised: #ffffff;
-  --color-ink: #171717;
-  --color-ink-muted: #625d55;
-  --color-ink-subtle: #726c63;
-  --color-line: #d8d0c5;
-  --color-line-strong: #b9afa2;
-  --color-accent: #a3202b;
-  --color-accent-hover: #851925;
-  --color-accent-soft: #f5e4e5;
-  --color-focus: #1d4ed8;
+  --color-sage: #2F6B58;
+  --color-moss: #A8C7A1;
+  --color-ink: #0F172A;
+  --color-ink-muted: #52615A;
+  --color-ink-subtle: #65736B;
+  --color-line: #D4DDD2;
+  --color-line-strong: #A9B8A7;
+  --color-accent: #0F3D32;
+  --color-accent-hover: #0B2F26;
+  --color-accent-soft: #E5EDE0;
+  --color-focus: #2F6B58;
   --color-success: #176b45;
   --color-success-soft: #e4f2ea;
   --color-warning: #8a5400;
