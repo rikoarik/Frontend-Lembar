@@ -1,5 +1,7 @@
 'use client';
 
+import { Global } from 'iconsax-react';
+
 import { useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { locales, type Locale } from './config';
@@ -36,9 +38,9 @@ export function LocaleSwitcher({ className }: { className?: string }) {
     >
       <span
         aria-hidden="true"
-        className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[17px] text-[#8a8379]"
+        className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[17px] text-brand-sage"
       >
-        <span className="material-symbols-outlined">language</span>
+        <Global color="currentColor" size={17} aria-hidden />
       </span>
       <div className="flex items-center gap-0.5">
         {locales.map((locale) => {
@@ -57,8 +59,8 @@ export function LocaleSwitcher({ className }: { className?: string }) {
                 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus',
                 'disabled:cursor-wait disabled:opacity-60',
                 active
-                  ? 'bg-[#171717] text-white shadow-[0_1px_2px_rgba(23,23,23,0.18)]'
-                  : 'text-[#756e65] hover:bg-white hover:text-[#171717] active:scale-[0.96]',
+                  ? 'bg-brand-accent text-white shadow-[0_1px_2px_rgba(23,23,23,0.18)]'
+                  : 'text-brand-ink-muted hover:bg-white hover:text-brand-accent active:scale-[0.96]',
               ].join(' ')}
             >
               <span aria-hidden="true">{SHORT_LABEL[locale]}</span>

@@ -2,13 +2,15 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { fetchMarketingPage } from '@/src/lib/marketing/fetchMarketingPage';
-import { BlockRenderer } from '@/app/components/marketing/BlockRenderer';
+import { BlockRenderer, CtaList } from '@/app/components/marketing/BlockRenderer';
 import { getMarketingSession } from '@/src/lib/api/marketingSession';
 import JsonLd from '@/app/components/marketing/JsonLd';
-import Logo from '@/app/components/marketing/Logo';
+import { publicBrandCopy } from '@/src/lib/marketing/brandCopy';
+import { PaperBook } from './PaperBook';
+import { LessonDemo } from './LessonDemo';
+import styles from './home.module.css';
 import { marketingMetadata } from '@/src/lib/marketing/marketingMetadata';
-import { fetchPublicPlans, type PublicPlan } from '@/src/lib/api/plans';
-import type { NumberFormat } from '@/src/i18n/formats';
+import { fetchPublicPlans } from '@/src/lib/api/plans';
 import { getLocaleFormat } from '@/src/i18n/formatServer';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,10 +40,6 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
   };
 }
-
-const FEATURE_ICONS = ['quiz', 'auto_stories', 'fact_check', 'print'] as const;
-const STEP_ICONS = ['upload_file', 'auto_awesome', 'task_alt'] as const;
-const BENEFIT_KEYS = ['0', '1', '2', '3'] as const;
 
 const HOME_SCHEMA = (description: string, pageName: string) => [
   {
@@ -81,97 +79,6 @@ const HOME_SCHEMA = (description: string, pageName: string) => [
   },
 ];
 
-type LandingPricingCopy = {
-  emptyTitle: string;
-  emptyBody: string;
-  viewPlans: string;
-  title: string;
-  body: string;
-  details: string;
-  freePrice: string;
-  quotaPerMonth: (values: { count: string }) => string;
-  quotaFromCatalog: string;
-  schoolName: string;
-  schoolPrice: string;
-  schoolBody: string;
-};
-
-function LivePlanCatalog({
-  plans,
-  copy,
-  number,
-}: {
-  plans: PublicPlan[];
-  copy: LandingPricingCopy;
-  number: NumberFormat;
-}) {
-  if (plans.length === 0) {
-    return (
-      <section className="py-16 px-margin-mobile md:px-margin-desktop bg-surface-container">
-        <div className="max-w-container-max mx-auto text-center">
-          <h2 className="font-display-lg text-display-lg text-ink mb-4">{copy.emptyTitle}</h2>
-          <p className="text-body-lead text-secondary max-w-2xl mx-auto">{copy.emptyBody}</p>
-          <Link
-            href="/harga"
-            className="mt-6 inline-flex font-label-semibold text-burgundy underline"
-          >
-            {copy.viewPlans}
-          </Link>
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section className="py-16 px-margin-mobile md:px-margin-desktop bg-surface-container">
-      <div className="max-w-container-max mx-auto">
-        <div className="text-center mb-10">
-          <h2 className="font-display-lg text-display-lg text-ink mb-4">{copy.title}</h2>
-          <p className="text-body-lead text-secondary max-w-2xl mx-auto">{copy.body}</p>
-        </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 max-w-container-max mx-auto">
-          {(['free', 'pro', 'plus'] as const).map((key) => {
-            const plan = plans.find((item) => item.key === key);
-            if (!plan) return null;
-            return (
-              <article
-                key={plan.key}
-                className="rounded-xl border border-border-subtle bg-surface p-5 text-left"
-              >
-                <h3 className="font-label-large text-label-large text-ink">{plan.displayName}</h3>
-                <p className="mt-2 font-h3 text-h3 text-ink">
-                  {plan.priceAmount === 0
-                    ? copy.freePrice
-                    : number(plan.priceAmount, {
-                        style: 'currency',
-                        currency: plan.currency,
-                        maximumFractionDigits: 0,
-                      })}
-                </p>
-                <p className="mt-2 text-body-sm text-secondary">
-                  {plan.tokenMonthlyLimit === null
-                    ? copy.quotaFromCatalog
-                    : copy.quotaPerMonth({ count: number(plan.tokenMonthlyLimit) })}
-                </p>
-              </article>
-            );
-          })}
-          <article className="rounded-xl border border-border-subtle bg-surface p-5 text-left">
-            <h3 className="font-label-large text-label-large text-ink">{copy.schoolName}</h3>
-            <p className="mt-2 font-h3 text-h3 text-ink">{copy.schoolPrice}</p>
-            <p className="mt-2 text-body-sm text-secondary">{copy.schoolBody}</p>
-          </article>
-        </div>
-        <div className="mt-8 text-center">
-          <Link href="/harga" className="font-label-semibold text-burgundy underline">
-            {copy.details}
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default async function LandingPage() {
   const [session, cmsDoc, plans, t, th] = await Promise.all([
     getMarketingSession(),
@@ -181,78 +88,9 @@ export default async function LandingPage() {
     getTranslations('marketing.home'),
   ]);
   const { number } = await getLocaleFormat();
-  const pricingCopy: LandingPricingCopy = {
-    emptyTitle: t('emptyTitle'),
-    emptyBody: t('emptyBody'),
-    viewPlans: t('viewPlans'),
-    title: t('title'),
-    body: t('body'),
-    details: t('details'),
-    freePrice: t('freePrice'),
-    quotaPerMonth: ({ count }) => t('quotaPerMonth', { count }),
-    quotaFromCatalog: t('quotaFromCatalog'),
-    schoolName: t('schoolName'),
-    schoolPrice: t('schoolPrice'),
-    schoolBody: t('schoolBody'),
-  };
   const primaryHref = session?.homePath ?? '/daftar';
   const primaryLabel = session ? th('primaryCtaSession') : th('primaryCta');
   const homeSchema = HOME_SCHEMA(th('schemaDescription'), th('schemaPageName'));
-  const preview = (
-    <figure
-      id="contoh-hasil"
-      className="min-w-0 scroll-mt-24 overflow-hidden rounded-2xl border border-brand-line bg-brand-surface-raised text-brand-ink shadow-md"
-      aria-label={th('preview.label')}
-    >
-      <div className="flex items-center justify-between gap-3 border-b border-brand-line bg-brand-paper px-4 py-3 sm:px-6">
-        <div className="flex min-w-0 items-center gap-2">
-          <Logo variant="mark" alt="" width={24} height={24} />
-          <span className="truncate text-body-sm font-semibold text-brand-accent">
-            {th('preview.workspace')}
-          </span>
-        </div>
-        <span className="shrink-0 rounded-full bg-brand-accent-soft px-2.5 py-1 text-caption font-semibold text-brand-accent">
-          {th('preview.draft')}
-        </span>
-      </div>
-      <div className="grid gap-4 p-4 sm:p-6">
-        <div className="rounded-lg border border-brand-line bg-brand-paper p-4">
-          <p className="text-caption font-semibold text-brand-sage">{th('preview.sourceLabel')}</p>
-          <p className="mt-1 text-body-sm font-semibold">{th('preview.source')}</p>
-        </div>
-        <div className="rounded-lg border border-brand-line p-4 sm:p-5">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-caption font-semibold text-brand-sage">
-              {th('preview.questionLabel')}
-            </p>
-            <span className="text-caption text-brand-ink-muted">{th('preview.questionType')}</span>
-          </div>
-          <p className="mt-3 text-body-default font-semibold">{th('preview.question')}</p>
-          <ol className="mt-4 grid gap-2 text-body-sm">
-            {(['0', '1', '2', '3'] as const).map((key) => (
-              <li
-                key={key}
-                className={`flex gap-2 rounded-md border px-3 py-2 ${key === '1' ? 'border-brand-sage bg-brand-accent-soft' : 'border-brand-line'}`}
-              >
-                <span className="font-semibold">{String.fromCharCode(65 + Number(key))}.</span>
-                <span>{th(`preview.options.${key}`)}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="grid grid-cols-3 gap-2 text-center text-caption font-semibold text-brand-accent">
-          {(['print', 'pdf', 'share'] as const).map((key) => (
-            <span key={key} className="rounded-md border border-brand-line px-2 py-2.5">
-              {th(`preview.outputs.${key}`)}
-            </span>
-          ))}
-        </div>
-      </div>
-      <figcaption className="border-t border-brand-line bg-brand-paper px-4 py-3 text-caption text-brand-ink-muted sm:px-6">
-        {th('preview.caption')}
-      </figcaption>
-    </figure>
-  );
   const blocks = (cmsDoc?.blocks ?? [])
     .filter((block) => block.type !== 'pricing')
     .map((block) => ({
@@ -265,151 +103,201 @@ export default async function LandingPage() {
       }),
     }));
   const hero = blocks.find((block) => block.type === 'hero');
-  // Upgrade only the original seed copy; preserve custom published content and CTAs.
-  const homeHero =
-    hero?.heading === 'Asesmen kurikulum yang rapi' &&
-    hero.body === 'Buat, review, dan cetak asesmen dengan alur kerja yang jelas.'
-      ? { ...hero, eyebrow: th('eyebrow'), heading: th('title'), body: th('body') }
-      : hero;
+  const customHero =
+    hero &&
+    !(
+      hero.heading === 'Asesmen kurikulum yang rapi' &&
+      hero.body === 'Buat, review, dan cetak asesmen dengan alur kerja yang jelas.'
+    );
   const contentBlocks = blocks.filter(
     (block) => block.type !== 'hero' && block.type !== 'final_cta',
   );
   const finalBlocks = blocks.filter((block) => block.type === 'final_cta');
   const hasBlock = (type: string) => contentBlocks.some((block) => block.type === type);
 
+  const arrow = (
+    <svg
+      aria-hidden="true"
+      width="21"
+      height="21"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 12h16m-7-7 7 7-7 7" />
+    </svg>
+  );
+  const features = [
+    'M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',
+    'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6v6h6M8 12h8m-8 4h5',
+    'M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l.8-4L19 1.8l3.2 3.2-9.2 9.2L9 15Z',
+    'M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 11h1',
+  ];
+
   return (
     <>
       <JsonLd schema={homeSchema} />
-      <div className="flex-grow bg-brand-paper">
-        {homeHero ? (
-          <BlockRenderer blocks={[homeHero]} heroPreview={preview} />
-        ) : (
-          <section className="mx-auto max-w-container-max px-margin-mobile py-16 md:px-8 lg:py-24">
-            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-              <div className="min-w-0">
-                <p className="mb-5 inline-flex rounded-full bg-brand-accent-soft px-3 py-1.5 text-caption font-semibold text-brand-accent">
-                  {th('eyebrow')}
-                </p>
-                <h1 className="font-display-xl-mobile text-[42px] font-bold leading-[1.12] tracking-tight text-brand-accent sm:text-[48px] lg:text-[56px]">
-                  {th('title')}
+      <div className={styles.home}>
+        <section
+          className={styles.intro}
+          data-block-type="hero"
+          data-block-id={hero?.id}
+          data-theme={hero?.theme}
+        >
+          <div className={styles.wrap}>
+            <div className={styles.copy}>
+              <p className={styles.kicker}>
+                {customHero && hero.eyebrow ? publicBrandCopy(hero.eyebrow) : th('eyebrow')}
+              </p>
+              {customHero && hero.heading ? (
+                <h1>{publicBrandCopy(hero.heading)}</h1>
+              ) : (
+                <h1>
+                  {th('title')} <span>{th('lineTwo')}</span>{' '}
+                  <em>
+                    {th('accent')}
+                    <svg viewBox="0 0 360 18" preserveAspectRatio="none" aria-hidden>
+                      <path d="M2 14Q135 -5 300 4Q347 6 358 12Q189 3 7 18Z" fill="currentColor" />
+                    </svg>
+                  </em>
                 </h1>
-                <p className="mt-5 max-w-xl text-body-lead text-brand-ink-muted">{th('body')}</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link
-                    className="inline-flex min-h-control-lg items-center justify-center rounded-md bg-brand-accent px-5 py-3 text-label-semibold text-white hover:bg-brand-accent-hover"
-                    href={primaryHref}
-                  >
+              )}
+              <p className={styles.lead}>
+                {customHero && hero.body ? publicBrandCopy(hero.body) : th('body')}
+              </p>
+              <div className={styles.actions}>
+                {hero?.ctas?.length ? (
+                  <CtaList ctas={hero.ctas} />
+                ) : (
+                  <Link href={primaryHref} className={styles.primary}>
                     {primaryLabel}
+                    {arrow}
                   </Link>
-                  <a
-                    className="inline-flex min-h-control-lg items-center justify-center rounded-md border border-brand-line-strong bg-brand-surface px-5 py-3 text-label-semibold text-brand-accent hover:bg-brand-accent-soft"
-                    href="#contoh-hasil"
-                  >
+                )}
+                {!hero?.ctas?.some((cta) => cta.enabled && cta.href === '#contoh-hasil') && (
+                  <a href="#contoh-hasil" className={styles.watch}>
+                    <svg aria-hidden width="23" height="23" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.6" />
+                      <path d="M10 7.8v8.4l6.5-4.2z" fill="currentColor" />
+                    </svg>
                     {th('secondaryCta')}
                   </a>
-                </div>
-                <p className="mt-6 text-caption text-brand-ink-muted">{th('tagline')}</p>
+                )}
               </div>
-              {preview}
             </div>
-          </section>
-        )}
+            <PaperBook />
+          </div>
+        </section>
         {!hasBlock('product_proof') && (
-          <section className="mx-auto max-w-container-max px-margin-mobile pb-16 md:px-8">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {FEATURE_ICONS.map((icon, index) => (
-                <article
-                  key={icon}
-                  className="rounded-xl border border-brand-line bg-brand-surface-raised p-5"
+          <ul className={styles.strip}>
+            {features.map((path, i) => (
+              <li key={path}>
+                <svg
+                  aria-hidden
+                  width="27"
+                  height="27"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  <span
-                    className="material-symbols-outlined mb-4 text-[26px] text-brand-sage"
-                    aria-hidden
-                  >
-                    {icon}
-                  </span>
-                  <h2 className="mb-2 text-body-default font-semibold text-brand-ink">
-                    {th(`features.${index}.title`)}
-                  </h2>
-                  <p className="text-body-sm text-brand-ink-muted">
-                    {th(`features.${index}.body`)}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </section>
+                  <path d={path} />
+                </svg>
+                {th(`features.${i}.title`)}
+              </li>
+            ))}
+          </ul>
         )}
-        {contentBlocks.length > 0 && <BlockRenderer blocks={contentBlocks} />}
-        {!hasBlock('workflow') && (
-          <section className="bg-brand-accent-soft px-margin-mobile py-16 md:px-8">
-            <div className="mx-auto max-w-container-max">
-              <h2 className="mb-10 text-center font-display-lg text-display-lg text-brand-accent">
-                {th('howTitle')}
-              </h2>
-              <div className="grid gap-5 md:grid-cols-3">
-                {STEP_ICONS.map((icon, index) => (
-                  <article
-                    key={icon}
-                    className="rounded-xl border border-brand-line bg-brand-surface-raised p-6"
-                  >
-                    <span className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-brand-accent-soft">
-                      <span
-                        className="material-symbols-outlined text-[28px] text-brand-accent"
-                        aria-hidden
-                      >
-                        {icon}
-                      </span>
-                    </span>
-                    <h3 className="mb-2 text-body-default font-semibold text-brand-ink">
-                      {th(`steps.${index}.title`)}
-                    </h3>
-                    <p className="text-body-sm text-brand-ink-muted">{th(`steps.${index}.body`)}</p>
+        <LessonDemo title={hasBlock('workflow') ? th('demo.title') : th('howTitle')} />
+        <BlockRenderer blocks={contentBlocks} />
+        <section className={styles.plans}>
+          <div className={styles.wrap}>
+            <div>
+              <p className={styles.kicker}>{th('packages')}</p>
+              <h2>{t(plans.length ? 'title' : 'emptyTitle')}</h2>
+            </div>
+            <div>
+              {plans.length ? (
+                <div className={styles.prices}>
+                  {plans.map((plan) => (
+                    <article key={plan.key}>
+                      <h3>{plan.displayName}</h3>
+                      <p>
+                        {plan.priceAmount === 0
+                          ? t('freePrice')
+                          : number(plan.priceAmount, {
+                              style: 'currency',
+                              currency: plan.currency,
+                              maximumFractionDigits: 0,
+                            })}
+                        {plan.priceAmount !== 0 && plan.billingPeriod && (
+                          <small> {t(plan.billingPeriod)}</small>
+                        )}
+                      </p>
+                      <small>
+                        {plan.tokenMonthlyLimit === null
+                          ? t('quotaFromCatalog')
+                          : t('quotaPerMonth', { count: number(plan.tokenMonthlyLimit) })}
+                      </small>
+                    </article>
+                  ))}
+                  <article>
+                    <h3>{t('schoolName')}</h3>
+                    <Link href="/untuk-sekolah">
+                      {t('schoolPrice')} {arrow}
+                    </Link>
+                    <small>{t('schoolBody')}</small>
                   </article>
+                </div>
+              ) : (
+                <p>{t('emptyBody')}</p>
+              )}
+              <Link href="/harga" className={styles.textLink}>
+                {t(plans.length ? 'details' : 'viewPlans')} {arrow}
+              </Link>
+            </div>
+          </div>
+        </section>
+        {!hasBlock('faq') && !hasBlock('trust') && (
+          <section className={styles.faq}>
+            <div className={styles.wrap}>
+              <div>
+                <p className={styles.kicker}>{th('faqLabel')}</p>
+                <h2>{th('whyTitle')}</h2>
+                <Link href="/faq" className={styles.textLink}>
+                  {th('more')} {arrow}
+                </Link>
+              </div>
+              <div>
+                {[0, 1, 2, 3].map((i) => (
+                  <details key={i}>
+                    <summary>{th(`benefits.${i}.title`)}</summary>
+                    <p>{th(`benefits.${i}.body`)}</p>
+                  </details>
                 ))}
               </div>
             </div>
           </section>
         )}
-        {!hasBlock('trust') && (
-          <section className="mx-auto max-w-container-max px-margin-mobile py-16 md:px-8">
-            <h2 className="mb-4 text-center font-display-lg text-display-lg text-brand-accent">
-              {th('whyTitle')}
-            </h2>
-            <p className="mx-auto mb-10 max-w-2xl text-center text-body-lead text-brand-ink-muted">
-              {th('whyBody')}
-            </p>
-            <div className="grid gap-4 md:grid-cols-2">
-              {BENEFIT_KEYS.map((key) => (
-                <article
-                  key={key}
-                  className="rounded-xl border border-brand-line bg-brand-surface-raised p-6"
-                >
-                  <h3 className="mb-2 text-body-default font-semibold text-brand-ink">
-                    {th(`benefits.${key}.title`)}
-                  </h3>
-                  <p className="text-body-sm text-brand-ink-muted">{th(`benefits.${key}.body`)}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
-        <LivePlanCatalog plans={plans} copy={pricingCopy} number={number} />
-        {finalBlocks.length > 0 ? (
+        {finalBlocks.length ? (
           <BlockRenderer blocks={finalBlocks} />
         ) : (
-          <section className="bg-brand-accent px-margin-mobile py-16 text-white md:px-8">
-            <div className="mx-auto max-w-container-max text-center">
-              <h2 className="mb-4 font-display-lg text-display-lg text-white">
-                {th('finalTitle')}
-              </h2>
-              <p className="mx-auto mb-8 max-w-2xl text-body-lead text-white/80">
-                {th('finalBody')}
-              </p>
-              <Link
-                className="inline-flex min-h-control-lg items-center justify-center rounded-md bg-white px-8 py-3 text-label-semibold text-brand-accent hover:bg-brand-accent-soft"
-                href={primaryHref}
-              >
+          <section className={styles.final}>
+            <div className={styles.fold} aria-hidden>
+              <span />
+              <span />
+            </div>
+            <div>
+              <p>{th('tagline')}</p>
+              <h2>{th('finalTitle')}</h2>
+              <Link href={primaryHref} className={styles.primary}>
                 {session ? th('finalCtaSession') : th('finalCta')}
+                {arrow}
               </Link>
             </div>
           </section>

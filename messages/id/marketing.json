@@ -29,10 +29,10 @@
     "quotaFromCatalog": "Kuota pembuatan soal mengikuti katalog aktif",
     "popular": "Populer",
     "landing": {
-      "emptyTitle": "Paket dan kuota yang transparan",
-      "emptyBody": "Harga sedang dimuat dari katalog aktif. Lihat halaman paket untuk informasi terbaru.",
+      "emptyTitle": "Untuk guru dan sekolah.",
+      "emptyBody": "Lihat pilihan paket dan kuota pembuatan soal untuk Anda atau tim sekolah.",
       "viewPlans": "Lihat paket",
-      "title": "Paket dan kuota yang transparan",
+      "title": "Pilih sesuai kebutuhan kelas.",
       "body": "Harga dan batas kuota pembuatan soal di bawah ini diambil langsung dari katalog paket aktif.",
       "details": "Lihat detail paket dan fitur",
       "freePrice": "Gratis",
@@ -40,7 +40,9 @@
       "quotaFromCatalog": "Kuota mengikuti katalog aktif",
       "schoolName": "Sekolah & Institusi",
       "schoolPrice": "Hubungi kami",
-      "schoolBody": "Harga, kapasitas, dan dukungan disesuaikan dengan kebutuhan institusi."
+      "schoolBody": "Harga, kapasitas, dan dukungan disesuaikan dengan kebutuhan institusi.",
+      "monthly": "/ bulan",
+      "yearly": "/ tahun"
     },
     "catalogUpdate": {
       "eyebrow": "Katalog diperbarui",
@@ -170,69 +172,62 @@
         "title": "Generator Soal AI untuk Guru — Forma Class",
         "description": "Generator soal otomatis berbasis AI untuk guru Indonesia. Buat draft ujian, ulangan, dan latihan dari materi atau PDF, lalu tinjau sebelum digunakan."
       },
-      "eyebrow": "Workspace asesmen berbasis AI untuk guru",
-      "title": "Buat soal ujian otomatis. Tetap dalam kendali guru.",
-      "body": "Ubah materi kurikulum atau PDF menjadi draft soal, tinjau setiap butir, lalu cetak atau bagikan ujian melalui tautan. Siswa dapat mengerjakan langsung dan guru melihat hasilnya.",
+      "eyebrow": "Asisten AI untuk guru",
+      "title": "Dari materi,",
+      "body": "Ubah materi pelajaran atau PDF menjadi soal dengan bantuan AI. Anda bisa meninjau, mengedit, lalu mencetak atau membagikannya ke siswa.",
       "primaryCta": "Mulai membuat soal",
       "primaryCtaSession": "Buka workspace",
-      "secondaryCta": "Lihat contoh hasil generator",
-      "cardBadge": "Draft AI siap tinjau",
+      "secondaryCta": "Lihat demo",
       "features": {
         "0": {
-          "title": "Generator soal pilihan ganda dan esai",
-          "body": "Buat soal PG, esai, atau campuran otomatis dari materi yang Anda pilih"
+          "title": "Kurikulum Indonesia"
         },
         "1": {
-          "title": "Dari kurikulum atau PDF",
-          "body": "Upload materi, pilih topik dari katalog kurikulum, atau gabungkan keduanya"
+          "title": "Materi dari PDF"
         },
         "2": {
-          "title": "Tinjau sebelum pakai",
-          "body": "Setiap soal bisa diedit, regenerate, atau dihapus sebelum final"
+          "title": "Soal bisa diedit"
         },
         "3": {
-          "title": "Cetak atau bagikan link",
-          "body": "Download PDF siap cetak atau buat link aman untuk dibagikan ke siswa"
+          "title": "Cetak atau bagikan"
         }
       },
-      "howTitle": "Cara kerja generator soal AI Forma Class",
+      "howTitle": "Coba buat satu soal.",
       "steps": {
         "0": {
-          "title": "1. Pilih materi",
-          "body": "Upload PDF materi Anda atau pilih topik dari katalog kurikulum Merdeka dan K-13"
+          "title": "Pilih materi",
+          "body": "Mulai dengan memilih salah satu topik contoh di lembar ini."
         },
         "1": {
-          "title": "2. Generate draft soal",
-          "body": "AI membuat draft soal berdasarkan materi, lengkap dengan kunci jawaban dan referensi sumber"
+          "title": "Tinjau draf soal",
+          "body": "Periksa kunci jawaban dan sesuaikan kalimat soal untuk kelas Anda."
         },
         "2": {
-          "title": "3. Tinjau & finalkan",
-          "body": "Periksa, edit, atau regenerate soal sampai puas, lalu cetak atau bagikan link aman"
+          "title": "Lihat hasil cetak",
+          "body": "Begini tampilan soal untuk siswa. Kunci jawaban hanya terlihat saat meninjau."
         }
       },
-      "whyTitle": "Kenapa guru pilih generator soal Forma Class?",
-      "whyBody": "Generator soal AI yang dirancang khusus untuk guru Indonesia, dengan kuota yang jelas untuk setiap paket.",
+      "whyTitle": "Sebelum mulai.",
       "benefits": {
         "0": {
-          "title": "✓ Paket Gratis dengan kuota jelas",
-          "body": "Mulai tanpa kartu kredit. Kuota generasi per bulan dan opsi trial ditampilkan transparan di halaman paket."
+          "title": "Bisakah saya memakai materi sendiri?",
+          "body": "Bisa. Unggah PDF atau pilih topik dari katalog kurikulum yang tersedia untuk kelas Anda."
         },
         "1": {
-          "title": "✓ Kontrol penuh di tangan guru",
-          "body": "Draft AI selalu ditinjau guru. Edit, regenerate, hapus soal sesuka Anda sebelum final."
+          "title": "Jenis soal apa yang bisa saya buat?",
+          "body": "Pilih soal pilihan ganda, esai, atau gabungkan keduanya dalam satu ujian."
         },
         "2": {
-          "title": "✓ Katalog kurikulum lengkap",
-          "body": "Pilih topik dari Kurikulum Merdeka atau K-13, atau upload materi sendiri."
+          "title": "Apakah soal bisa diubah sebelum dibagikan?",
+          "body": "Bisa. Anda dapat memeriksa sumber dan kunci jawaban, mengedit soal, atau meminta AI membuat ulang soal tertentu."
         },
         "3": {
-          "title": "✓ Hasil siap pakai",
-          "body": "PDF siap cetak atau link bagikan yang aman, tanpa iklan atau watermark."
+          "title": "Bagaimana siswa mengerjakan soal?",
+          "body": "Cetak soal dari PDF atau bagikan tautan ujian. Untuk ujian daring, Anda bisa melihat hasilnya di ruang kerja."
         }
       },
       "finalTitle": "Beri bentuk pada pengetahuan.",
-      "finalBody": "Mulai dari materi yang Anda miliki. Buat soal, tinjau, dan bagikan asesmen dengan Forma Class.",
-      "finalCta": "Daftar & buat soal gratis",
+      "finalCta": "Buat soal pertama",
       "finalCtaSession": "Buka workspace",
       "schemaDescription": "Forma Class membantu guru membuat, meninjau, dan membagikan soal dari materi kurikulum atau PDF.",
       "schemaPageName": "Forma Class — Generator Soal AI untuk Guru",
@@ -257,7 +252,48 @@
           "pdf": "PDF",
           "share": "Bagikan link"
         },
-        "caption": "Ilustrasi alur kerja, bukan hasil generate langsung."
+        "caption": "Simulasi dengan contoh soal. Perubahan hanya berlaku di halaman ini."
+      },
+      "lineTwo": "menjadi soal",
+      "accent": "bermakna.",
+      "packages": "Paket & harga",
+      "faqLabel": "Tanya jawab",
+      "more": "Semua pertanyaan",
+      "math": {
+        "source": "Matematika · Kelas 4 · Pecahan",
+        "question": "Pecahan mana yang senilai dengan setengah?",
+        "options": {
+          "0": "1/4",
+          "1": "1/3",
+          "2": "2/4",
+          "3": "3/4"
+        }
+      },
+      "language": {
+        "source": "Bahasa Indonesia · Kelas 3 · Kata sifat",
+        "question": "Manakah kata sifat dalam kalimat “Langit tampak cerah”?",
+        "options": {
+          "0": "Cerah",
+          "1": "Langit",
+          "2": "Tampak"
+        }
+      },
+      "demo": {
+        "title": "Coba contoh interaktif.",
+        "label": "Demo interaktif",
+        "print": "Pratinjau cetak",
+        "sample": "Contoh",
+        "choose": "Topik untuk kelas Anda",
+        "name": "Nama",
+        "edit": "Edit pertanyaan",
+        "required": "Pertanyaan perlu diisi.",
+        "key": "Kunci",
+        "back": "Kembali",
+        "next": {
+          "0": "Lihat draf soal",
+          "1": "Pratinjau cetak",
+          "2": "Ganti materi"
+        }
       }
     },
     "generator": {

@@ -1,5 +1,7 @@
 'use client';
 
+import { CloseCircle, Headphone, MessageText, Send2 } from 'iconsax-react';
+
 import { FormEvent, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
@@ -59,18 +61,11 @@ export default function SupportChat() {
 
   // Lock body scroll on mobile when open
   useEffect(() => {
-    if (isMobile && open) {
-      scrollLockYRef.current = window.scrollY;
-      document.body.style.overflow = 'hidden';
-      document.body.style.position = 'fixed';
-      document.body.style.width = '100%';
-    } else {
-      document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
-      window.scrollTo?.(0, scrollLockYRef.current);
-      scrollLockYRef.current = 0;
-    }
+    if (!isMobile || !open) return;
+    scrollLockYRef.current = window.scrollY;
+    document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.width = '100%';
     return () => {
       document.body.style.overflow = '';
       document.body.style.position = '';
@@ -143,7 +138,7 @@ export default function SupportChat() {
       {/* Header */}
       <div className="flex items-center gap-3 border-b border-[#e6dfd4] bg-[#0F3D32] px-4 py-3">
         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20">
-          <span className="material-symbols-outlined text-[20px] text-white">support_agent</span>
+          <Headphone color="currentColor" size={20} aria-hidden className="text-white" />
         </div>
         <div className="flex-1 min-w-0">
           <p id={titleId} className="text-[14px] font-semibold text-white leading-tight">
@@ -157,7 +152,7 @@ export default function SupportChat() {
           onClick={closeChat}
           className="flex h-8 w-8 items-center justify-center rounded-full text-white/80 hover:bg-white/20 transition-colors"
         >
-          <span className="material-symbols-outlined text-[20px]">close</span>
+          <CloseCircle color="currentColor" size={20} aria-hidden />
         </button>
       </div>
 
@@ -167,7 +162,7 @@ export default function SupportChat() {
         {messages.length === 0 && (
           <div className="flex items-start gap-2">
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0F3D32]">
-              <span className="material-symbols-outlined text-[14px] text-white">smart_toy</span>
+              <MessageText color="currentColor" size={14} aria-hidden className="text-white" />
             </div>
             <div className="max-w-[260px] rounded-2xl rounded-tl-sm bg-white px-3 py-2.5 shadow-sm border border-[#e6dfd4]">
               <p className="text-[13px] text-[#171717] leading-relaxed">
@@ -187,7 +182,7 @@ export default function SupportChat() {
           >
             {msg.role === 'bot' && (
               <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0F3D32]">
-                <span className="material-symbols-outlined text-[14px] text-white">smart_toy</span>
+                <MessageText color="currentColor" size={14} aria-hidden className="text-white" />
               </div>
             )}
             <div
@@ -209,7 +204,7 @@ export default function SupportChat() {
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[#25d366] px-3 py-2 text-[12px] font-semibold text-white hover:bg-[#20bc5a] transition-colors"
                 >
-                  <span className="material-symbols-outlined text-[14px]">chat</span>
+                  <MessageText color="currentColor" size={14} aria-hidden />
                   {t('continueWhatsapp')}
                 </a>
               )}
@@ -226,7 +221,7 @@ export default function SupportChat() {
         {loading && (
           <div className="flex items-end gap-2">
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0F3D32]">
-              <span className="material-symbols-outlined text-[14px] text-white">smart_toy</span>
+              <MessageText color="currentColor" size={14} aria-hidden className="text-white" />
             </div>
             <div className="rounded-2xl rounded-bl-sm bg-white px-4 py-3 shadow-sm border border-[#e6dfd4]">
               <div className="flex gap-1 items-center">
@@ -272,7 +267,7 @@ export default function SupportChat() {
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F3D32] text-white hover:bg-[#0B2F26] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             aria-label={loading ? t('sending') : t('send')}
           >
-            <span className="material-symbols-outlined text-[18px]">send</span>
+            <Send2 color="currentColor" size={18} aria-hidden />
           </button>
         </form>
         <p className="mt-1.5 text-center text-[10px] text-[#8a8379]">{t('poweredBy')}</p>
@@ -299,22 +294,12 @@ export default function SupportChat() {
           type="button"
           aria-label={open ? t('close') : t('openLauncher')}
           onClick={() => setOpen((v) => !v)}
-          className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#0F3D32] text-white shadow-lg hover:bg-[#0B2F26] active:scale-95 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D32]"
+          className="group relative flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-brand-accent border border-white/30 text-white shadow-lg hover:bg-[#0B2F26] active:scale-95 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D32]"
         >
-          <span
-            className={`material-symbols-outlined text-[26px] transition-all duration-200 ${open ? 'rotate-90 opacity-0 absolute' : 'rotate-0 opacity-100'}`}
-          >
-            chat
-          </span>
-          <span
-            className={`material-symbols-outlined text-[26px] transition-all duration-200 ${open ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0 absolute'}`}
-          >
-            close
-          </span>
-
-          {/* Pulse ring — hanya saat tutup */}
-          {!open && (
-            <span className="absolute inset-0 rounded-full bg-[#0F3D32] animate-ping opacity-20" />
+          {open ? (
+            <CloseCircle color="currentColor" size={25} aria-hidden />
+          ) : (
+            <MessageText color="currentColor" size={24} aria-hidden />
           )}
 
           {/* Tooltip */}

@@ -66,13 +66,13 @@ describe('marketing routes — baseline', () => {
 
     const hero = await screen.findByRole('heading', {
       level: 1,
-      name: /Buat soal ujian otomatis/i,
+      name: /Dari materi, menjadi soal bermakna/i,
     });
     expect(hero).toBeInTheDocument();
 
     expect(screen.getByText(/Pilih materi/i)).toBeInTheDocument();
-    expect(screen.getByText(/Generate draft/i)).toBeInTheDocument();
-    expect(screen.getByText(/Tinjau & finalkan/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tinjau draf soal/i)).toBeInTheDocument();
+    expect(screen.getByText(/Lihat hasil cetak/i)).toBeInTheDocument();
 
     const header = screen.getByRole('banner');
     expect(within(header).getByRole('link', { name: 'Masuk' })).toBeInTheDocument();
@@ -119,4 +119,25 @@ describe('marketing routes — baseline', () => {
     expect(screen.getByRole('heading', { name: 'Pertanyaan umum' })).toBeInTheDocument();
     expect(screen.getByText('Populer')).toBeInTheDocument();
   });
+});
+
+it('lets a teacher edit a sample, checks blank drafts and hides the key from students', async () => {
+  const { default: userEvent } = await import('@testing-library/user-event');
+  const user = userEvent.setup();
+  render(await HomePage());
+  const demo = within(screen.getByRole('region', { name: 'Coba buat satu soal.' }));
+  await user.click(demo.getByLabelText(/Matematika/));
+  await user.click(demo.getByRole('button', { name: 'Lihat draf soal' }));
+  const editor = demo.getByRole('textbox');
+  expect(editor).toHaveValue('Pecahan mana yang senilai dengan setengah?');
+  expect(demo.getByText(/Kunci/)).toBeVisible();
+  await user.clear(editor);
+  const preview = demo.getByRole('button', { name: 'Pratinjau cetak' });
+  expect(preview).toBeDisabled();
+  await user.type(editor, 'Manakah yang sama dengan 1/2?');
+  await user.click(preview);
+  expect(demo.getByText('1. Manakah yang sama dengan 1/2?')).toBeVisible();
+  expect(demo.queryByText(/✓ Kunci/)).toBeNull();
+  await user.click(demo.getByRole('button', { name: 'Kembali' }));
+  expect(demo.getByRole('textbox')).toHaveValue('Manakah yang sama dengan 1/2?');
 });

@@ -29,10 +29,10 @@
     "quotaFromCatalog": "Question-creation quota follows the active catalog",
     "popular": "Popular",
     "landing": {
-      "emptyTitle": "Transparent plans and quotas",
-      "emptyBody": "Pricing is loading from the active catalog. Visit the plans page for current information.",
+      "emptyTitle": "For teachers and schools.",
+      "emptyBody": "Explore plans and question limits for you or your school.",
       "viewPlans": "View plans",
-      "title": "Transparent plans and quotas",
+      "title": "Find your classroom plan.",
       "body": "The prices and question-creation quota below come directly from the active plan catalog.",
       "details": "View plan details and features",
       "freePrice": "Free",
@@ -40,7 +40,9 @@
       "quotaFromCatalog": "Quota follows the active catalog",
       "schoolName": "Schools & Institutions",
       "schoolPrice": "Contact us",
-      "schoolBody": "Pricing, capacity, and support are tailored to your institution's needs."
+      "schoolBody": "Pricing, capacity, and support are tailored to your institution's needs.",
+      "monthly": "/ month",
+      "yearly": "/ year"
     },
     "catalogUpdate": {
       "eyebrow": "Catalog update",
@@ -170,69 +172,62 @@
         "title": "AI Question Generator for Teachers — Forma Class",
         "description": "AI-powered automatic question generation for Indonesian teachers. Create exam, quiz, and practice drafts from your materials or PDFs, then review before use."
       },
-      "eyebrow": "AI-powered assessment workspace for teachers",
-      "title": "Create exam questions automatically. Stay in control.",
-      "body": "Turn curriculum materials or PDFs into question drafts, review every item, then print or share an online assessment. Students can answer directly, and teachers can review the results.",
-      "primaryCta": "Start creating questions",
+      "eyebrow": "AI assistant for teachers",
+      "title": "Turn lessons",
+      "body": "Use AI to turn your lesson materials or PDFs into questions. Review and edit each one, then print or share with your class.",
+      "primaryCta": "Get started",
       "primaryCtaSession": "Open workspace",
-      "secondaryCta": "See an example output",
-      "cardBadge": "AI draft ready for review",
+      "secondaryCta": "View demo",
       "features": {
         "0": {
-          "title": "Multiple-choice and essay question generator",
-          "body": "Create multiple-choice, essay, or mixed questions automatically from the material you choose"
+          "title": "Indonesian curricula"
         },
         "1": {
-          "title": "From curriculum or PDF",
-          "body": "Upload materials, pick a topic from the curriculum catalog, or combine both"
+          "title": "PDF materials"
         },
         "2": {
-          "title": "Review before use",
-          "body": "Every question can be edited, regenerated, or removed before finalizing"
+          "title": "Editable questions"
         },
         "3": {
-          "title": "Print or share a link",
-          "body": "Download a print-ready PDF or create a secure link to share with students"
+          "title": "Print or share"
         }
       },
-      "howTitle": "How the Forma Class AI question generator works",
+      "howTitle": "Try one question.",
       "steps": {
         "0": {
-          "title": "1. Choose your material",
-          "body": "Upload your PDF material or pick a topic from the Merdeka and K-13 curriculum catalog"
+          "title": "Choose a topic",
+          "body": "Pick a sample topic on the sheet to get started."
         },
         "1": {
-          "title": "2. Generate a question draft",
-          "body": "AI creates a question draft from the material, complete with answer keys and source references"
+          "title": "Review the draft",
+          "body": "Check the answer key and adjust the wording for your class."
         },
         "2": {
-          "title": "3. Review & finalize",
-          "body": "Check, edit, or regenerate questions until you are satisfied, then print or share a secure link"
+          "title": "Preview the worksheet",
+          "body": "See the question as your students will. The answer key is only shown during review."
         }
       },
-      "whyTitle": "Why teachers choose the Forma Class question generator?",
-      "whyBody": "An AI question generator built specifically for Indonesian teachers, with clear quotas for every plan.",
+      "whyTitle": "Before you start.",
       "benefits": {
         "0": {
-          "title": "✓ Free plan with clear quotas",
-          "body": "Start without a credit card. Monthly generation quotas and trial options are shown transparently on the plans page."
+          "title": "Can I use my own materials?",
+          "body": "Yes. Upload a PDF or choose a topic from the available curriculum catalog for your grade."
         },
         "1": {
-          "title": "✓ Full control in the teacher's hands",
-          "body": "AI drafts are always reviewed by a teacher. Edit, regenerate, or delete questions as you like before finalizing."
+          "title": "What kinds of questions can I create?",
+          "body": "Choose multiple choice, essays or combine both in one assessment."
         },
         "2": {
-          "title": "✓ Complete curriculum catalog",
-          "body": "Pick topics from Kurikulum Merdeka or K-13, or upload your own material."
+          "title": "Can I change questions before sharing?",
+          "body": "Yes. Review the source and answer key, edit a question or ask AI for another version."
         },
         "3": {
-          "title": "✓ Ready-to-use results",
-          "body": "A print-ready PDF or a secure share link, with no ads or watermarks."
+          "title": "How do students take a test?",
+          "body": "Print the PDF or share a test link. You can see online assessment results in your workspace."
         }
       },
       "finalTitle": "Give knowledge a form.",
-      "finalBody": "Start with your own materials. Create, review and share assessments with Forma Class.",
-      "finalCta": "Sign up & create questions free",
+      "finalCta": "Create your first question",
       "finalCtaSession": "Open workspace",
       "schemaDescription": "Forma Class helps teachers create, review, and share assessments from curriculum materials or PDFs.",
       "schemaPageName": "Forma Class — AI Question Generator for Teachers",
@@ -257,7 +252,48 @@
           "pdf": "PDF",
           "share": "Share link"
         },
-        "caption": "Illustrative workflow, not a live generated result."
+        "caption": "Sample questions only. Your changes stay on this page."
+      },
+      "lineTwo": "into questions",
+      "accent": "that matter.",
+      "packages": "Plans & pricing",
+      "faqLabel": "Questions",
+      "more": "All questions",
+      "math": {
+        "source": "Math · Grade 4 · Fractions",
+        "question": "Which fraction is equivalent to one half?",
+        "options": {
+          "0": "1/4",
+          "1": "1/3",
+          "2": "2/4",
+          "3": "3/4"
+        }
+      },
+      "language": {
+        "source": "English · Grade 3 · Adjectives",
+        "question": "Which word is an adjective in “The sky looks bright”?",
+        "options": {
+          "0": "Bright",
+          "1": "Sky",
+          "2": "Looks"
+        }
+      },
+      "demo": {
+        "title": "Try an interactive example.",
+        "label": "Interactive demo",
+        "print": "Print preview",
+        "sample": "Example",
+        "choose": "A topic for your class",
+        "name": "Name",
+        "edit": "Edit question",
+        "required": "Enter a question.",
+        "key": "Answer",
+        "back": "Back",
+        "next": {
+          "0": "View draft",
+          "1": "Print preview",
+          "2": "Change topic"
+        }
       }
     },
     "generator": {

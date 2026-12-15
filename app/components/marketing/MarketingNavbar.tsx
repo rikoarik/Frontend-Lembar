@@ -1,5 +1,7 @@
 'use client';
 
+import { HambergerMenu, CloseCircle, ProfileCircle } from 'iconsax-react';
+
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
@@ -62,10 +64,10 @@ export default function MarketingNavbar({
   return (
     <header
       aria-label={t('ariaLabel')}
-      style={{ position: 'sticky', top: 0, zIndex: 1000000 }}
-      className="w-full border-b border-brand-line bg-brand-paper/90 backdrop-blur supports-[backdrop-filter]:bg-brand-paper/70"
+      style={{ position: 'sticky', top: 0, zIndex: 50 }}
+      className="w-full border-b border-brand-line bg-brand-paper"
     >
-      <div className="mx-auto flex min-h-control-lg max-w-container-max items-center justify-between gap-2 px-margin-mobile py-unit-3 md:px-6 lg:gap-unit-4 lg:py-unit-4 xl:px-margin-desktop">
+      <div className="mx-auto flex min-h-control-lg max-w-[1240px] w-[calc(100%-32px)] md:w-[88%] items-center justify-between gap-2 py-unit-3 lg:gap-unit-4 lg:py-unit-4">
         <Link
           href="/"
           aria-label={t('ariaHome')}
@@ -104,13 +106,16 @@ export default function MarketingNavbar({
           {session ? (
             <Link
               href={session.homePath}
-              className="inline-flex h-control-md items-center gap-unit-2 rounded-md bg-brand-accent px-unit-3 text-label-semibold text-white hover:bg-brand-accent-hover sm:px-unit-4"
+              className="inline-flex h-control-md items-center gap-unit-2 rounded-md bg-brand-accent px-2 max-sm:text-xs max-[365px]:hidden text-label-semibold text-white hover:bg-brand-accent-hover sm:px-unit-4"
               title={session.displayName}
               onClick={closeMobile}
             >
-              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                account_circle
-              </span>
+              <ProfileCircle
+                color="currentColor"
+                size={18}
+                aria-hidden
+                className="hidden sm:block"
+              />
               {t('openWorkspace')}
             </Link>
           ) : (
@@ -124,7 +129,7 @@ export default function MarketingNavbar({
               </Link>
               <Link
                 href={tryFreeCta.href}
-                className="inline-flex h-control-md items-center rounded-md bg-brand-accent px-unit-3 text-label-semibold text-white hover:bg-brand-accent-hover sm:px-unit-4"
+                className="inline-flex h-control-md items-center rounded-md bg-brand-accent px-unit-3 max-[365px]:px-2 max-[365px]:text-xs text-label-semibold text-white hover:bg-brand-accent-hover sm:px-unit-4"
                 onClick={closeMobile}
               >
                 {tCta(tryFreeCta.labelKey)}
@@ -141,9 +146,11 @@ export default function MarketingNavbar({
             aria-controls={menuId}
             onClick={() => setMobileOpen((open) => !open)}
           >
-            <span className="material-symbols-outlined" aria-hidden="true">
-              {mobileOpen ? 'close' : 'menu'}
-            </span>
+            {mobileOpen ? (
+              <CloseCircle color="currentColor" aria-hidden size={21} />
+            ) : (
+              <HambergerMenu color="currentColor" aria-hidden size={21} />
+            )}
           </button>
         </div>
       </div>
